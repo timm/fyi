@@ -1,7 +1,11 @@
 # dossier: docx -> LaTeX -> PDF (pandoc + tectonic)
 SRC=Menzies_FY_2026_dossier.docx
-dossier.pdf: dossier.tex classeval.tex funding.tex
+dossier.pdf: dossier.tex classeval.tex funding.tex pubsummary.tex summarystats.tex summarypage2.tex
 	tectonic dossier.tex
+
+# build, then show in Skim (auto-reloads on rebuild)
+view: dossier.pdf
+	open -a Skim dossier.pdf
 # dossier.tex is now the SOURCE (hand-edited: 2026 papers, students).
 # `make import-docx` re-imports the Word file and OVERWRITES those edits.
 import-docx: $(SRC) dossier.lua preamble.tex

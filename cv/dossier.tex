@@ -134,13 +134,22 @@ URL: {\color{ncsured}\texttt{http://timm.fyi}}\par}\vspace{0.3in}
 \end{titlepage}
 \thispagestyle{plain}
 
-\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{./media/image1.png}\clearpage
+% the real, signed SFR (vector, 2 pages) squeezed onto one dossier page:
+% whitespace trimmed off each page, then both scaled to fit.
+\begingroup\centering\thispagestyle{empty}\setlength{\parskip}{0pt}
+\enlargethispage{72pt}\vspace*{-60pt}
+\includegraphics[page=1,trim=24 92 24 30,clip,scale=0.76]{./media/sfr-signed.pdf}\par
+\vspace{4pt}
+\includegraphics[page=2,trim=24 469 24 34,clip,scale=0.76]{./media/sfr-signed.pdf}\par
+\endgroup\clearpage
 
 \section{Summary}
 
-\enlargethispage{2\baselineskip}\begingroup\small
+\input{summarystats}
 
-\begin{wrapfigure}{r}{2.9in}\vspace{-10pt}\includegraphics[width=2.9in]{media/image2.png}\par\vspace{2pt}
+\begingroup
+
+\begin{wrapfigure}{r}{3.1in}\vspace{-10pt}\includegraphics[width=3.1in]{media/image2.png}\par\vspace{2pt}
 {\footnotesize\raggedright (*) This figure is \textbf{adjusted for inflation at 3\% per annum}.
 After this line, in this document, all dollars will be \textbf{reported
 as their raw values} (i.e. unadjusted for inflation).\par}\vspace{-8pt}\end{wrapfigure}Tim
@@ -205,26 +214,38 @@ ACM Fellow in NC State CS), the IEEE (2018) and ASE (2023). In 2026 he
 was inducted into the inaugural class of the ACM SIGSOFT Software
 Engineering Academy, and was named a Springer Nature Editor of
 Distinction. Other honors include the ICSM Most Influential Paper award
-(2019), distinguished paper awards at ICSE'19 and FSE'21, distinguished
+(2019, for text mining that defined a cheap ``occasional second
+opinion'' policy for finding bugs faster), distinguished paper awards at ICSE'19 and FSE'21, distinguished
 reviewer for \emph{ACM TOSEM} (the only person so named every year
 2011--2018), and a commendation from NASA's Chief of Mission Assurance:
 ``a great researcher in his own right \ldots{} Tim has raised the bar on
 quality.'' He is IEEE TSE's fourth-most published author of the last 20
-years, and Google Scholar ranks him \#1 for defect prediction and \#2
-for automated SE and for software cost estimation.
+years, and Google Scholar ranks him \#1 for search based software
+engineering, ai for SE, SE for ai, defect prediction, and software
+fairness.
 
 \textbf{Leadership and mentoring.} He has graduated 24 Ph.D. students
 (five in a single ceremony in December 2023, a departmental record), who
 publish at TSE, TOSEM, EMSE, ICSE and FSE. Since 2022 he has been
 Editor-in-Chief of the \emph{Automated Software Engineering} journal,
-and he is an associate editor of IEEE TSE. He was co-general chair of
-ICSM'16, co-program chair of ASE'12, a steering committee member of ASE,
-area chair for ICSE and ASE 2026, and a member of the IEEE Fellow review
-committee. From 2001 to 2003 he was SE Research Chair at NASA's IV\&V
-Facility. He is one of few academics invited to review for top venues in
+where \textbf{the impact factor has doubled} on his watch; he is also an
+associate editor of IEEE TSE. He was co-general chair of ICSM'16 ---
+held as North Carolina's ``bathroom bill'' was in force, so he worked
+with the LGBT community to make that conference safe and welcoming ---
+and co-program chair of ASE'12, where he ran reviewing for a record
+number of submissions. He is a steering committee member of ASE,
+area chair for ICSE 2026, ASE 2026 and ASE 2027, and a member of the
+IEEE Fellow review
+committee. Chairing the IEEE TCSE awards (2020--21), he
+\textbf{doubled the number of applicants} for that program. From 2001 to
+2003 he was SE Research Chair at NASA's IV\&V Facility --- the only
+Ph.D.\ inside the firewalls of a \$6M software assurance research
+program. He is one of few academics invited to review for top venues in
 both SE (ICSE, FSE, ASE) and AI (IJCAI, AAAI, ICML).
 
 \par\endgroup
+
+\input{summarypage2}
 
 \clearpage
 
@@ -348,9 +369,9 @@ half) & \$499,387 \\
     I am one of the top three most-cited researchers in this
     department\footnote{\href{https://scholar.google.com/citations?hl=en&view_op=search_authors&mauthors=computer+science+ncstate&btnG=}{\url{https://scholar.google.com/citations?hl=en&view_op=search_authors&mauthors=computer+science+ncstate&btnG=}}}.
   \item
-    I am ranked \#1 for ``defect prediction''; \#2 for ``automated SE'';
-    \#2 for ``software cost estimation''; \#4 for ``ai4se''; \#4 for
-    ``se4ai''
+    I am ranked \#1 for ``search based software engineering''; ``ai for
+    SE''; ``SE for ai''; ``defect prediction''; and ``software
+    fairness''
   \end{itemize}
 \end{itemize}
 
@@ -426,18 +447,19 @@ half) & \$499,387 \\
   \end{itemize}
 \item
   Area-chair
-\end{itemize}
 
-ICSE 2026, ASE 2026
-
-\begin{itemize}
+  \begin{itemize}
+  \item
+    ICSE 2026, ASE 2026, ASE 2027
+  \end{itemize}
 \item
   PC member,
 
   \begin{itemize}
   \item
     numerous times, for ISSTA, ICSE, FSE, ASE, MSR, ESEM, SANER; 2027
-    (invited): MSR, SANER, CAIN, AAAI (AI for Social Impact)
+    (invited): ISSTA, FSE, ICSE NIER, MSR, SANER, CAIN, AAAI (AI for
+    Social Impact)
   \end{itemize}
 \end{itemize}
 
@@ -494,6 +516,14 @@ ICSE 2026, ASE 2026
 \clearpage
 
 \subsection{Scholarly and creative activities}
+
+% I.G tables: flush left (default longtable is centered), and squeezed onto one
+% page -- tight inter-table skips, and no \bottomrule, since the next table's
+% \toprule already separates the sections (the last table restores it).
+\begingroup\setlength\LTleft{0pt}\setlength\LTright{\fill}
+\setlength\LTpre{1pt}\setlength\LTpost{1pt}
+\renewcommand\arraystretch{0.95}\enlargethispage{3\baselineskip}
+\let\origbottomrule\bottomrule \def\bottomrule{\noalign{\vskip2pt}}
 
 {\def\LTcaptype{} % do not increment counter
 \begin{longtable}[]{@{}
@@ -579,7 +609,7 @@ News interviews & 5 & 3 & 0 \\
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Keynotes and distinguished speaker & 31 & 31 & 4 \\
+Keynotes and distinguished speaker & 32 & 32 & 5 \\
 Other invited talks & 14 & 14 & 0 \\
 \end{longtable}
 }
@@ -611,7 +641,7 @@ Other invited talks & 14 & 14 & 0 \\
 \bottomrule\noalign{}
 \endlastfoot
 Contracts and Grants & \$13,523,694 & \$10,617,911 & \$316,000 &
-\$799,871 & \$1,230,000 \\
+\$2,999,319 & \$1,799,871 \\
 Gifts (cash) & \$1,101,951 & \$1,101,951 & 0 & & \\
 Gifts (in kind) & - & - & - & & \\
 Other: PhD Fellowships & - & - & - & & \\
@@ -703,6 +733,7 @@ Graduate & 12 & 10 & 2 \\
 \end{longtable}
 }
 
+\let\bottomrule\origbottomrule % last I.G table: close it off with a rule
 {\def\LTcaptype{} % do not increment counter
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4529}}
@@ -729,6 +760,7 @@ Major awards and recognitions & 16 & 16 & 2 \\
 Major off-campus services & 22 & 31 & 15 \\
 \end{longtable}
 }
+\endgroup
 
 \subsection{Membership in professional organizations}
 
@@ -752,7 +784,15 @@ Major off-campus services & 22 & 31 & 15 \\
   Retrospective: Data Mining Static Code Attributes to Learn Defect
   Predictors
 \item
-  ACM Fellow 2025
+  ACM SIGSOFT Software Engineering Academy, inaugural class, 2026
+\item
+  Springer Nature Editor of Distinction (Editorial Contribution Award),
+  2026, for 15+ years of service to the Automated Software Engineering
+  journal
+\item
+  ACM Fellow, 2024
+\item
+  IEEE Fellow, 2018
 \item
   ASE Fellow, 2023
 \item
@@ -790,6 +830,14 @@ Major off-campus services & 22 & 31 & 15 \\
   WVU College of Engineering, Outstanding Researcher, 2010
 \item
   NASA Commendation for Chief of Mission Assurance, 2004
+\item
+  IEEE TSE's fourth-most published author of the last 20 years (33
+  papers)
+\item
+  Google Scholar: one of the top three most-cited researchers in this
+  department; ranked \#1 for ``search based software engineering'', ``ai
+  for SE'', ``SE for ai'', ``defect prediction'' and ``software
+  fairness''
 \end{enumerate}
 
 \subsection{Professional service on campus}
@@ -804,7 +852,7 @@ Major off-campus services & 22 & 31 & 15 \\
 \item
   Member: Departmental working group on ethics
 \item
-  Member: Departmental awards committee
+  Chair, Departmental awards committee (previously, member)
 \item
   Chair, SE search committee 2022-2023 (*)
 \item
@@ -824,7 +872,7 @@ Major off-campus services & 22 & 31 & 15 \\
 \item
   NC State, Open house weekend (March 2015)
 \item
-  ßßWVU, computer science, Promotion \& Tenure committee (2010-2014)
+  WVU, computer science, Promotion \& Tenure committee (2010-2014)
 \item
   WVU, Member, Faculty Search Committees (2010-2013)
 \item
@@ -843,23 +891,28 @@ Major off-campus services & 22 & 31 & 15 \\
 \item
   \textsc{Co-chair EMSE conference, 2025, Doctoral Symposium}
 \item
-  Steering Committee Member\textsc{:\\
-  }•.IEEE Automated Software Engineering (2012-present)\\
-  •. PROMISE conference 2005-2012.
+  Steering Committee Member:
+
+  \begin{itemize}
+  \item
+    IEEE Automated Software Engineering (2012-present)
+  \item
+    PROMISE conference 2005-2012
+  \end{itemize}
 \item
-  Area lead: ICSE'26, ASE 2026,
+  Area lead: ICSE'26, ASE 2026, ASE 2027
 \item
   PC member:
 
   \begin{itemize}
   \item
-    ICSE 2026, FSE'26, ICSE NEIR'26. ISSTA'26, CAIN'26,
+    ICSE 2026, FSE'26, ICSE NIER'26. ISSTA'26, CAIN'26, ESEM'26
   \item
     ICSE\textquotesingle26, ICSE\textquotesingle25,
     FSE\textquotesingle25, SANER\textquotesingle25,
     ESEM\textquotesingle25, CAIN\textquotesingle25,
-    AAAI(ethics)\textquotesingle25; 2027 (invited): MSR, SANER, CAIN,
-    AAAI (AI for Social Impact)
+    AAAI(ethics)\textquotesingle25; 2027 (invited): ISSTA, FSE, ICSE
+    NIER, MSR, SANER, CAIN, AAAI (AI for Social Impact)
   \item
     ICSE'25, AAAI'24, MSR'24, FSE'24, ASE'24, ESEM'23, IJCAI'23,
     EASE'23, CAIN'23, IJCAI'22, IJCAI'21, AAAI'21, MSR'21, ESEM'21,
@@ -871,7 +924,12 @@ Major off-campus services & 22 & 31 & 15 \\
 
   \begin{itemize}
   \item
-    \textsc{EMSE Doctorial symposium 2025}
+    \textsc{Future of SE track, ICSE 2028}
+  \item
+    \textsc{LiveWrite'26, 1st international workshop on LiveWriting, at
+    ASE'26}
+  \item
+    \textsc{EMSE Doctoral symposium 2025}
   \item
     \textsc{Ase'24 doctoral symposium}
   \item
@@ -887,6 +945,8 @@ Major off-campus services & 22 & 31 & 15 \\
   \begin{itemize}
   \item
     \textbf{\textsc{SSBSE'26: ``easier AI?''}}
+  \item
+    \textbf{\textsc{VerifAI'26, France}}
   \item
     \textbf{\textsc{ESEM'25, main track}}
   \item
@@ -1000,7 +1060,7 @@ Major off-campus services & 22 & 31 & 15 \\
   NasBase\textquotesingle15, Promise\textquotesingle15,
   Raise\textquotesingle15, Ssbse\textquotesingle15; Previously: MSR'14,
   ICSE14-demos, ICSE14-mainConference, DAPSE'14, EASE'14, GTSE'14, SAM
-  2014, SEAA 2014, MSR (2011-2014). ASE (2002-20114), ESEM (2011-2013) •
+  2014, SEAA 2014, MSR (2011-2014). ASE (2002-20114), ESEM (2011-2013),
   SAM2103,  DAPSE'13, ICSE'13: demos ,ASE-Tools'13 , ISSRE'13, GTSE'13,
   MALIR'13  , Software Mining -2012, 2013 , ISSRE'09, ISSRE'10 and many
   more dating back to 1991.
@@ -1202,13 +1262,18 @@ Completed Ph.D.:
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \item
-  \textbf{Andre Lustosa}
+  \textbf{Andre Lustosa}, (Apr'25) A Simpler and More Efficient Approach
+  Towards Search in Software Analytics
 \item
-  \textbf{K}ewen Peng
+  \textbf{K}ewen Peng, (Nov'24) Principles for Comprehensible, Fair, and
+  Actionable Software Analytics
 \item
-  Xueqi (Sherry) Yang
+  Xueqi (Sherry) Yang, (Nov'24) On the Value of Transformer Models with
+  Sparse Attention Mechanism for Source Code Bug Analysis
 \item
-  Rahul Yedida
+  Rahul Yedida, (Jun'24) Guidelines for the Application of Neural
+  Technologies in Software Analytics (or: How to Do More with Less in
+  SE)
 \item
   Suvodeep Majumder, (August'23) On The Exploitation of Repeated
   Structures for Software Analytics
@@ -1369,6 +1434,8 @@ Completed Masters(*)
 
 \subsection{Scholarly Accomplishments -- Publications}
 
+\input{pubsummary}
+
 \emph{\underline{Invited and Contributed Research Presentations}}
 
 \begin{enumerate}
@@ -1378,6 +1445,8 @@ Completed Masters(*)
 \item
   \textbf{\textsc{Invited talk, Cloud Native RTP, Sept 2026: ``From Open
   Source to AI: How We Got Here, and Where We're Going''}}
+\item
+  \textbf{\textsc{Invited keynote speaker VerifAI'26, France}}
 \item
   \textbf{\textsc{Invited Keynote speaker ESEM'25, main track}}
 \item
@@ -1501,9 +1570,9 @@ New papers are {[}RANKED{]} using the Publications Committee spreadsheet
 \item
   \textbf{{[}RANK=A{]}} Yun Peng, Jun Wan, Xiaoxue Ren, Tim Menzies, Michael R. Lyu: On the Time Efficiency of Code Generated and Optimized by Large Language Models. IEEE Trans. Software Eng. (2026), doi:10.1109/TSE.2026.3709872
 \item
-  \textbf{{[}RANK=A{]}} Lohith Senthilkumar, Tim Menzies: Can Large Language Models Improve SE Active Learning via Warm-Starts? ACM Trans. Softw. Eng. Methodol. (2026)
+  \textbf{{[}RANK=A{]}} \textbf{\underline{Lohith Senthilkumar}}, Tim Menzies: Can Large Language Models Improve SE Active Learning via Warm-Starts? ACM Trans. Softw. Eng. Methodol. (2026)
 \item
-  \textbf{{[}RANK=A{]}} Lohith Senthilkumar, Tim Menzies: From Brittle to Robust: Improving LLM Annotations for SE Optimization. Empir. Softw. Eng. (2026)
+  \textbf{{[}RANK=A{]}} \textbf{\underline{Lohith Senthilkumar}}, Tim Menzies: From Brittle to Robust: Improving LLM Annotations for SE Optimization. Empir. Softw. Eng. (2026)
 \item
   \textbf{{[}RANK=A{]}} \textbf{\underline{Kishan Kumar Ganguly}}, Tim Menzies: From Coverage to Causes: Data-Centric Fuzzing for JavaScript Engines. Inf. Softw. Technol. (2026)
 \item
@@ -1678,11 +1747,6 @@ New papers are {[}RANKED{]} using the Publications Committee spreadsheet
   \textbf{\underline{Xiao Ling}, Rishabh Agrawal,} and Tim Menzies, How
   Different is Test Case Prioritization for Open and Closed Source
   Projects? IEEE Transactions on Software Engineering. 2021
-\end{enumerate}
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\setcounter{enumi}{10}
 \item
   \href{https://dblp.org/pid/14/1915-1.html}{Junjie
   Wang},~\href{https://dblp.org/pid/55/4341.html}{Ye Yang},~Tim
@@ -2194,9 +2258,6 @@ New papers are {[}RANKED{]} using the Publications Committee spreadsheet
 \item
   "The Quest for Convincing Evidence" by Tim Menzies and Forrest
   Shull.~Making Software: What Really Works and We We Believe it~2010
-\end{enumerate}
-
-\begin{itemize}
 \tightlist
 \item
   "Condensing uncertainty via Incremental Treatment Learning" by T.
@@ -2213,19 +2274,11 @@ New papers are {[}RANKED{]} using the Publications Committee spreadsheet
   Software Engineering and Knowledge Engineering, Volume II~2002 .
   Available
   from\href{http://menzies.us/pdf/00ntests.pdf}{\url{http://menzies.us/pdf/00ntests.pdf}}~.
-\end{itemize}
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\setcounter{enumi}{10}
 \item
   "SE/KE Reuse Research: Common Themes and Empirical Results" by T.J.
   Menzies.Handbook of Software Engineering and Knowledge Engineering,
   Volume II~2002 . Available
   from~\href{http://menzies.us/pdf/00reuse.pdf}{\url{http://menzies.us/pdf/00reuse.pdf}}~
-\end{enumerate}
-
-\begin{itemize}
 \tightlist
 \item
   "Knowledge Elicitation: the State of the Art" by T.J.
@@ -2251,7 +2304,7 @@ New papers are {[}RANKED{]} using the Publications Committee spreadsheet
   "Software Visualization" by P. Haynes and T. Menzies and R.F.
   Cohen.~1997 . Available
   from~\href{http://menzies.us/pdf/oovis95.pdf}{\url{http://menzies.us/pdf/oovis95.pdf}}~.
-\end{itemize}
+\end{enumerate}
 
 \emph{\underline{Refereed Conference Publications}}
 
@@ -2995,25 +3048,14 @@ International Symposium on Search Based Software Engineering, 96-111,
   Tim Menzies: The Five Laws of SE for
   AI.~\href{https://dblp.org/db/journals/software/software37.html\#Menzies20}{IEEE
   Softw.~37(1)}:~81-85~(2020)
-\end{enumerate}
-
-\begin{itemize}
 \tightlist
 \item
   Tim Menzies, Thomas Zimmermann:, Software Analytics:
   What\textquotesingle s Next? IEEE Software 35(5): 64-70 (2018)
-\end{itemize}
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\setcounter{enumi}{19}
 \item
   N Bencomo, JLC Guo, R Harrison, HM Heyn, T Menzies The Secret to
   Better AI and Better Software (Is Requirements Engineering) IEEE
   Software 39 (1), 105-110
-\end{enumerate}
-
-\begin{itemize}
 \tightlist
 \item
   Rafael Prikladnicki, Tim Menzies: From Voice of Evidence to
@@ -3038,11 +3080,6 @@ International Symposium on Search Based Software Engineering, 96-111,
   Present, and Future of Analyzing Software Data." Elsevier Inc.. 2015
   in The Art and Science of Analyzing Software Data C. Bird, T. Menzies,
   T. Zimmermann, Morgan Kaufmann, 2016
-\end{itemize}
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\setcounter{enumi}{26}
 \item
   Tim Menzies, Corina Pasareanu, Guest editorial: special multi-issue on
   selected topics in Automated Software Engineering. Automated Software
@@ -3051,9 +3088,6 @@ International Symposium on Search Based Software Engineering, 96-111,
   R. Harrison, T. Menzies, Guest editorial: special issue on realizing
   AI synergies in software engineering, Automated Software Engineering,
   22(1), 2015
-\end{enumerate}
-
-\begin{itemize}
 \tightlist
 \item
   Tim Menzies:~Beyond Data
@@ -3101,7 +3135,7 @@ International Symposium on Search Based Software Engineering, 96-111,
   T. Menzies. Desert island column. Automated Software Engineering,
   6(3):315--320, 1999. Available from
   \url{http://menzies.us/desert.html}.
-\end{itemize}
+\end{enumerate}
 
 \emph{\underline{Other Publications (workshops, etc)}}
 
@@ -3466,7 +3500,7 @@ International Symposium on Search Based Software Engineering, 96-111,
   \end{itemize}
 \end{itemize}
 
-\subsubsection{To be submitted}
+\subsubsection{To be submitted (\$534,000)}
 
 {\def\LTcaptype{} % do not increment counter
 \begin{longtable}[]{@{}
@@ -3475,23 +3509,21 @@ International Symposium on Search Based Software Engineering, 96-111,
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1241}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-CER: The LLM COMPASS: Aligning Values and Code through
-
-Rhetorical AI and Continuous Intent Verification\\
-with Sarah Heckman and David Redier (English NCSU)\strut
+Laboratory for Analytic Sciences (LAS) white papers * 3
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Due Feb 5 2026
+To be submitted
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\$1,000,000
+\$384,000
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
+Sony Focused Research Award & To be submitted & \$150,000 \\
 \end{longtable}
 }
 
-\subsubsection{Submitted (pending= \$799,871)}
+\subsubsection{Submitted (pending= \$2,999,319)}
 
 {\def\LTcaptype{} % do not increment counter
 \begin{longtable}[]{@{}
@@ -3500,19 +3532,19 @@ Due Feb 5 2026
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1241}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
-Sony Focused Research Award
+NSF 2705317. AIDatasets: Impact: CASED: Recovering and Validating
+Context from Traces
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Pending
+Pending, submitted 11/04/2026
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\$150,000
+\$2,000,000
 \end{minipage} \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Amazon Cloud White paper proposal & Pending & \$50,000 \\
-SaTC 2.0: RES: Human-AI Collaboration for Code Security & Pending &
-\$599,871 \\
+NSF 2642852. CER: HCC: TETHER: AI-supported Requirements Engineering &
+Pending, submitted 09/15/2026 & \$999,319 \\
 \end{longtable}
 }
 
@@ -3535,6 +3567,13 @@ Declined
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
+NSF 2545435. SaTC 2.0: RES: Human-AI Collaboration for Code Security &
+Declined 08/11/2026 & \$599,871 \\
+CER: The LLM COMPASS: Aligning Values and Code through Rhetorical AI and
+Continuous Intent Verification, with Sarah Heckman and David Rieder
+(English NCSU) & Declined & \$1,000,000 \\
+Sony Focused Research Award & Declined & \$150,000 \\
+Amazon Cloud White paper proposal & Declined & \$50,000 \\
 Learning Analytical Sciences proposals * 3 & Declined & \$381,000 \\
 SaTC: CORE: Medium: SeedSentry: Deep Active Learning to Secure AI4Code
 Against Backdoor Threats & Declined & \$799,995 \\
@@ -3547,73 +3586,16 @@ P. Singh}}\strut
 \end{minipage} & Declined & \$1,500,000 \\
 NSF CAIG: Can Earth System Models Run (Much) Faster Using "Chains" of
 Software States? & Declined & 374,411 \\
-LAS: Whitepaper submission & Declines & \$128,000 \\
-Frameworks: THRIVE : a Transformative Tool for Successful... & Declines
-& \$874,991 \\
-SHF: Medium: Harmonizing Minds \& Machines (Optimizing Model-Based... &
-Declined & \$1,186,380 \\
+LAS: Whitepaper submission & Declined & \$128,000 \\
+Frameworks: THRIVE: a Transformative Tool for Successful
+Computational Science Software & Declined & \$874,991 \\
+SHF: Medium: Harmonizing Minds \& Machines (Optimizing Model-Based
+Software Engineering) & Declined & \$1,186,380 \\
 \end{longtable}
 }
 
 \input{funding}
 
-\textsc{Dear Dr Rouskas, I had issues updating this table using red.}
-
-{\def\LTcaptype{} % do not increment counter
-\begin{longtable}[]{@{}
-  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1086}}
-  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.3537}}
-  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1814}}
-  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1584}}
-  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1800}}
-  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0179}}@{}}
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\centering
-\textbf{Proposal No.}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-\textbf{Title}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-\textbf{Department}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-\textbf{PI}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-\textbf{Sponsor}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-\textbf{~}
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-& & & & & \textbf{~} \\
-140862 & Software Defect Discovery, 2024 & Computer Science & Menzies,
-Timothy James & L3Harris Technologies, Inc. & \\
-139035 & SaTC: CORE: Medium: SeedSentry: Deep Active Learning to Secure
-AI4Code Against Backdoor Threats & Computer Science & Xu, Bowen &
-National Science Foundation (NSF) & \\
-138793 & SHF: Medium: SCOUT: Synergizing Cognitive Optimization for
-Unified Teams & Computer Science & Kuttal, Sandeep & National Science
-Foundation (NSF) & \\
-138332 & WISE-GRID: Weather Integrated Smart Energy Grids & Electrical
-and Computer Engineering & Chakrabortty, Aranya & Bezos Earth Fund & \\
-137970 & MACHINE-LEARNING-AUGMENTED FUZZING FOR SOFTWARE DEFECT
-IDENTIFICATION & Computer Science & Menzies, Timothy James & L3Harris
-Technologies, Inc. & \\
-137176 & SoMAS: Safety of Multiagent Systems & Computer Science & Singh,
-Munindar P & US Navy-Office Of Naval Research & \\
-135966 & CAIG: Can Earth System Models Run (Much) Faster Using "Chains"
-of Software States? & Computer Science & Menzies, Timothy James &
-National Science Foundation (NSF) & \\
-135410 & LAS DO4 OY- Menzies & Computer Science & Menzies, Timothy James
-& Laboratory for Analytic Sciences & \\
-135019 & Frameworks: THRIVE : a Transformative Tool for Successful
-Computational Science Software & Computer Science & Menzies, Timothy
-James & National Science Foundation (NSF) & \\
-134409 & SHF: Medium: Harmonizing Minds \& Machines (Optimizing
-Model-Based Software Engineering) & Computer Science & Menzies, Timothy
-James & National Science Foundation (NSF) & \\
-\end{longtable}
-}
 
 \clearpage
 \section{Extension and Engagement with Constituencies Outside the
@@ -3725,259 +3707,6 @@ Tutorial Presenter/Organizer:
 
 \end{itemize}
 
-\clearpage\subsection{Impact: the text of my successful ACM Fellow nomination}
-
-Menzies was (and continues to be) a pioneer and early adopter of using
-innovative AI methods for SE. In recognition of his work, in 2017 the SE
-mining software repositories community awarded him the Foundational
-Contribution Award for ``fundamental contributions in mining software
-repositories which helped others advance the state of the art.''
-
-\subsubsection{Pioneering Work}
-
-Menzies was one of the first researchers to report that data miners can
-find very strong signals within SE project data:
-
-\begin{itemize}
-\item
-  Menzies was one of the first to find defect predictors demonstrably
-  better than humans \textbf{{[}} (that paper is a 20 top-most cited
-  paper in SE in cites/year and 1826 total cites).~
-\item
-  Menzies was one of the first to apply Pareto reasoning for trading-off
-  software requirements \textbf{{[}} ~
-
-  \begin{itemize}
-  \item
-    Using novel mulit-objectve optimizers based on rule-based data
-    mining algorithms, Menzies found he could out-perform the
-    state-of-the-art to find better optimizations, in orders of
-    magnitude less time.~
-  \item
-    When applied at NASA in 2012, these methods \textbf{f}ound critical
-    errors in the Space Shuttle pad abort system.
-  \end{itemize}
-\item
-  In 2019, the ICSME conference gave Menzies' 2008 paper a ``most
-  influential'' award. That text mining work defined a cheap
-  ``occasional second opinion'' policy for finding more bugs in code
-  comments, quicker \textbf{.}
-\item
-  Menzies was the first to demonstrate large scale transfer learning of
-  models between SE projects in different continents \textbf{.}
-\item
-  When issues of fairness testing became prominent~ in SE, Menzies
-  became a leader in that field, applying ~ optimization methods to
-  learn better, fairer, classifiers~ \textbf{.}
-\item
-  Menzies\textquotesingle{} research has been applied commercially
-  around the world.~
-
-  \begin{itemize}
-  \item
-    Turkish researchers found that when commercial teams restricted code
-    inspections to 25 percent of the files identified using Menzies'
-    algorithms, they found 88\% of the existing code defects in
-    software.~
-  \item
-    Those defect prediction methods have been commercialized and
-    deployed at Chevron, Northrop Grumman, LogLogic, Inc., and Compagnie
-    Financière Alcatel.
-  \end{itemize}
-\end{itemize}
-
-\subsubsection{Raised the Bar in Software Analytics to a New Level}
-
-Decades before the ACM (or the mining software repositories community)
-advocated for open science standards, Menzies was an early adopter of
-open science, always publishing his papers' scripts and data.
-Accordingly:
-
-\begin{itemize}
-\item
-  ~His methods have been widely cited. For example, his 2006 paper
-  currently has 1858 citations.
-\item
-  His methods have been widely copied. By 2017, a fifth of the top
-  Google Scholar Metrics papers (in IEEE Transactions on SE) used
-  artifacts popularized and published by Menzies~
-\item
-  As part of that work, Menzies found that many SE data mining papers
-  are not reproducible since their data was unavailable. Hence Menzies
-  developed PROMISE-\/- a ~ repository of software data as well as the
-  PROMISE conference series PROMISE~ has been used for decades, in
-  thousands of papers, by other researchers
-\end{itemize}
-
-\textbf{\underline{AI SHOULD BE CUSTOMIZED FOR SOFTWARE ENGINEERING\\
-}}Menzies' research teaches us that SE is subtly different to many of
-the problems students in the AI community, Hence, as shown in many of
-his papers, it is best to customize AI before applying it to SE. For
-example:
-
-\begin{itemize}
-\item
-  Optimization methods for numerical systems is often ineffective in
-  complex software systems where each "if" statement divides the
-  software into regions with different properties. Fortunately, many of
-  those regions contain repeated structures. Menzies' nonparametric
-  optimizers exploit that repetition (by learning regions of similarity
-  and knowing when to jump to other regions ~
-\item
-  In this way, Menzies' optimizers can quickly learn how to make code
-  run quicker, make web servers handle more traffic, and compile
-  programs faster (even for systems with millions of configuration
-  options).~
-\end{itemize}
-
-\subsubsection{Specific contributions}
-
-\textbf{For SE applications, Menzies showed that \underline{applying AI
-approaches ``out of the box'' is not advisable for SE}}. Rather, AI
-should be customized for SE data and applications. Menzies' methods
-exploit ``repetitions'' in SE artifacts. Maintainable software contains
-repeated copies of structures familiar to many developers. Within
-similar regions, Menzies' methods sample sparingly before quickly cv
-moving on elsewhere. This approach finds better models, orders of
-magnitude faster than the prior state of the art \textbf{.} For example:
-
-\begin{itemize}
-\item
-  In 2012, when applied at NASA, Menzies' repetitions-aware technology
-  found critical errors in the Space Shuttle's pad abort system.
-\item
-  In 2019, the ICSME conference gave his 2008 paper a ``most
-  influential'' award. That text mining work exploited SE repetitions to
-  define a cheap ``occasional second opinion'' policy for finding more
-  bugs in code comments, quicker
-\item
-  In 2020, his repetitions-aware optimizers scaled up to a much larger
-  space of configurations than the then state-of-the-art.
-\end{itemize}
-
-\textbf{By his example, Menzies \underline{raised the bar in software
-analytics to a new level}.} Decades before the ACM (or the mining
-software repositories community) were advocating for open science
-standards, Menzies was an early adopter of open science, always
-publishing his papers' scripts and data. His methods were copied by
-hundreds of other researchers (e.g. his work is a 20 top-most cited
-paper in SE in cites/year). For decades, Menzies created and curated an
-open repository of SE data used in thousands of papers by other
-researchers \textbf{{[}}By 2017, a fifth of the top Google Scholar
-Metrics papers (in IEEE Transactions on SE) used artifacts popularized
-and published by Menzies. In 2017 the SE mining software repositories
-community awarded him the Foundational Contribution Award for
-``fundamental contributions in mining software repositories which helped
-others advance the state of the art.''~
-
-~
-
-\subsubsection{\texorpdfstring{Most significant leadership roles
-}{Most significant leadership roles }}
-
-\begin{itemize}
-\item
-  Editor-in-chief Automated SE Journal (2020-). Since taking on that
-  role in 2020, this journal's impact factor has
-  \textbf{\underline{doubled}}.
-\item
-  Co-general chair, ACM International Conference on Software Maintenance
-  (2016). Organized at a time of state-level legislation on gender
-  access(the infamous ``bathroom'' laws), Menzies did much work with the
-  LGBT community to enhance their safety and comfort.
-\item
-  Co-program chair, ACM Conference on Automated SE (2012). Menzies had a
-  pivotal organization role here in managing reviewers and selecting
-  papers for a record number of submissions to ASE.
-\item
-  Steering committee member: ACM Automated SE conference (2012-). During
-  the covid crisis, this was a busy task.
-\item
-  SE research chair, NASA software IV\&V center (2002-2005). Menzies was
-  the only Ph.D. inside the firewalls of a \$6M software assurance
-  research program. Administered by NASA civil servants, Menzies' role
-  was to comment on academic quality of submissions, and to help monitor
-  projects.
-\item
-  Founder and Curator, PROMISE repository of SE data
-  \textbf{{[}Me12{]}}. In 2018,Google Scholar list his
-  \textbf{{[}Me06{]}} paper as one of the ``most cited'' SE paper in
-  IEEE Transactions on SE (2012-2017). A fifth of those papers based
-  their research on papers from the PROMISE repository. For Menzies'
-  work on this repository, he won the Inaugural Mining Software
-  Repositories Foundational Contribution Award (2017)~
-\item
-  Co-chair for the 2020,2021 IEEE Awards for Lifetime Achievement,
-  Distinguished Service, Distinguished Education, Distinguished Synergy,
-  Distintingused Women Leadership Award. In this role, Menzies doubled
-  the number of applicants for these awards.
-\item
-  Associate Editor, IEEE Transactions SE, (2010-2018, 2020-)~
-\item
-  Associate Editor Information and Software Technology (2017-2020)
-\item
-  Menzies is one of few academics, who have been invited to serve as a
-  reviewer for top conferences in both SE and AI, including IJCAI, AAAI,
-  ICML, the ACM/IEEE Automated SE, and the ACM/IEEE International
-  Conference on SE.
-\end{itemize}
-
-In summary, Menzies has been honored with\\
-\strut \\
-(a)~ An ACM Fellow (2025)
-
-(b) an IEEE Fellow award (2018);\\
-(c) An ASE Fellow award (2023)\\
-(d) a Foundational Contribution Award from the Mining Software
-repositories community (2017);\\
-(e ) an award from NASA headquarters from NASA's Chief of Mission
-Assurance (2005)\\
-(f) distinguished paper awards at the top conferences in his field
-(FSE'21, ICSE'19, ICMSE'19);\\
-(g) awards for his work on conference and journal reviewing (2011-2018)
-
-Details follow:
-
-\begin{itemize}
-\item
-  2023: The steering committee of the Automated Software Engineering
-  conference appoints Menzies an ASE Fellow.
-\item
-  ~2021: distinguished (best) paper award, ACM Joint European Software
-  Engineering Conference and Symposium on the Foundations of Software
-  Engineering.~
-\item
-  2019: distinguished (best) paper award, International Conference on
-  Software Engineering
-\item
-  2019: most influential paper award for his 2009 paper, "Automated
-  severity assessment of software defect reports'', International
-  Conference on Software Maintenance \textbf{~}
-\item
-  2018: appointed IEEE Fellow
-\item
-  2018: best reviewer, \emph{Journal of Software \& Systems}~
-\item
-  2017: MSR (Mining Software Repositories) Foundational Contribution
-  Award in "Recognition of fundamental contributions in the field of
-  data mining software repositories which helped others advance the
-  state of the art.''
-\item
-  2016: outstanding reviewer award, I\emph{nformation and Software
-  Technology}
-\item
-  2011-2018: distinguished reviewer, \emph{ACM TOSEM} (only person to be
-  awarded this for each year 2011 to 2018).
-\item
-  2010 : West Virginia University's College of Engineering, Outstanding
-  Researcher
-\item
-  2005: As science chair at a NASA facility, Menzies received a
-  commendation award from NASA's Chief of Mission Assurance saying:
-  "...A great researcher in his own right, ...Tim has raised the bar on
-  quality and level of work {[}expected{]} from our researchers."
-\end{itemize}
-
 \clearpage
 \section{Service to the University and Professional Societies}
 
@@ -3993,7 +3722,7 @@ Details follow:
 \item
   Member: Departmental working group on ethics
 \item
-  Member: Departmental awards committee
+  Chair, Departmental awards committee (previously, member)
 \item
   Chair, SE search committee 2022-2023 (*)
 \item
@@ -4025,7 +3754,8 @@ Details follow:
 
 \begin{itemize}
 \item
-  Member, 2024 IEEE Fellow application review committee
+  Member, IEEE Fellow application review committee (2024, 2026);
+  invited to the 2027 IEEE Fellows evaluation committee
 \item
   Roving member, IEEE Technical Council on SE:
 
@@ -4227,7 +3957,7 @@ Details follow:
 
 2026
 
-ICSE 2026, FSE'26, ICSE NEIR'26. ISSTA'26, CAIN'26,
+ICSE 2026, FSE'26, ICSE NIER'26. ISSTA'26, CAIN'26, ESEM'26
 
 \begin{itemize}
 \item
@@ -4237,8 +3967,8 @@ ICSE 2026, FSE'26, ICSE NEIR'26. ISSTA'26, CAIN'26,
   \item
     ICSE'25, FSE\textquotesingle25, SANER\textquotesingle25,
     ESEM\textquotesingle25, CAIN\textquotesingle25,
-    AAAI(ethics)\textquotesingle25; 2027 (invited): MSR, SANER, CAIN,
-    AAAI (AI for Social Impact)
+    AAAI(ethics)\textquotesingle25; 2027 (invited): ISSTA, FSE, ICSE
+    NIER, MSR, SANER, CAIN, AAAI (AI for Social Impact)
   \end{itemize}
 \end{itemize}
 
