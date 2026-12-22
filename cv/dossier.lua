@@ -155,6 +155,14 @@ function Pandoc(doc)
       goto continue
     end
     if skip then goto continue end
+    -- explicit page breaks of the docx (pandoc drops them). The others are:
+    -- after the SFR image, before "3.Scholarly..." (below), before "B. IMPACT" (Makefile)
+    if s:match('^Research funding %(') then
+      out:insert(pandoc.RawBlock('latex', '\\par\\endgroup'))
+    end
+    if s:match('^Research funding %(') or s:match('^V%.%s') then
+      out:insert(pandoc.RawBlock('latex', '\\clearpage'))
+    end
     if b.t == 'Para' and caps(s) and #s > 14 and #s < 90 then
       if s:match('^%s*[IVX]+%.') then
         front = false
@@ -187,6 +195,8 @@ function Pandoc(doc)
       if front and not opened then
         opened = true
         out:insert(pandoc.Header(1, pandoc.Inlines('Summary')))
+        -- the bio is one page in the docx: set it slightly smaller so it still is
+        out:insert(pandoc.RawBlock('latex', '\\enlargethispage{2\\baselineskip}\\begingroup\\small'))
       end
     end
     ::continue::

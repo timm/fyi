@@ -85,11 +85,11 @@
 \renewcommand{\thesection}{\Roman{section}.}
 \renewcommand{\thesubsection}{\thesection\Alph{subsection}.}
 \renewcommand{\thesubsubsection}{\thesubsection\arabic{subsubsection}.}
-\newcommand{\sectionbreak}{\clearpage}
+% page breaks: only where the docx has them (see dossier.lua)
 \titleformat{\section}{\LARGE\sffamily\bfseries}{\thesection}{0.6em}{}[{\vspace{3pt}\color{ncsured}\titlerule[2pt]}]
 \titleformat{\subsection}{\large\sffamily\bfseries\color{ncsured}}{\thesubsection}{0.8em}{\MakeUppercase}
 \titleformat{\subsubsection}{\normalsize\sffamily\bfseries\scshape\color{ncsured}}{\thesubsubsection}{0.8em}{}
-\titlespacing*{\section}{0pt}{6pt}{16pt}
+\titlespacing*{\section}{0pt}{22pt}{14pt}
 \titlespacing*{\subsection}{0pt}{14pt}{6pt}
 \titlespacing*{\subsubsection}{0pt}{9pt}{3pt}
 \usepackage{fancyhdr}
@@ -138,7 +138,12 @@ URL: {\color{ncsured}\texttt{http://timm.fyi}}\par}\vspace{0.3in}
 
 \section{Summary}
 
-\begin{wrapfigure}{r}{2.9in}\vspace{-10pt}\includegraphics[width=2.9in]{media/image2.png}\vspace{-10pt}\end{wrapfigure}Tim
+\enlargethispage{2\baselineskip}\begingroup\small
+
+\begin{wrapfigure}{r}{2.9in}\vspace{-10pt}\includegraphics[width=2.9in]{media/image2.png}\par\vspace{2pt}
+{\footnotesize\raggedright (*) This figure is \textbf{adjusted for inflation at 3\% per annum}.
+After this line, in this document, all dollars will be \textbf{reported
+as their raw values} (i.e. unadjusted for inflation).\par}\vspace{-8pt}\end{wrapfigure}Tim
 Menzies (\textbf{ACM Fellow},~\textbf{IEEE Fellow},~\textbf{ASE Fellow},
 Ph.D., UNSW, 1995) is a~\textbf{full Professor}~in Computer Science at
 North Carolina State where he explores how to make best decisions using
@@ -219,9 +224,9 @@ committee. From 2001 to 2003 he was SE Research Chair at NASA's IV\&V
 Facility. He is one of few academics invited to review for top venues in
 both SE (ICSE, FSE, ASE) and AI (IJCAI, AAAI, ICML).
 
-(*) This figure is \textbf{adjusted for inflation at 3\% per annum}.
-After this line, in this document, all dollars will be \textbf{reported
-as their raw values} (i.e. unadjusted for inflation).
+\par\endgroup
+
+\clearpage
 
 \subsection{Research funding (2016-2026): \$5,897,813}
 
@@ -355,7 +360,7 @@ half) & \$499,387 \\
 \item
   17 NCSU Ph.D. students (as committee chair); 24 in my career.
 \item
-  5 current Ph.D. students
+  6 current Ph.D. students
 \item
   In December 2023, I graduated 5 in one ceremony (a departmental
   record)
@@ -634,7 +639,7 @@ Other: PhD Fellowships & - & - & - & & \\
 \bottomrule\noalign{}
 \endlastfoot
 PhD (chair/co-chair), graduated & 24 & 24 & 1 \\
-PhD (chair/co-chair), current & - & 20 & 5 \\
+PhD (chair/co-chair), current & - & 20 & 6 \\
 MS (chair/co-chair), graduated & 32 & 7 & \\
 MS (chair/co-chair), current & - & - & \\
 Undergraduate advisees, graduated & 7 & 5 & \\
@@ -1140,7 +1145,7 @@ I am or was chair or co-chair of the advisory committee for the
 following research students by thesis (students who have graduated = 24
 PhD + 32 MS):
 
-Student working towards a degree (5 PhD):
+Students working towards a degree (6 PhD):
 
 \begin{itemize}
 \item
@@ -1184,7 +1189,9 @@ Student working towards a degree (5 PhD):
 \item
   \textbf{Zhi Zhang}
 \item
-  \textbf{Linxiao Lo}
+  \textbf{Lingjun Liu}
+\item
+  \textbf{Lunxiao Li}
 \end{itemize}
 
 Completed Ph.D.:
@@ -1216,7 +1223,7 @@ Completed Ph.D.:
   Shrikanth Chandrasekaran (Dec 2021) Taming Confusion in Software
   Engineering
 \item
-  Rui Sui (Jan 7 2021) On the Value of Hyperparameter Optimization in
+  Rui Shu (Jan 7 2021) On the Value of Hyperparameter Optimization in
   Security
 \item
   Tianpei (Patrick) Xia (Dec 2021) Assessing the Health Status of Open
@@ -1487,6 +1494,20 @@ New papers are {[}RANKED{]} using the Publications Committee spreadsheet
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{{[}RANK=A{]}} \textbf{\underline{Andre Lustosa}}, Tim Menzies: Less Noise, More Signal: the DRR Effect for Better Optimizations of a Range of SE Tasks. IEEE Trans. Software Eng. (2026)
+\item
+  \textbf{{[}RANK=A{]}} Yun Peng, Jun Wan, Xiaoxue Ren, Tim Menzies, Michael R. Lyu: On the Time Efficiency of Code Generated and Optimized by Large Language Models. IEEE Trans. Software Eng. (2026), doi:10.1109/TSE.2026.3709872
+\item
+  \textbf{{[}RANK=A{]}} Lohith Senthilkumar, Tim Menzies: Can Large Language Models Improve SE Active Learning via Warm-Starts? ACM Trans. Softw. Eng. Methodol. (2026)
+\item
+  \textbf{{[}RANK=A{]}} Lohith Senthilkumar, Tim Menzies: From Brittle to Robust: Improving LLM Annotations for SE Optimization. Empir. Softw. Eng. (2026)
+\item
+  \textbf{{[}RANK=A{]}} \textbf{\underline{Kishan Kumar Ganguly}}, Tim Menzies: From Coverage to Causes: Data-Centric Fuzzing for JavaScript Engines. Inf. Softw. Technol. (2026)
+\item
+  \textbf{\underline{Amirali Rayegan}}, Tim Menzies: Minimal Data, Maximum Clarity: A Heuristic for Explaining Optimization. J. Syst. Softw. (2026)
+\item
+  Tim Menzies, \textbf{\underline{Srinath Srinivasan}}, \textbf{\underline{Kishan Kumar Ganguly}}: Can AI be Easy? Lessons Learned from the EZR.py Toolkit. Softw. Pract. Exp. (2026)
 \item
   \textbf{\underline{{[}RANK=A{]}}
   \href{https://dblp.org/pid/222/3171.html}{Rahul
@@ -2241,6 +2262,16 @@ Note: my students are publishing at very senior venues.
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \item
+  \textbf{{[}RANK=A{]}} \textbf{\underline{Kishan Kumar Ganguly}}, Tim Menzies: How Low Can You Go? The Data-Light SE Challenge. FSE 2026
+\item
+  \textbf{{[}RANK=A{]}} Tim Menzies, Tao Chen, Yulong Ye, \textbf{\underline{Kishan Kumar Ganguly}}, \textbf{\underline{Amirali Rayegan}}, \textbf{\underline{Srinath Srinivasan}}, \textbf{\underline{Andre Lustosa}}: MOOT: a Repository of Many Multi-Objective Optimization Tasks. MSR 2026
+\item
+  \textbf{{[}RANK=A{]}} \textbf{\underline{Srinath Srinivasan}}, Tim Menzies: Beyond the Prompt: Assessing Domain Knowledge Strategies for High-Dimensional LLM Optimization in Software Engineering. MSR 2026 (Registered Reports track)
+\item
+  \textbf{{[}RANK=A{]}} Tim Menzies, Paris Avgeriou, Robert Feldt, Mauro Pezz\`e, Abhik Roychoudhury, Miroslaw Staron, Sebastian Uchitel, Thomas Zimmermann: SE Journals in 2036: Looking Back at the Future We Need to Have. ICSE 2026 (Future of SE track)
+\item
+  \textbf{\underline{Kishan Kumar Ganguly}}, Tim Menzies: Zoom, Don't Wander: Why Regional Search Outperforms Pareto Reasoning and Global Optimization in Budget-Constrained SBSE. SSBSE 2026
+\item
   Tim Menzies: Model Review: A PROMISEing
   Opportunity.~\href{https://dblp.org/db/conf/promise/promise2023.html\#Menzies23}{PROMISE~2023}:~64-68
 \item
@@ -2864,6 +2895,8 @@ International Symposium on Search Based Software Engineering, 96-111,
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \item
+  \textbf{\underline{Rahul Yedida}}, Tim Menzies, Nicole Novielli: The Impact of AI on Productivity and Code (guest editors' introduction). IEEE Softw. 43(4), July/August 2026, doi:10.1109/MS.2026.3683172
+\item
   \textbf{{[}RANK=B{]}}
   \href{https://dblp.org/pid/116/6719.html}{Brittany Johnson},~Tim
   Menzies: \textbf{AI in State Courts: Navigating Innovation and Ethics
@@ -3072,6 +3105,8 @@ International Symposium on Search Based Software Engineering, 96-111,
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
+\item
+  Tim Menzies, \textbf{\underline{Kishan Kumar Ganguly}}: From Verification to Herding: Exploiting Software's Sparsity of Influence. VERIFAI 2026 workshop
 \item
   T Menzies, \textbf{\underline{K Peng, A Lustosa,}} Fairer Software
   Made Easier (using" Keys"), RAISE\textquotesingle21: an
@@ -3622,6 +3657,8 @@ University}
   Consultant, Expert systems, 1985-1988
 \end{itemize}
 
+\clearpage
+
 \section{Technological and Managerial Innovation}
 
 \subsection{Technology Transfer}
@@ -3685,7 +3722,7 @@ Tutorial Presenter/Organizer:
 
 \end{itemize}
 
-\subsection{Impact: the text of my successful ACM Fellow nomination}
+\clearpage\subsection{Impact: the text of my successful ACM Fellow nomination}
 
 Menzies was (and continues to be) a pioneer and early adopter of using
 innovative AI methods for SE. In recognition of his work, in 2017 the SE
