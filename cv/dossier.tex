@@ -1,0 +1,4439 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  10pt,
+]{extarticle}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\usepackage{setspace}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% Layout after the CSC dossier house style: Libertine body, Biolinum headings,
+% red headings (NC State #CC0000), running header, title page.
+\usepackage{libertine}
+\setmonofont[Scale=MatchLowercase]{Inconsolatazi4-Regular.otf}
+\usepackage{xcolor}
+\definecolor{ncsured}{HTML}{CC0000}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=2.4em}
+\setlist[itemize,1]{label={\raisebox{0.35ex}{\rule{0.45ex}{0.45ex}}}}
+\setlist[itemize,2]{label={--}}
+\usepackage{wrapfig}
+\usepackage{titlesec}
+% numbering as in the house style: III. / III.A. / III.A.1.
+\setcounter{secnumdepth}{3}
+\renewcommand{\thesection}{\Roman{section}.}
+\renewcommand{\thesubsection}{\thesection\Alph{subsection}.}
+\renewcommand{\thesubsubsection}{\thesubsection\arabic{subsubsection}.}
+\newcommand{\sectionbreak}{\clearpage}
+\titleformat{\section}{\LARGE\sffamily\bfseries}{\thesection}{0.6em}{}[{\vspace{3pt}\color{ncsured}\titlerule[2pt]}]
+\titleformat{\subsection}{\large\sffamily\bfseries\color{ncsured}}{\thesubsection}{0.8em}{\MakeUppercase}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\scshape\color{ncsured}}{\thesubsubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{6pt}{16pt}
+\titlespacing*{\subsection}{0pt}{14pt}{6pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{3pt}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\itshape Dossier}
+\fancyhead[C]{\footnotesize\itshape Tim Menzies, Professor, Department of Computer Science}
+\fancyhead[R]{\footnotesize\itshape 2025--2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{12pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\LTpre}{3pt}
+\setlength{\LTpost}{3pt}
+\sloppy
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  colorlinks=true,
+  linkcolor={black},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={black},
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\setstretch{1}
+\begin{titlepage}\centering\vspace*{2.3in}
+{\Huge\sffamily\bfseries DOSSIER\par}\vspace{8pt}
+{\Large\bfseries For Year 2025--2026\par}\vspace{0.9in}
+{\large\bfseries Tim Menzies\par}
+{\large Professor\par Department of Computer Science\par North Carolina State University\par
+Email: {\color{ncsured}\texttt{tjmenzie@csc.ncsu.edu}}\par
+URL: {\color{ncsured}\texttt{http://timm.fyi}}\par}\vspace{0.3in}
+{\large Last update: \today\par}
+\end{titlepage}
+\thispagestyle{plain}
+
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio]{./media/image1.png}\clearpage
+
+\section{Summary}
+
+\begin{wrapfigure}{r}{2.9in}\vspace{-10pt}\includegraphics[width=2.9in]{media/image2.png}\vspace{-10pt}\end{wrapfigure}Tim
+Menzies (\textbf{ACM Fellow},~\textbf{IEEE Fellow},~\textbf{ASE Fellow},
+Ph.D., UNSW, 1995) is a~\textbf{full Professor}~in Computer Science at
+North Carolina State where he explores how to make best decisions using
+the least amount of data. He is the director of the Irrational Research
+lab (mad scientists r\textquotesingle us) and the author of
+over~\textbf{300 publications}~(refereed) with 26,644 citations and an
+h-index of 76. He has graduated~\textbf{24 Ph.D. students}, and has been
+a lead researcher on projects for NSF, NIJ, DoD, NASA, USDA (total
+funding of~\textbf{\$19+ million (*)}) as well as joint research work
+with private companies. Prof. Menzies is the~\textbf{editor-in-chief}~of
+the Automated Software Engineering journal and~\textbf{associate editor
+of TSE}~(IEEE Transactions on Software Engineering) and other leading SE
+journals. For more, see his web site \url{https://timm.fyi}.
+
+\textbf{Pioneering impact on practice.} Dr. Menzies was one of the first
+to show that data miners find strong signals in software project data.
+His 2007 \emph{IEEE TSE} paper was one of the first to learn defect
+predictors that out-perform human inspection. It has over 1,800
+citations, is one of the 20 most cited SE papers (in cites per year),
+and TSE later invited a retrospective on it as one of the most
+influential papers of the journal's fourth decade. In one Turkish
+telecommunications study, teams that inspected only the 25\% of files
+flagged by his methods found 88\% of the defects. His methods were
+commercialized and deployed at Chevron, Northrop Grumman, LogLogic and
+Alcatel. At NASA, they found critical errors in the Space Shuttle's pad
+abort system (2012); the Software Engineering Institute used them to
+guide costly updates to Department of Defense software; and NASA's Jet
+Propulsion Laboratory adopted a cost model based on his research as its
+official tool for software cost prediction (2016).
+
+\textbf{AI, customized for SE.} A central lesson of his work is that AI
+should not be applied to SE ``out of the box''. Software contains many
+repeated structures; his methods sample each such region sparingly, then
+move on. This finds better models, orders of magnitude faster than the
+prior state of the art. His 2002 paper with Martin Feather was one of
+the first to reason about requirements trade-offs on the Pareto frontier
+(now a standard technique). His FLASH optimizer (\emph{IEEE TSE} 2020)
+tunes systems with millions of configuration options. He was the first
+to show large-scale transfer of defect models between projects on
+different continents (830+ citations). When fairness became a concern in
+SE, he quickly became a leader there too (FSE'21 distinguished paper).
+The common theme is frugal AI: competitive results from very little
+data.
+
+\textbf{Raising the bar for open science.} Decades before the ACM
+advocated open science, Dr. Menzies published the scripts and data for
+all his papers. Finding that many SE data mining results could not be
+reproduced, he founded the PROMISE repository and conference series.
+PROMISE has been used in thousands of papers (1,350+ citations), and by
+2017 nearly a fifth of the most-cited \emph{IEEE TSE} papers used
+artifacts that he popularized. For this, the MSR community gave him its
+inaugural Foundational Contribution Award (2017). He continues this work
+with MOOT, a repository of 100+ SE optimization tasks, and as co-chair
+of artifact evaluation tracks at FSE, ICSE and ASE.
+
+\textbf{Recognition.} He is a Fellow of the ACM (2024, ``for
+contributions to the foundation and application of AI to SE''; the fifth
+ACM Fellow in NC State CS), the IEEE (2018) and ASE (2023). In 2026 he
+was inducted into the inaugural class of the ACM SIGSOFT Software
+Engineering Academy, and was named a Springer Nature Editor of
+Distinction. Other honors include the ICSM Most Influential Paper award
+(2019), distinguished paper awards at ICSE'19 and FSE'21, distinguished
+reviewer for \emph{ACM TOSEM} (the only person so named every year
+2011--2018), and a commendation from NASA's Chief of Mission Assurance:
+``a great researcher in his own right \ldots{} Tim has raised the bar on
+quality.'' He is IEEE TSE's fourth-most published author of the last 20
+years, and Google Scholar ranks him \#1 for defect prediction and \#2
+for automated SE and for software cost estimation.
+
+\textbf{Leadership and mentoring.} He has graduated 24 Ph.D. students
+(five in a single ceremony in December 2023, a departmental record), who
+publish at TSE, TOSEM, EMSE, ICSE and FSE. Since 2022 he has been
+Editor-in-Chief of the \emph{Automated Software Engineering} journal,
+and he is an associate editor of IEEE TSE. He was co-general chair of
+ICSM'16, co-program chair of ASE'12, a steering committee member of ASE,
+area chair for ICSE and ASE 2026, and a member of the IEEE Fellow review
+committee. From 2001 to 2003 he was SE Research Chair at NASA's IV\&V
+Facility. He is one of few academics invited to review for top venues in
+both SE (ICSE, FSE, ASE) and AI (IJCAI, AAAI, ICML).
+
+(*) This figure is \textbf{adjusted for inflation at 3\% per annum}.
+After this line, in this document, all dollars will be \textbf{reported
+as their raw values} (i.e. unadjusted for inflation).
+
+\subsection{Research funding (2016-2026): \$5,897,813}
+
+\begin{itemize}
+\item
+  From industry \$1,161,800 (incl. L3Harris \$316,000, 2025), from NSF:
+  \$3,470,991,\\
+  from NSA: \$1,120,022; from DARPA \$70,000; from SEI \$75,000
+\end{itemize}
+
+\emph{Research funding detail, 2016--2026 (from my funding records;
+co-PI grants show the full award).}
+
+{\def\LTcaptype{} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0691}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1876}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0888}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.5114}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1382}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Year}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Sponsor}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Type}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Project}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\textbf{Amount}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2025 & L3Harris & Industry & Augmented fuzzing (my share as PI
+\$218,693) & \$316,000 \\
+2024 & LAS (NSA) & NSA & Hold that thought & \$128,000 \\
+2023 & LAS (NSA) & NSA & Data mining + semi-supervised learning &
+\$173,402 \\
+2023 & diveplan & Industry & Data synthesis & \$50,000 \\
+2022 & Facebook/Meta & Industry & Good via construction (Y3) &
+\$50,000 \\
+2022 & LAS (NSA) & NSA & Data synthesis & \$171,811 \\
+2021 & Crown Consulting & Industry & Model-Based Engineering &
+\$45,800 \\
+2020 & Facebook & Industry & Good via construction (Y2) & \$50,000 \\
+2020 & IBM & Industry & Global University Program Academic Award &
+\$40,000 \\
+2020 & LAS (NSA) & NSA & Deep learning & \$135,000 \\
+2020 & LAS (NSA) & NSA & Fairness is a choice & \$255,000 \\
+2020 & Lexis Nexis & Industry & Smoke (text mining to predict M\&A) &
+\$50,000 \\
+2019 & Darpa & DARPA & Sail-on: V\&V of AI & \$70,000 \\
+2019 & Facebook & Industry & Good via construction & \$50,000 \\
+2019 & LAS (NSA) & NSA & How safe is this conclusion & \$186,809 \\
+2019 & Lexis Nexis & Industry & Leverage (year2) & \$120,000 \\
+2019 & NSF & NSF & Empirical SE for Computational Science & \$592,129 \\
+2019 & NSF & NSF & Mega-Transfer & \$499,371 \\
+2019 & NSF & NSF & Science of Vulnerability Detection (co-PI; my share
+half) & \$499,387 \\
+2019 & NSF & NSF & Workforce Empowerment (co-PI; my share \$98,000) &
+\$950,139 \\
+2018 & IBM & Industry & Analytics: SE faculty award & \$40,000 \\
+2018 & LAS (NSA) & NSA & How to make a magician & \$35,000 \\
+2018 & Lexis Nexis & Industry & Cloud configuration + test cases &
+\$110,000 \\
+2018 & Lexis Nexis & Industry & Entity recognition & \$40,000 \\
+2018 & NSF & NSF & Empirical SE for Computational Science & \$124,600 \\
+2017 & IBM & Industry & Automated SE: Faculty grant & \$40,000 \\
+2017 & LAS (NSA) & NSA & Privatized data sharing & \$35,000 \\
+2017 & Lexis Nexis & Industry & The agreement machine & \$35,000 \\
+2017 & Lexis Nexis & Industry & Validation lab & \$35,000 \\
+2017 & NSF & NSF & Autotuning (co-PI) & \$450,000 \\
+2016 & IBM & Industry & Automated SE: Faculty grant & \$40,000 \\
+2016 & Lexis Nexis & Industry & Optimization of ML for Big Data &
+\$50,000 \\
+2016 & NSF & NSF & REU: Science of Software & \$355,365 \\
+2016 & SEI & Other & Optimization business process & \$75,000 \\
+& & & \textbf{Total (2016--2026)} & \textbf{\$5,897,813} \\
+\end{longtable}
+}
+
+\subsection{Recognition (2016-2026)}
+
+\begin{itemize}
+\item
+  ACM SIGSOFT Software Engineering Academy, inaugural class (2026)
+\item
+  Springer Nature Editor of Distinction (Editorial Contribution Award),
+  2026, for 15+ years of service to the Automated Software Engineering
+  journal
+\item
+  ACM Fellow (2024)
+\item
+  IEEE Fellow (2018)
+\item
+  ASE Fellow (2023)
+\item
+  Distinguished paper award, FSE'21\footnote{FSE\textquotesingle21: Bias
+    in Machine Learning Software: Why? How? What to Do? J Chakraborty, S
+    Majumder, Tim Menzies}
+\item
+  IEEE TSE invited a retrospective on a 2007 article, calling it one of
+  the most influential papers of TSE's 4\textsuperscript{th}
+  decade\footnote{TSE'07: Menzies, Tim, Jeremy Greenwald, and Art Frank.
+    "Data mining static code attributes to learn defect
+    predictors."~IEEE transactions on software engineering~33.1 (2007):
+    2-13.}
+\item
+  I am IEEE TSE's fourth-most published author in the last 20 years
+  (with 33 papers).
+\item
+  Google scholar metrics reports that:
+
+  \begin{itemize}
+  \item
+    I am one of the top three most-cited researchers in this
+    department\footnote{\href{https://scholar.google.com/citations?hl=en&view_op=search_authors&mauthors=computer+science+ncstate&btnG=}{\url{https://scholar.google.com/citations?hl=en&view_op=search_authors&mauthors=computer+science+ncstate&btnG=}}}.
+  \item
+    I am ranked \#1 for ``defect prediction''; \#2 for ``automated SE'';
+    \#2 for ``software cost estimation''; \#4 for ``ai4se''; \#4 for
+    ``se4ai''
+  \end{itemize}
+\end{itemize}
+
+\subsection{Graduated Ph.D.s (2016-2026)}
+
+\begin{itemize}
+\item
+  17 NCSU Ph.D. students (as committee chair); 24 in my career.
+\item
+  5 current Ph.D. students
+\item
+  In December 2023, I graduated 5 in one ceremony (a departmental
+  record)
+\item
+  I am pleased to report that all these students published their work in
+  ``A'' ranked venues; e.g. in the last five years:
+
+  \begin{itemize}
+  \item
+    IEEE Trans. Software Eng (20);
+  \item
+    Empirical Software Eng. (12);
+  \item
+    ACM Trans. Software Eng. Methodology (4);
+  \item
+    FSE~ (4);
+  \item
+    Expert Syst. Appl.~ (4);
+  \item
+    Information and Software Technology (3);
+  \item
+    MSR (4);
+  \item
+    ICSE~(3);
+  \item
+    ASE (3).
+  \end{itemize}
+\end{itemize}
+
+\subsection{\texorpdfstring{ External service
+(2016-2026)}{ External service (2016-2026)}}
+
+\begin{itemize}
+\item
+  Appointed editor in chief
+
+  \begin{itemize}
+  \item
+    Automated Software Engineering Journal (2022- now)
+  \end{itemize}
+\item
+  IEEE Technical Councils on SE:
+
+  \begin{itemize}
+  \item
+    co-chair of their awards committee
+  \end{itemize}
+\item
+  IEEE Fellow review board
+
+  \begin{itemize}
+  \item
+    Member, review committee 2024, \textbf{2026, 2027}
+  \end{itemize}
+\item
+  Associate Editor :
+
+  \begin{itemize}
+  \item
+    IEEE TSE,
+  \item
+    Communications ACM, IEEE Software
+  \end{itemize}
+\item
+  Area-chair
+\end{itemize}
+
+ICSE 2026, ASE 2026
+
+\begin{itemize}
+\item
+  PC member,
+
+  \begin{itemize}
+  \item
+    numerous times, for ISSTA, ICSE, FSE, ASE, MSR, ESEM, SANER; 2027
+    (invited): MSR, SANER, CAIN, AAAI (AI for Social Impact)
+  \end{itemize}
+\end{itemize}
+
+\subsection{Internal NCSU Service (2016-2026)}
+
+\begin{itemize}
+\item
+  Convener, SE focus group
+\item
+  Numerous departmental committees
+
+  \begin{itemize}
+  \item
+    Search committees (3, two as chair);
+  \item
+    Departmental ethics taskforce,
+  \item
+    Awards committee (and Carla Savage awards)
+  \item
+    Publications committee
+
+    \begin{itemize}
+    \item
+      This one, I am very proud of. This committee ranks our publication
+      venues A,B,C. Many people said it could not be done. Certainly,
+      the rankings of a few venues have been contentious. But we now
+      have 100s of venues where the faculty have agreed on the ranking.
+      And as of the time of this writing, those rankings will be used at
+      our time of review (though it remains to be seen how the new
+      faculty review process will use that resource).
+    \end{itemize}
+  \end{itemize}
+\end{itemize}
+
+\subsection{Teaching (2016-2026)}
+
+\begin{itemize}
+\item
+  Created new grad classes on SE for AI\\
+  Created new grad class ``How to be a Software Guru'' (discussing the
+  craft of programming)
+\item
+  New for 2026: created csc491/591 (applied AI and LLM systems), a
+  combined undergraduate and graduate class
+\item
+  Taught csc510 (intro to SE), many times. The highlight here was 2025:
+  added LLMs to the requirements engineering phase with much success.
+  Prior to 2025, student projects were often unimaginative. But this
+  year, thanks to some LLM RAGs and some prompting strategies, students
+  developed highly innovative (e.g.) requirements engineering tools for
+  using LLMs to explore software.
+\end{itemize}
+
+\clearpage
+
+\subsection{Scholarly and creative activities}
+
+{\def\LTcaptype{} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4265}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0107}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1155}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1244}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\emph{Books}
+\end{minipage} &
+\multicolumn{2}{>{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1262} + 2\tabcolsep}}{%
+\begin{minipage}[b]{\linewidth}\raggedright
+\emph{Career}
+\end{minipage}} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{Post Tenure}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{Current Year}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4371} + 2\tabcolsep}}{%
+Edited books and Proceedings} & 4 & 4 & 0 \\
+\multicolumn{2}{@{}>{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4371} + 2\tabcolsep}}{%
+Refereed book chapters} & 13 & 3 & 0 \\
+\end{longtable}
+}
+
+{\def\LTcaptype{} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4367}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1154}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1331}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1306}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\emph{Papers, Articles, Patents, Reports, etc.}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{Career}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{Post Tenure}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{Current Year}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Refereed journal articles & 119 & 86 & 5 \\
+Refereed magazine articles & 29 & 24 & 3 \\
+Other magazine articles & - & 6 & 0 \\
+Refereed conference papers & 143 & 84 & 0 \\
+Refereed workshop papers & 71 & 16 & 0 \\
+Refereed panel papers & - & - & - \\
+Refereed posters/fast abstract & - & - & - \\
+Technical reports & 4 & - & 0 \\
+Refereed tutorials & 4 & 4 & 0 \\
+Course pack (with ISBN) & - & - & - \\
+News interviews & 5 & 3 & 0 \\
+\end{longtable}
+}
+
+{\def\LTcaptype{} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4367}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1154}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1331}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1331}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\emph{Talks, Presentations}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{Career}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{Post Tenure}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{Current Year}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Keynotes and distinguished speaker & 31 & 31 & 4 \\
+Other invited talks & 14 & 14 & 0 \\
+\end{longtable}
+}
+
+{\def\LTcaptype{} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.4100}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1083}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1067}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1250}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\emph{Funded Research, Development and Teaching}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{Career}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{Post Tenure}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{Current Year}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{Pending}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{Submitted+ declined}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Contracts and Grants & \$13,523,694 & \$10,617,911 & \$316,000 &
+\$799,871 & \$1,230,000 \\
+Gifts (cash) & \$1,101,951 & \$1,101,951 & 0 & & \\
+Gifts (in kind) & - & - & - & & \\
+Other: PhD Fellowships & - & - & - & & \\
+\end{longtable}
+}
+
+{\def\LTcaptype{} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4367}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1154}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1331}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1331}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\emph{Mentoring and Supervision (see CV for details)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{Career}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{Post Tenure}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{Current Year}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+PhD (chair/co-chair), graduated & 24 & 24 & 1 \\
+PhD (chair/co-chair), current & - & 20 & 5 \\
+MS (chair/co-chair), graduated & 32 & 7 & \\
+MS (chair/co-chair), current & - & - & \\
+Undergraduate advisees, graduated & 7 & 5 & \\
+Faculty mentored & 17 & 19 & 7 \\
+\end{longtable}
+}
+
+{\def\LTcaptype{} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4633}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0888}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1331}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1331}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\emph{Courses taught}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{Career}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{Post Tenure}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{Current Year}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Regular undergraduate (3 credits, 10\textless{} x \textless{} 100
+students) & 11 & 3 & 0 \\
+Large undergraduate (3 credits, x \textgreater{} 100 students) & 8 & 2 &
+1 \\
+Regular graduate (3 credits, 10 \textless{} x \textless{} 100 students)
+& 39 & 28 & 1 \\
+Regular graduate (3 credits, x \textgreater{} 100 students) & 7 & 6 &
+1 \\
+\end{longtable}
+}
+
+{\def\LTcaptype{} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4633}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0888}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1331}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1331}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\emph{Courses created and/or revised in a significant way}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{Career}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{Post Tenure}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{Current Year}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Undergraduate & 5 & 3 & 0 \\
+Graduate & 12 & 10 & 2 \\
+\end{longtable}
+}
+
+{\def\LTcaptype{} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4529}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0884}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1312}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1460}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\emph{Other}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{Career}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{Post Tenure}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\emph{Current Year}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Development of Software Packages & 17 & 12 & 0 \\
+Creation/Direction of Dept. Facilities -- Labs \& Centers & 6 & 4 & 0 \\
+Major awards and recognitions & 16 & 16 & 2 \\
+Major off-campus services & 22 & 31 & 15 \\
+\end{longtable}
+}
+
+\subsection{Membership in professional organizations}
+
+\begin{itemize}
+\item
+  Association for Computing Machinery (ACM), 1996-present
+\item
+  Institute of Electrical and Electronic Engineers (IEEE), 1997-present
+\item
+  Promotion to IEEE senior member in 2017
+\item
+  Elevated to IEEE Fellow, 2019.
+\end{itemize}
+
+\subsection{Scholarly and professional honors}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  IEEE TSE: a most influential paper award for TSE's first 40 years :
+  Retrospective: Data Mining Static Code Attributes to Learn Defect
+  Predictors
+\item
+  ACM Fellow 2025
+\item
+  ASE Fellow, 2023
+\item
+  ACM Sigsoft Distinguished paper award, FSE'21, ``Bias in machine
+  learning software: why? how? what to do?
+\item
+  ACM Sigsoft Distinguished paper award, ICSE'19, ``iSENSE:
+  Completion-Aware Crowdtesting Management''
+\item
+  Most Influential Paper Award (from ICSM 2009) ``On the use of
+  Relevance Feedback in IR-based Concept Location''
+\item
+  ACM TOSEM journal distinguished reviewer 2011-2018 (only person to
+  receive that award for all those years)
+\item
+  Journal of Software \& Systems : best reviewers for 2018 (only 12 such
+  people selected).
+\item
+  Inaugural Mining Software Repositories Foundational Contribution
+  Award., 2017
+\item
+  Carol Miller Graduate Lecturer Award, Association for Computing
+  Machinery/Association of Information Technology Professionals, 2016
+\item
+  Distinguished reviewer, ACM Transactions on Software Engineering
+  Methodologies, 2016
+\item
+  Outstanding reviewer award, journal of Information and Software
+  Technology, 2016
+\item
+  Service award from Big Data community: Lexis Nexis, 2015
+\item
+  Distinguished reviewer, ACM Transactions on SE Methodologies, 2015
+\item
+  WVU College of Engineering, Outstanding Researcher, 2010
+\item
+  NASA Commendation for Chief of Mission Assurance, 2004
+\end{enumerate}
+
+\subsection{Professional service on campus}
+
+\begin{itemize}
+\item
+  Chair, Carla Savage awards committee.
+\item
+  Chair, Publications committee.
+\item
+  Convener, SE Focus group
+\item
+  Member: Departmental working group on ethics
+\item
+  Member: Departmental awards committee
+\item
+  Chair, SE search committee 2022-2023 (*)
+\item
+  Proxy to the chair at college meetings
+\item
+  Chair, faculty search committee.
+\item
+  Member, departmental graduate review committee
+\item
+  NC State Member, CSC Faculty Search (2015, 2016,2017)
+\item
+  Curating the PROMISE repository of SE data. ~That work recently won me
+  the inaugural Mining Software Repositories Foundational Contribution
+  Award. See \url{http://2017.msrconf.org/\#/awards}
+\item
+  NC State Member , Software Engineering Faculty Search (2014)
+\item
+  NC State, Open house weekend (March 2015)
+\item
+  ßßWVU, computer science, Promotion \& Tenure committee (2010-2014)
+\item
+  WVU, Member, Faculty Search Committees (2010-2013)
+\item
+  Director, National Archives/WVU project (2009-2011)
+\item
+  Director, WVU/NASA Research Collaboration (2002-2009)
+\end{itemize}
+
+\subsection{Professional service off campus}
+
+\begin{itemize}
+\item
+  Editor in chief, Journal of Automated Software Engineering (2022 - )
+\item
+  Associate Editor, IEEE Transactions Software Engineering. (2022 - )
+\item
+  \textsc{Co-chair EMSE conference, 2025, Doctoral Symposium}
+\item
+  Steering Committee Member\textsc{:\\
+  }•.IEEE Automated Software Engineering (2012-present)\\
+  •. PROMISE conference 2005-2012.
+\item
+  Area lead: ICSE'26, ASE 2026,
+\item
+  PC member:
+
+  \begin{itemize}
+  \item
+    ICSE 2026, FSE'26, ICSE NEIR'26. ISSTA'26, CAIN'26,
+  \item
+    ICSE\textquotesingle26, ICSE\textquotesingle25,
+    FSE\textquotesingle25, SANER\textquotesingle25,
+    ESEM\textquotesingle25, CAIN\textquotesingle25,
+    AAAI(ethics)\textquotesingle25; 2027 (invited): MSR, SANER, CAIN,
+    AAAI (AI for Social Impact)
+  \item
+    ICSE'25, AAAI'24, MSR'24, FSE'24, ASE'24, ESEM'23, IJCAI'23,
+    EASE'23, CAIN'23, IJCAI'22, IJCAI'21, AAAI'21, MSR'21, ESEM'21,
+    ASE'20, ESEM'20, ICSE20, MSR/19, FSE'19,ICSE'23, ICSE'20 ICSE,18,
+    IEEE , ICML22, Saner'22, CAIN'22
+  \end{itemize}
+\item
+  Co-chair
+
+  \begin{itemize}
+  \item
+    \textsc{EMSE Doctorial symposium 2025}
+  \item
+    \textsc{Ase'24 doctoral symposium}
+  \item
+    \textsc{Rene (repeatable and negative results)'24 at ase'24}
+  \item
+    4th international workshop on software engineering and ai for data
+    quality in cyber-physical systems/internet of things, sea4dq
+    2024,~at fse'24
+  \end{itemize}
+\item
+  Keynotes\textsc{.}
+
+  \begin{itemize}
+  \item
+    \textbf{\textsc{SSBSE'26: ``easier AI?''}}
+  \item
+    \textbf{\textsc{ESEM'25, main track}}
+  \item
+    Future Advanced Testing Technology Workshop~ (Paris. 2025)
+  \item
+    ~Invited, keynote, Airbnb dev conference, San Francisco, August
+    2025.
+  \end{itemize}
+\item
+  Tutorial
+
+  \begin{itemize}
+  \item
+    \textsc{MODELS'24
+    \href{https://conf.researchr.org/details/models-2024/models-2024-tutorials/2/T2-EZR-How-to-build-understandable-models-from-data-simpler-smarter-faster}{~EZR:
+    How to build understandable models from data, simpler, smarter,
+    faster within the Tutorials-track}}
+  \item
+    \textsc{ASE'24: Same tut.}
+  \end{itemize}
+\item
+  Member, 2024, \textbf{2026} IEEE Fellow review committee
+\item
+  Tutorial to MSR'23
+\item
+  Invited speaker, Future of SE Track, ICSE'23
+\item
+  Invited speaker, SE in the age of LLM, ASE'23
+\item
+  \href{https://conf.researchr.org/committee/ase-2023/ase-2023-organizing-committee}{New
+  Faculty Symposium Co-Chair in Organizing} ASE'23
+\item
+  Briefings to MSR'22, new reviewers
+\item
+  \textsc{Briefings to ASE'22 doctoral symposium}
+\item
+  \textsc{Briefings to ISSRE'22 doctoral symposium}
+\end{itemize}
+
+\begin{itemize}
+\item
+  \textsc{Appointed Associate editor} IEEE Transactions on Software
+  Engineering ( 2022,2023)
+\end{itemize}
+
+\begin{itemize}
+\item
+  Roving member, IEEE Technical Council on SE: Organizing annual awards
+  (distinguished service, women in SE, rising star, synergy, new
+  directions, educator, etc).
+\item
+  PC member
+  \href{https://conf.researchr.org/committee/wain-2021/wain-2021-papers-program-committee}{WAIN\textquotesingle21-track}
+\item
+  Shadow PC advisor, MSR'21
+\item
+  Committee member MSR Hackathon
+\item
+  Artifacts co-chair, ICSE'20
+\item
+  Three SIGSOFT standards committee: artifacts, data science,
+  search-based optimization
+\item
+  \textsc{ROSE festival oraganizer, FSE'18, ICSE'19,ICSE'20, FSE'20}
+\item
+  Co-PC chair PROMISE'20
+\item
+  PC-chair RAISE'19
+\item
+  Artifacts chair, FSE'18
+\item
+  Co-PC chair, SSBSE'17
+\item
+  Co-chair, SWAN'17
+\item
+  Co-General Chair: International Conference on Software Maintenance and
+  Evolution 2016
+\item
+  Co-Program Chair: \textsc{PROMISE'20, SSBSE'17, ICSE NIER'15, ASE'12}.
+\item
+  Associated editor: ACM Transactions on Software Engineering
+\item
+  Associated Editor: Information Software Technology
+\item
+  Editorial Board: Software Quality Journal
+\item
+  Editorial Board: Big Data Research Journal.
+\item
+  Chair, IEEE Software editor review board, 2016
+\item
+  Associate Editor: IEEE Transactions on Software Engineering 2011-2017.
+\item
+  Editorial Board: Empirical Software Engineering International Journal,
+  2009-2021; Automated Software Engineering Journal, 2010-201
+\item
+  Distinguished paper committee: MSR'20
+\item
+  IEEE Fellow award committee (2020)
+\item
+  IEEE Technical committee, Software Engineering, Member at large
+\item
+  Msr award commitee 2018, SSBSE'18, ESEM 2018 , SoftwareMining'17,
+  ICSE'17 (artifacts), PROMISE'18, MSR'18, ESEM'18, SPLC'17, EASE'17
+  ASE'16, BIGDSE'16, EASE 2016, ESEM2016, ICSE-SRC 2016, ISSRE 2016,
+  PROMISE 2016, RAISE 2016, SCORE 2016\textsc{,} Icse\textquotesingle15,
+  Ase\textquotesingle15, BigDSE\textquotesingle15,
+  Ease\textquotesingle15, EsPreSSE\textquotesingle15,
+  Esem\textquotesingle15, Fse\textquotesingle15,
+  Gecco\textquotesingle15, Icpc\textquotesingle15,
+  Issre\textquotesingle15, Msr\textquotesingle15,
+  NasBase\textquotesingle15, Promise\textquotesingle15,
+  Raise\textquotesingle15, Ssbse\textquotesingle15; Previously: MSR'14,
+  ICSE14-demos, ICSE14-mainConference, DAPSE'14, EASE'14, GTSE'14, SAM
+  2014, SEAA 2014, MSR (2011-2014). ASE (2002-20114), ESEM (2011-2013) •
+  SAM2103,  DAPSE'13, ICSE'13: demos ,ASE-Tools'13 , ISSRE'13, GTSE'13,
+  MALIR'13  , Software Mining -2012, 2013 , ISSRE'09, ISSRE'10 and many
+  more dating back to 1991.
+\end{itemize}
+
+\section{Teaching and Mentoring of Undergraduate and Graduate Students}
+
+\subsection{Teaching Effectiveness}
+
+\input{classeval}
+
+Also, I have taught the following other courses (at previous
+universities):
+
+\begin{itemize}
+\item
+  Graduate class on ethics and SE (Fall 2021)
+\item
+  Graduate software engineering, csc510 (2020 to 2026).
+\item
+  Applied AI and LLM systems, csc491/591 (2026, new)
+\item
+  Programming languages , (2009, 2010, 2011, 2012,2013, 2014 ),
+  3\textsuperscript{rd} year undergraduate subject
+\item
+  AI , 2011,2012,2013, 2014 4\textsuperscript{th} year undergraduate
+  subject
+\item
+  Data mining, (2002,2003,2004,2006,2007,2008,2009,2010,2011,2012,2013)
+  graduate subject
+\item
+  AI (2008, 2009,2010,2011), graduate subject
+\item
+  Search-based software engineering (2009,2012, 2014), graduate subject
+\item
+  Agent-oriented programming (2009), Ph.D. graduate subject
+\item
+  Open Source Software (2007), 4\textsuperscript{th} year undergraduate
+  subject
+\item
+  Lightweight Software Engineering (2004), 4\textsuperscript{th} year
+  undergraduate subject
+\item
+  Knowledge engineering (2002, 2003), 4\textsuperscript{th} year
+  undergraduate subject
+\item
+  Software V\&V (2003), Masters course year
+\item
+  Modelling and analysis of software (2000), 4\textsuperscript{th} year
+  undergraduate subject
+\item
+  Domain specific languages (2001), graduate class.
+\item
+  OO software development (1997-98), 4\textsuperscript{th} year
+  undergraduate subject
+\item
+  Visual programming (1996), 3\textsuperscript{rd} year undergraduate
+  subject
+\item
+  Software engineering (1996), 3\textsuperscript{rd} year undergraduate
+  subject
+\end{itemize}
+
+\subsection{Instructional Development}
+
+\begin{itemize}
+\item
+  New course Foundations of Software Science: At NC State in 2017 I
+  created and taught the new .All lectures and projects were written by
+  me.
+\item
+  \emph{New course Automated Software Engineering:} At NC State in 2015
+  I created and taught a new subject automated software engineering. All
+  lectures and projects were written by me.
+\item
+  \emph{New course Search-based Software Engineering:} At NC State in
+  2014 I created and taught a new subject on search-based software
+  engineering. An updated version of this will be taught in Fall 2015 as
+  Automated (model-based) Software Engineering.
+\item
+  \emph{New course Artificial Intelligence.} At West Virginia University
+  in 2008, 2010, 2012 I created then completely updated an undergraduate
+  subject on artificial intelligence.
+\item
+  \emph{Programming languages}. At West Virginia University in 2009 and
+  2011 I updated the undergraduate programming language subject to
+  include logic programming and functional programming.
+\item
+  \emph{Data mining:} At West Virginia University in 2002, I created and
+  taught a graduate subject on this topic. This subject was extensively
+  revised each year 2003 to 2013.
+\item
+  \emph{Agent}-oriented programming: At West Virginia University in
+  2009, I created and taught a graduate subject on this topic.
+\item
+  \emph{Knowledge engineering:} At West Virginia University in 2002, I
+  created and taught a graduate subject on this topic.
+\item
+  \emph{Domain specific languages.} At the University of British
+  Columbia in 2001, I created and taught a graduate subject on this
+  topic.
+\item
+  \emph{Visual programming languages.} At Monash University in 1996, I
+  created and taught a graduate subject on this topic.
+\item
+  \emph{Research methods.} At Monash University in 1995, I created a
+  subject on graduate research methods.
+\end{itemize}
+
+\subsection{Mentoring Activities}
+
+\begin{itemize}
+\item
+  Working with my SE faculty colleagues, developed a successful NSF
+  Research Experience for Undergraduates grant for ``Science of
+  Software'', 2016-2018.
+\item
+  Mentor for
+
+  \begin{enumerate}
+  \def\labelenumi{\arabic{enumi}.}
+  \item
+    Sandeep Kuttal
+  \item
+    Khaled Harfoush
+  \item
+    Wesley K.G. Assunção
+  \item
+    Collin Lynch
+  \item
+    Marcello D'Amorim
+  \item
+    Thomas Price
+  \item
+    Bradley Reaves
+  \end{enumerate}
+\end{itemize}
+
+\subsection{Masters and Doctoral Theses Directed}
+
+I am or was chair or co-chair of the advisory committee for the
+following research students by thesis (students who have graduated = 24
+PhD + 32 MS):
+
+Student working towards a degree (5 PhD):
+
+\begin{itemize}
+\item
+  \textbf{Kishan Ganguly :}
+
+  \begin{itemize}
+  \item
+    \textbf{passed written exam 2025;}
+  \item
+    \textbf{paper accepted to MSR'26;}
+  \item
+    \textbf{another paper in second round review for FSE;}
+  \item
+    \textbf{another paper in 2\textsuperscript{nd} round review for TSE}
+  \end{itemize}
+\item
+  \textbf{Srinath Srinivasan:}
+
+  \begin{itemize}
+  \item
+    \textbf{prelim scheduled for March'26;}
+  \item
+    \textbf{paper accepted to MSR'26;}
+  \item
+    \textbf{another paper in preparation for TOSEM}
+  \end{itemize}
+\item
+  \textbf{Amirali Rayegan :}
+
+  \begin{itemize}
+  \item
+    \textbf{passed written exam 2025;}
+  \item
+    \textbf{paper accepted to MSR'26;}
+  \item
+    \textbf{papers in 2nd round review at MSR.}
+  \item
+    \textbf{Another paper in second round review at Journal of Systems
+    and Software}
+  \end{itemize}
+\item
+  \textbf{Zhi Zhang}
+\item
+  \textbf{Linxiao Lo}
+\end{itemize}
+
+Completed Ph.D.:
+
+~
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Andre Lustosa}
+\item
+  \textbf{K}ewen Peng
+\item
+  Xueqi (Sherry) Yang
+\item
+  Rahul Yedida
+\item
+  Suvodeep Majumder, (August'23) On The Exploitation of Repeated
+  Structures for Software Analytics
+\item
+  Xiao Ling, (Dec'23) On the Use of Landscape Analysis for Software
+  Analytic Tasks
+\item
+  Joymallya Chakraborty May 2022. Deciphering ML Software Fairness
+\item
+  Huy (Ken) Tu (Dec 2021) Reducing Effort of Labelling SE Data with
+  Semi-Supervised Learning
+\item
+  Shrikanth Chandrasekaran (Dec 2021) Taming Confusion in Software
+  Engineering
+\item
+  Rui Sui (Jan 7 2021) On the Value of Hyperparameter Optimization in
+  Security
+\item
+  Tianpei (Patrick) Xia (Dec 2021) Assessing the Health Status of Open
+  Source Projects
+\item
+  Zhe Yu (2020, Total Recall and Software Engineering)
+\item
+  Rahul Krishna (2019, Learning Actionable Analytics in Software
+  Engineering)
+\item
+  Amritanshu Agrawal (2019, On the Nature of Software Engineering Data)
+\item
+  Jianfeng Chen (2019, On the Value of Sampling and Pruning for
+  Search-Based SE )
+\item
+  Vivek Nair, (2019, NCSU)
+  \href{https://repository.lib.ncsu.edu/handle/1840.20/36278}{Frugal
+  Ways to Find Good Configurations.}
+\item
+  Wei Fu, (2018, NCSU)
+  \href{https://repository.lib.ncsu.edu/handle/1840.20/35388}{Simpler
+  Software Analytics: When? When Not?}~
+\item
+  Abdel Sayyad Ph.D. (2014, WVU) \emph{Evolutionary Search Techniques
+  with Strong Heuristics for Multi-Objective Feature Selection in
+  Software Product Lines}
+\item
+  Joe Krall Ph.D. (2014, WVU) \emph{Active Learning for Search-Based
+  Software Engineering}
+\item
+  Fayola Peters Ph.D. (2014, WVU) \emph{Privacy and Data Sharing}
+\item
+  Ekrem Ph.D. (2012, WVU) \emph{A Principled Methodology: A Dozen
+  Principles of Software Effort Estimation}
+\item
+  Nandeshwar, Ashutosh Ph.D. (2011, WVU) \emph{Longitudinal study of
+  first-time freshmen using data mining}
+\item
+  David Owen Ph.D. (2010, WVU) \emph{Combining complementary formal
+  verification strategies to improve performance and accuracy}
+\item
+  Scott Chen Ph.D. (2004, U.Sc.) \emph{Data Mining for Effort
+  Estimation}
+\end{enumerate}
+
+Completed Masters(*)
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  FNU Vivek, MS, NC State, 2019
+\item
+  Akshay Nalwaya MS, NC State, 2019
+\item
+  Sushma Ravichandran, MS, NC State,2018
+\item
+  George Mathew, MS, NC State,2016
+\item
+  Rahul Krishna, MS, NC State, 2016
+\item
+  Divya Ganesan MS (2015,WVU) Exploring Essential Content of Defect
+  Prediction and Effort Estimation through Data Reduction
+\item
+  Naveen Kimar, WVU, 2014
+\item
+  Ben Province MS (2015, WVU), \emph{The Effects of Parameter Tuning on
+  Machine Learning Performance in a Software Defect Prediction Context.}
+\item
+  Vasil Papakroni MS (2013, WVU) \emph{Data Carving: Identifying and
+  Removing Irrelevancies}
+\item
+  Joseph Craig MS (2013, WVU) Accelerating MOEA Non-dominated
+  \emph{Sorting by Preserving Archival Relationships}
+\item
+  Will Burney MS (2012, WVU) \emph{Understanding Search-Based Software
+  Engineering}
+\item
+  Adam Brady MS (2011, WVU) \emph{W2 : a simple, flexible, case-based
+  recommendation engine for software quality}
+\item
+  Brian Lemon MS (2010, WVU) \emph{The effect of locality based learning
+  on software defect prediction}
+\item
+  Fayola Peters MS (2010, WVU) \emph{CLIFF: finding prototypes for
+  nearest neighbor algorithms with applications}
+\item
+  Andrew Matheny MS (2010, WVU) \emph{Trade-offs of heuristic vs.
+  rigorous algorithms in text mining}
+\item
+  Joe D'alessandro MS (2010, WVU) \emph{Optimized trusted information
+  sharing}
+\item
+  Grey Gay MS (2010, WVU) \emph{The robust optimization of non-linear
+  requirements models}
+\item
+  Adam Nelson MS (2010, WVU\emph{) OURMINE: an open source data mining
+  toolkit}
+\item
+  Ous El-waras MS (2008, WVU) \emph{Software process control without
+  calibration}
+\item
+  Omid Jalali MS (2008, WVU) \emph{Evaluation bias in effort estimation}
+\item
+  Zach Milton MS (2008, WVU) \emph{Which: a stochastic best-first search
+  learner}
+\item
+  Brian Sower MS (2008, WVU) \emph{Increasing the performance and
+  realism of procedurally generated buildings}
+\item
+  Justin DiStefano MS (2008, WVU) \emph{Building better software : the
+  applicability of a professional tool for automa}
+\item
+  Daniel Baker MS (2007, WVU) \emph{Hybrid approach to expert and model
+  based effort estimation}
+\item
+  Donald Boland MS (2007, WVU) \emph{Data discretization simplified:
+  randomized binary search trees for data preprocessing}
+\item
+  Jeremy Greenwald MS (2006, Portland State) \emph{Understanding
+  procedural Knowledge}
+\item
+  Ryan Clark MS (2005, Portland State) \emph{Optimizing Treatment
+  Learning}
+\item
+  Kareem Ammar (2004, WVU) \emph{Multi-heuristic theory assessment with
+  iterative selection} {[}
+\item
+  Yi Hu MS (2003, University British Columbia) Treatment learning
+\item
+  Eliza Chaing MS (2003, University British Columbia) \emph{Early
+  LifeCycle Simulation of Software Process Models}.
+\item
+  David Owen MS (2002,WVU) \emph{Combining complementary formal
+  verification strategies to improve performance and accuracy}
+\item
+  John Powell MS (2001,WVU) \emph{Graph theoretic approach to assessing
+  tradeoffs on memory usage for model che}cking
+\end{enumerate}
+
+\section{Scholarship in the Realms of Faculty Responsibility}
+
+\subsection{Scholarly Accomplishments -- Publications}
+
+\emph{\underline{Invited and Contributed Research Presentations}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{\textsc{Invited keynote speaker SSBSE'26: ``easier AI?''}}
+\item
+  \textbf{\textsc{Invited talk, Cloud Native RTP, Sept 2026: ``From Open
+  Source to AI: How We Got Here, and Where We're Going''}}
+\item
+  \textbf{\textsc{Invited Keynote speaker ESEM'25, main track}}
+\item
+  Invited KeyNote Speaker Future Advanced Testing Technology Workshop~
+  (Paris. 2025)
+\item
+  Invited, keynote, Airbnb dev conference, San Francisco, August 2025.
+\item
+  Invited speaker, Future of SE Track, ICSE'23
+\item
+  Invited speaker, SE in the age of LLM, ASE'23
+\item
+  MSR briefing to new reviewers ,
+  MSR\textquotesingle23:~\href{http://tiny.cc/22review}{Reviewer 2: Go
+  F'yourself (not)}
+\item
+  SSBSE\textquotesingle22,
+  keynote:~\href{http://tiny.cc/22search}{Future of (S)SBSE}
+\item
+  ISSRE'22, keynote:~\href{http://tiny.cc/22issre}{How to refactor AI
+  (for SE)}
+\item
+  ISSRE'22, keynote, doctoral symposium
+  :~\href{http://tiny.cc/advice22}{Advice to new faculty}
+\item
+  ASE'22 doctoral symposium, keynote: Advice to Ph.D. students
+\item
+  Keynote MALETESQUE'21
+\item
+  Summer School, University Birmingham, 2021
+\item
+  Keynote, Durham Department of Computer Science, 2021
+\item
+  Keynote FONDA '21: FONDA - Foundations of Workflows for Large-Scale
+  Scientific Data Analysis"
+\item
+  Keynote CSER'21 (Consortium for Software Engineering Research in
+  Canada)
+\item
+  Keynote, ICSA, 2020
+\item
+  ISR~Distinguished Speaker, UCI, Series 2020.
+\item
+  Two journal first presentations, ICSE'20
+\item
+  Invited Task, ISR, UCLA, 2020
+\item
+  Tutorial, LASER summer school on SE (Italy)
+\item
+  Keynote, ICSE 2019 SEIP
+\item
+  One journal first presentations, ICSE'19
+\item
+  Two journal first presentations FSE'19
+\item
+  Invited Talk, CodeFreeze19, Minnisota,2019
+\item
+  Invited keynote, Foundations of SE, Florida, 2018
+\item
+  Invited keynote, ICSE RAISE workshop, Realizing AI+SE synergies, , May
+  2018
+\item
+  Invited Keynote, Inaugural MSR award, MSR'17
+\item
+  Invited Keynote , Data-Driven Search-Based SE, Japan, December 2017.
+\item
+  Keynote: SWAN'16 , Seeking simpler software analytics :
+  \url{http://tiny.cc/timm13}
+\item
+  Keynote NSF PI meeting on sustainable development,, Feb 2017
+  \href{http://tiny.cc/nsf17}{\url{http://tiny.cc/nsf17}}
+\item
+  Keynote SBST'16 (at ICSE'16): Testing: the (w)hole story.
+\item
+  Keynote, \underline{ICSE\textquotesingle15} workshop keynote
+  (WetSOM\textquotesingle14): What Metrics matter. Hyderabad, India.
+\item
+  Invited Talk, Naval Research Lab, May 2018
+\item
+  Invited Talk, Lexis Nexis Cognitive Summit, August 2018
+\item
+  Invited Talk, Monash University Dean's series, Australia, July 2017
+\item
+  Invited Talk, IBM Technical Interchange Conferences, November 2017
+\item
+  Invited ICSE talk: Trends in topics at SE conferences (1993-2013).
+  ICSE (Companion Volume) 2017: 397-398
+\item
+  Invited talk, 52\textsuperscript{nd} CREST workshop, University
+  College, London. \url{http://tiny.cc/timcow52}
+\item
+  Invited speaker, Lexis Nexis industry day, August 2016
+  \href{http://tiny.cc/timm9}{\url{http://tiny.cc/timm9}}
+\item
+  Journal-First presentation, FSE'17 Are Delayed Issues Harder to
+  Resolve?
+\item
+  Journal-First presentation, FSE'15 Geometric Active Learning
+\item
+  Tutorial, \underline{ICSE'16}: How Not to do it: Anti-patterns in data
+  science
+\item
+  Tutorial, \underline{ICSE'15}: Art and Science of Analyzing Software
+  Data
+\end{enumerate}
+
+\emph{\underline{Refereed Journal and Top Magazine Publications}
+\underline{\\
+\strut \\
+}}NCSU Ph.D. students are marked in \textbf{bold}.
+
+My own Ph.D. students are marked in \textbf{\underline{bold underline}}.
+Note: my students are publishing at very senior venues.\\
+New papers are {[}RANKED{]} using the Publications Committee spreadsheet
+\url{https://docs.google.com/spreadsheets/d/1zHhJGriik23kmB25kvun5yfSwargZLz_RJtaMLHuWSc/edit?usp=drive_link}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{\underline{{[}RANK=A{]}}
+  \href{https://dblp.org/pid/222/3171.html}{Rahul
+  Yedida}}\underline{,}~\href{https://dblp.org/pid/m/TimMenzies.html}{Tim~Menzies}:
+  Is Hyper-Parameter Optimization Different for Software
+  Analytics?~\href{https://dblp.org/db/journals/tse/tse51.html\#YedidaM25}{IEEE
+  Trans. Software Eng.~51(6)}:~1629-1644~(2025)
+\item
+  {[}RANK=A\}
+  \href{https://dblp.org/pid/m/TimMenzies.html}{Tim~Menzies}:
+  Retrospective: Data Mining Static Code Attributes to Learn Defect
+  Predictors.~\href{https://dblp.org/db/journals/tse/tse51.html\#Menzies25}{IEEE
+  Trans. Software Eng.~51(3)}:~858-863~(2025)
+\item
+  \textbf{{[}RANK=A\} \href{https://dblp.org/pid/408/2647.html}{Jeremy
+  Hulse}},~\href{https://dblp.org/pid/232/5670.html}{Nasir U.
+  Eisty},~Tim Menzies: Shaky structures: The wobbly world of causal
+  graphs in software analytics.~Empir. Softw. Eng.~30(5):~142~(2025)
+\item
+  \textbf{{[}RANK=B{]}} \href{https://dblp.org/pid/142/7349.html}{Md.
+  Rayhanur Rahman},~\href{https://dblp.org/pid/366/3913.html}{Brandon
+  Wroblewski},~\href{https://dblp.org/pid/366/3324.html}{Quinn
+  Matthews},~\href{https://dblp.org/pid/366/3555.html}{Brantley
+  Morgan},~\href{https://dblp.org/pid/m/TimMenzies.html}{Timothy~Menzies},~\href{https://dblp.org/pid/w/LaurieAWilliams.html}{Laurie
+  A. Williams}: Mining temporal attack patterns from cyberthreat
+  intelligence reports.~Knowl. Inf. Syst.~67(10):~8941-8981~(2025)
+\item
+  \textbf{{[}RANK=A{]}} Menzies T. The Case for Compact
+  AI.~\href{https://dblp.org/db/journals/cacm/cacm68.html\#Menzies25}{Commun.
+  ACM~68(9}), 2025
+\item
+  \textbf{\underline{\href{https://dblp.org/pid/32/9128-2.html}{Zhe
+  Yu},}}~~Tim Menzies: FairBalance: How to Achieve Equalized Odds With
+  Data
+  Pre-Processing.~\href{https://dblp.org/db/journals/tse/tse50.html\#YuCM24}{IEEE
+  Trans. Software Eng.~50(9)}:~2294-2312~(2024)
+\item
+  \underline{\href{https://dblp.org/pid/215/4443.html}{\textbf{Suvodeep
+  Majumder}},}~Tim Menzies: When less is more: on the value of
+  "co-training" for semi-supervised software defect predictors.
+\item
+  \href{https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7htTUTgmLtUC&sortby=pubdate&citation_for_view=7htTUTgmLtUC:-38epGy1wY0C}{SparseCoder:
+  Advancing source code analysis with sparse attention and learned token
+  pruning} \textbf{\underline{X Yang}}, M Jakubowski, L Kang, H Yu, T
+  Menzies Empirical Software Engineering 30 (1), 1-30, 2024
+\item
+  \textbf{\underline{\href{https://dblp.org/pid/08/1891.html}{Xiao
+  Ling},}}~Tim
+  Menzies,~\href{https://dblp.org/pid/10/5765.html}{Christopher J.
+  Hazard},~\href{https://dblp.org/pid/363/9964.html}{Jack
+  Shu},~\href{https://dblp.org/pid/300/9148.html}{Jacob Beel}: Trading
+  Off Scalability, Privacy, and Performance in Data
+  Synthesis.~\href{https://dblp.org/db/journals/access/access12.html\#LingMHSB24}{IEEE
+  Access~12}:~26642-26654~(2024)
+\item
+  \textbf{\href{https://dblp.org/pid/294/4836.html}{\underline{Andre
+  Lustosa}},}~Tim Menzies: iSNEAK: Partial Ordering as Heuristics for
+  Model- Based Reasoning in Software
+  Engineering.~\href{https://dblp.org/db/journals/access/access12.html\#LustosaM24}{IEEE
+  Access~12}:~142915-142929~(2024)
+\item
+  \textbf{\underline{Andre Lustosa}} and Tim Menzies. 2024. Learning
+  from Very Little Data: On the Value of Landscape Analysis for
+  Predicting Software Project Health. ACM Trans. Software. Eng.
+  Methodology
+\item
+  \textbf{\underline{Xiao Ling,}} Tim Menzies: What Not to Test (For
+  Cyber-Physical Systems). IEEE Trans. Software Eng. 49(7): 3811-3826
+  (2023)
+\item
+  How to Find Actionable Static Analysis Warnings: A Case Study With
+  FindBugs, \textbf{\underline{R Yedida}}, HJ Kang, \textbf{\underline{H
+  Tu}}, \textbf{\underline{X Yang}}, D Lo, T Menzies. IEEE Transactions
+  on Software Engineering, 2023
+\item
+  FairMask Better Fairness via Model-based Rebalancing of Protected
+  Attributes, \textbf{\underline{K Peng,}} \textbf{\underline{J
+  Chakraborty}}, T Menzies, IEEE Transactions on Software Engineering,
+  2023
+\item
+  VEER: enhancing the interpretability of model-based optimizations
+  Empirical Software Engineering. \textbf{\underline{K Peng}}, C
+  Kaltenecker, N Siegmund, S Apel, T Menzies, 2023.
+\item
+  Revisiting process versus product metrics: a large scale analysis, S
+  Majumder, P Mody, T Menzies, Empirical Software Engineering 27 (3),
+  60, 2022
+\item
+  Predicting health indicators for open source projects (using
+  hyperparameter optimization), \textbf{\underline{T Xia, W Fu, R
+  Shu}},\\
+  \textbf{R Agrawal}, T Menzies, Empirical Software Engineering 27 (6),
+  122, 2022
+\item
+  Fair Enough: Searching for Sufficient Measures of Fairness,
+  \textbf{\underline{S Majumder}}, \textbf{\underline{J Chakraborty}},
+  \textbf{\underline{GR Bai}}, KT Stolee,\\
+  T Menzies. ACM Transactions on SE Methodologies, 2023.
+\item
+  DebtFree: minimizing labeling cost in self-admitted technical debt
+  identification using semi-supervised learning
+\item
+  \textbf{\underline{H Tu}}, T Menzies, Empirical Software Engineering
+  27 (4), 80, 2022
+\item
+  Do I really need all this work to find vulnerabilities,
+  \textbf{\underline{S Elder, N Zahan}}, \textbf{\underline{R Shu}}, M
+  Metro, V Kozarev, T Menzies,\\
+  L Williams, Empirical software engineering 27 (154),2022
+\item
+  Assessing the Early Bird Heuristic (for Predicting Project Quality),
+  \textbf{\underline{NC Shrikanth}}, T Menzies, ACM Transactions on SE
+  Methodologies, 32(5): 116:1-116:39 (2023)
+\item
+  A Tale of Two Cities: Data and Configuration Variances in Robust Deep
+  Learning, G Zhang, J Sun, F Xu, HMN Bandara, S Chen, Y Sui, T Menzies,
+  IEEE Internet Comput. 27(6): 13-20 (2023)
+\item
+  Assessing Expert System-Assisted Literature Reviews With a Case
+  Study\textbf{\underline{, Z Yu}}, G Carver, Jeffrey, Rothermel, T
+  Menzies Expert Systems with Applications, 2022,
+  \href{https://doi.org/10.1016/j.eswa.2022.116958}{\url{https://doi.org/10.1016/j.eswa.2022.116958}}
+\item
+  An Expert System for Redesigning Software for Cloud Applications,
+  Expert Systems With Applications\textbf{\underline{, Rahul Yedida}},
+  \textbf{\underline{Rahul Krishn}a}, Anup Kalia, Tim Menzies, Jin Xiao,
+  Maja Vukovic, , 2023.
+\item
+  \href{https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7htTUTgmLtUC&cstart=20&pagesize=80&sortby=pubdate&citation_for_view=7htTUTgmLtUC:w2UhwfzvF0QC}{On
+  the Value of Oversampling for Deep Learning Software Defect
+  Prediction}\textbf{\underline{, R Yedida,}} T Menzies, IEEE
+  Transactions Software Engineering 99 (2021)
+\item
+  \href{https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7htTUTgmLtUC&cstart=20&pagesize=80&sortby=pubdate&citation_for_view=7htTUTgmLtUC:AFmTUeZ1pmEC}{Simpler
+  Hyperparameter Optimization for Software Analytics: Why, How, When?}.
+  \textbf{\underline{A Agrawal, X Yang}}, R Agrawal, X Shen, T Menzies
+  IEEE Transactions Software Engineering 99 (2021)
+\item
+  \textbf{\underline{\href{https://dblp.org/pid/146/0885.html}{Rui
+  Shu}\href{https://dblp.org/pid/87/6328.html}{Jianfeng
+  Chen}}},~\href{https://dblp.org/pid/w/LaurieAWilliams.html}{Laurie A.
+  Williams}
+\item
+  \textbf{\underline{R Shu, T Xia}}, L Williams, T Menzies
+  \href{https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7htTUTgmLtUC&sortby=pubdate&citation_for_view=7htTUTgmLtUC:7VEv-pLvLSsC}{Omni:
+  automated ensemble with unexpected models against adversarial evasion
+  attack}, , Empirical Software Engineering 27 (1), 1-32
+\item
+  \textbf{\underline{\href{https://dblp.org/pid/252/5268.html}{Xueqi
+  Yang},~\href{https://dblp.org/pid/87/6328.html}{Jianfeng
+  Chen},~\href{https://dblp.org/pid/222/3171.html}{Rahul
+  Yedida},~\href{https://dblp.org/pid/32/9128-2.html}{Zhe Yu}}}
+\item
+  \textbf{\underline{\href{https://dblp.org/pid/166/4289.html}{N. C.
+  Shrikanth},}}~\href{https://dblp.org/pid/145/9344.html}{William
+  Nichols},~
+\item
+  \textbf{\underline{\href{https://dblp.org/pid/252/5268.html}{Xueqi
+  Yang}, ~\href{https://dblp.org/pid/32/9128-2.html}{Zhe
+  Yu},}}~\href{https://dblp.org/pid/14/1915-1.html}{Junjie Wang},~Tim
+  Menzies:\\
+  Understanding static code warnings: An incremental AI
+  approach.~\href{https://dblp.org/db/journals/eswa/eswa167.html\#YangYWM21}{Expert
+  Syst. Appl.~167}:~114134~(2021)
+\item
+  \textbf{\underline{Xiao Ling}, Rishabh Agrawal,} and Tim Menzies, How
+  Different is Test Case Prioritization for Open and Closed Source
+  Projects? IEEE Transactions on Software Engineering. 2021
+\end{enumerate}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{10}
+\item
+  \href{https://dblp.org/pid/14/1915-1.html}{Junjie
+  Wang},~\href{https://dblp.org/pid/55/4341.html}{Ye Yang},~Tim
+  Menzies,~\href{https://dblp.org/pid/97/6505-1.html}{Qing Wang}:
+  iSENSE2.0: Improving Completion-aware Crowdtesting Management with
+  Duplicate Tagger and Sanity
+  Checker.~\href{https://dblp.org/db/journals/tosem/tosem29.html\#0001YM020}{ACM
+  Trans. Softw. Eng. Methodol.~29(4)}:~24:1-24:27~(2020)
+\item
+  \textbf{\underline{Kewen Peng}}, Tim Menzies Defect Reduction Planning
+  (using TimeLIME), IEEE Transactions on Software Engineering, 2021
+\item
+  \textbf{\underline{R Krishna}}, T Menzies, From Prediction to
+  Planning: Improving Software Quality with BELLTRE, Empirical Software
+  Engineering, 2020
+\item
+  \textbf{\underline{R Shu}}, \textbf{\underline{T Xia}},
+  \textbf{\underline{J Chen}}, L Williams, T Menzies, Improved
+  Recognition of Security Bugs via Dual Hyperparameter Optimization,
+  Empirical Software Engineering, 2020.
+\item
+  \href{https://dblp.org/pid/138/9821.html}{\textbf{\underline{Rahul
+  Krishna}}}
+\item
+  \textbf{\underline{T Xia}}, \textbf{\underline{R Shu,}} X Shen, T
+  Menzies, Sequential Model Optimization for Software Effort Estimation,
+  IEEE Transactions on Software Engineering, 2020
+\item
+  \textbf{\underline{Tu, Huy}}, \textbf{\underline{Zhe Yu}}, and Tim
+  Menzies. "Better data labelling with EMBLEM (and how that impacts
+  defect prediction)."~IEEE Transactions on Software Engineering~(2020).
+\item
+  \textbf{\underline{X Yan}g}, \textbf{\underline{J Chen}},
+  \textbf{\underline{R Yedida}, \underline{Z Yu}}, T Menzies, Learning
+  to Recognize Actionable Static Code Warnings (is Intrinsically Easy),
+  Empirical Software Engineering 2020
+\item
+  \textbf{\underline{X Yang}}, \textbf{\underline{Z Yu,}} J Wang, T
+  Menzies, Understanding static code warnings: An incremental AI
+  approach, Expert Systems with Applications, 114-134, 2020
+\item
+  \textbf{\underline{Z Yu,} FM Fahid, \underline{H Tu,}} T Menzies ,
+  Identifying Self-Admitted Technical Debts with Jitterbug: A Two-Step
+  Approach IEEE Transactions on Software Engineering, 2020
+\item
+  \textbf{\underline{Z Yu}}, \textbf{C Theisen}, L Williams, T Menzies ,
+  Improving Vulnerability Inspection Efficiency Using Active Learning.
+  IEEE Transactions on Software Engineering, 2019.
+\item
+  \textbf{\underline{A Agrawal}, \underline{W Fu}, \underline{D Che}}n,
+  X Shen, T Menzies. How to" DODGE" Complex Software Analytics
+\item
+  IEEE Transactions on Software Engineering, 2019.
+\item
+  \underline{\textbf{Zhe Yu} ;} \textbf{Christopher Theisen} ; Laurie
+  Williams ; Tim Menzies, Improving Vulnerability Inspection Efficiency
+  Using Active Learning, IEEE Transactions of SE, 2019.
+\item
+  Junjie Wang~;~Song Wang~\textbf{\underline{;~Jianfeng Chen}}~;~Tim
+  Menzies~;~Qiang Cui~;~Miao Xie~;~Qing Wang,
+  \href{https://ieeexplore.ieee.org/document/8721154/}{Characterizing
+  Crowds to Better Optimize Worker Recommendation in Crowdsourced
+  Testing}, IEEE Transactions on SE, 2019
+\item
+  \textbf{\underline{Amritanshu Agrawal}}, Tim Menzies, Leandro L.
+  Minku, Markus Wagner, \textbf{\underline{Zhe Yu}}, Better Software
+  Analytics via "DUO": Data Mining Algorithms Using/Used-by Optimizers.
+  , Journal of Empirical Software Engineering, 2019
+\item
+  \href{https://dblp.uni-trier.de/pers/hd/w/Wang_0001:Junjie}{Junjie
+  Wang}Mingyang
+  Li\href{https://dblp.uni-trier.de/pers/hd/w/Wang_0009:Song}{Song
+  Wang},~Tim
+  Menzies,~\href{https://dblp.uni-trier.de/pers/hd/w/Wang_0001:Qing}{Qing
+  Wang}: Images don\textquotesingle t lie: Duplicate crowdtesting
+  reports detection with screenshot
+  information.~\href{https://dblp.uni-trier.de/db/journals/infsof/infsof110.html\#WangLWM019}{Information
+  \& Software Technology~110}:~139-155~(2019)
+\item
+  Tim
+  Menzies,~\href{https://dblp.uni-trier.de/pers/hd/s/Shepperd:Martin_J=}{Martin
+  J. Shepperd}: "Bad smells" in software analytics papers
+  .\href{https://dblp.uni-trier.de/db/journals/infsof/infsof112.html\#MenziesS19}{Information
+  \& Software Technology~112}:~35-47~(2019)
+\item
+  \href{https://dblp.uni-trier.de/pers/hd/k/Krishna:Rahul}{\textbf{\underline{Rahul
+  Krishna}}},~Tim Menzies: Bellwethers: A Baseline Method for Transfer
+  Learning.~\href{https://dblp.uni-trier.de/db/journals/tse/tse45.html\#KrishnaM19}{IEEE
+  Trans. Software Eng.~45(11)}:~1081-1105~(2019)
+\item
+  M Choetkiertikul, HK Dam, T Tran, TTM Pham, A Ghose, T Menzies , A
+  deep learning model for estimating story points. IEEE Transactions on
+  Software Engineering 2019
+\item
+  \textbf{\underline{Z Yu}}, T Menzies. , FAST2: An intelligent
+  assistant for finding relevant papers Expert Systems with Applications
+  120, 57-71, 2019
+\item
+  \textbf{\href{https://dblp.uni-trier.de/pers/hd/c/Chen:Jianfeng}{Jianfeng
+  Chen},~\href{https://dblp.uni-trier.de/pers/hd/n/Nair:Vivek}{Vivek
+  Nair},~\href{https://dblp.uni-trier.de/pers/hd/k/Krishna:Rahul}{Rahul
+  Krishna}},~Tim Menzies:"Sampling" as a Baseline Optimizer for
+  Search-Based Software
+  Engineering.~\href{https://dblp.uni-trier.de/db/journals/tse/tse45.html\#ChenNKM19}{IEEE
+  Trans. Software Eng.~45(6)}:~597-614~(2019)
+\item
+  \textbf{\underline{Vivek Nair}, \underline{Zhe Yu,}} Tim Menzies,
+  Norbert Siegmund, Sven Apel, Finding Faster Configurations using
+  FLASH, IEEE Transactions on SE, 2018
+\item
+  \textbf{G Mathew, \underline{A Agrawal}}, T Menzies. Finding Trends in
+  Software Research, IEEE Transactions on Software Engineering, 2018.
+\item
+  \textbf{\underline{Zhe Yu}}, Nicholas A. Kraft, Tim Menzies, Finding
+  better active learners for faster literature reviews. Empirical
+  Software Engineering 23(6): 3161-3186 (2018)
+\item
+  \textbf{\underline{Amritanshu Agrawal}, \underline{Wei Fu}}, Tim
+  Menzies: What is wrong with topic modeling? And how to fix it using
+  search-based software engineering. Information \& Software Technology
+  98: 74-88 (2018)
+\item
+  \textbf{\href{https://dblp.uni-trier.de/pers/hd/n/Nair:Vivek}{Vivek
+  Nair}\underline{,}}~Tim
+  Menzies,~\href{https://dblp.uni-trier.de/pers/hd/s/Siegmund:Norbert}{Norbert
+  Siegmund},~\href{https://dblp.uni-trier.de/pers/hd/a/Apel:Sven}{Sven
+  Apel}: Faster discovery of faster system configurations with spectral
+  learning.~\href{https://dblp.uni-trier.de/db/journals/ase/ase25.html\#NairMSA18}{Autom.
+  Softw. Eng.~25(2)}:~247-277~(2018)
+\item
+  \textbf{\href{https://dblp.uni-trier.de/pers/hd/c/Chen:Jianfeng}{Jianfeng
+  Chen}\underline{,}~\href{https://dblp.uni-trier.de/pers/hd/n/Nair:Vivek}{Vivek
+  Nair}\underline{,}}~Tim Menzies: Beyond evolutionary algorithms for
+  search-based software
+  engineering.~\href{https://dblp.uni-trier.de/db/journals/infsof/infsof95.html\#ChenNM18}{Information
+  \& Software Technology~95}:~281-294~(2018).
+\item
+  J Nam, \textbf{\underline{W Fu}}, S Kim, T Menzies, L Tan,
+  Heterogeneous defect prediction, IEEE Transactions on Software
+  Engineering, June 2017
+\item
+  Rahul Krishna, Tim Menzies, Lucas Layman: Less is more: Minimizing
+  code reorganization using XTREE. Information \& Software Technology
+  88: 53-66 (2017)
+\item
+  R Pandita, R Jetley, S Sudarsan, T Menzies, L Williams,
+  \href{https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7htTUTgmLtUC&sortby=pubdate&citation_for_view=7htTUTgmLtUC:AzKEL7Gb_04C}{TMAP:
+  Discovering relevant API methods through text mining of API
+  documentation}\underline{, Journal of Software: Evolution and
+  Process}, 2017. .
+\item
+  T Menzies, N William, F Schull, L Layman Are Delayed Issues Harder to
+  Resolve? Revisiting Cost-to-Fix of Defects throughout the Lifecycle
+  \underline{Empirical Software Engineering} . Issue 4/2017.
+\item
+  T Menzies, Y Yang, G Mathew, B Boehm, J Hihn, , Negative results for
+  software effort estimation \underline{Empirical Software Engineering},
+  1-26, 3, 2016
+\item
+  W. Fu, T Menzies, X. Shen, Tuning for Software Analytics: is it Really
+  Necessary? \underline{Information and Software Technology}, Volume 76,
+  August 2016, Pages 135-146
+\item
+  J. Krall, T. Menzies and M. Davies, "GALE: Geometric Active Learning
+  for Search-Based Software Engineering," in IEEE Transactions on
+  Software Engineering, vol. 41, no. 10, pp. 1001-1018, Oct. 1
+  2015\textbf{.}
+\item
+  Krall J., Menzies T., Davis,M. Better Model-Based Analysis of Human
+  Factors for Safe Aircraft Approach, submitted\underline{, IEEE
+  Transactions on Human Machine System}, 2014
+\item
+  \href{https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Qmuz0WAAAAAJ&sortby=pubdate&citation_for_view=Qmuz0WAAAAAJ:UmS_249rOGwC}{Transfer
+  learning in effort estimation}, E Kocaguneli, T Menzies, E Mendes
+  \underline{Empirical Software Engineering}, 1-31, 2014
+\item
+  SN Partington, V Papakroni, T Menzies ,
+  \href{https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Qmuz0WAAAAAJ&sortby=pubdate&citation_for_view=Qmuz0WAAAAAJ:8Xgff_V0N9gC}{Optimizing
+  data collection for public health decisions: a data mining
+  approach}\underline{,} BMC Public Health 14 (1), 593, 2014
+\item
+  Reduced Item Food Audits based on the Nutrition Environment Measures
+  Surveys, Susan Partington, Glanz, Karen, Saelens, Brian, Colburn,
+  Trina, Menzies, Tim. \underline{American Journal of Preventive
+  Medicine}., 2014
+\item
+  \href{https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Qmuz0WAAAAAJ&sortby=pubdate&citation_for_view=Qmuz0WAAAAAJ:1tZ8xJnm2c8C}{The
+  International Center of Excellence in Software Engineering:
+  Accomplishments and Challenges}, Shata, M Salah Hamdi, W Abdelmoez, T
+  Menzies, H Ammar, \underline{Communications of the ACS} 6 (2),
+  4-11,2014
+\item
+  \href{http://www.worldscientific.com/doi/abs/10.1142/S0218194013500447}{Incremental
+  Development of Fault Prediction Models} Yue Jiang, Bojan Cukic, Tim
+  Menzies, Jie Lin, International Journal of Software Engineering and
+  Knowledge Engineering, 23(10), p1399-1425, 2013
+\item
+  \href{http://www.informatik.uni-trier.de/~ley/pers/hd/k/Kocaguneli:Ekrem.html}{Ekrem
+  Kocaguneli},~Tim Menzies:~Software effort models should be assessed
+  via leave-one-out
+  validation.~\href{http://www.informatik.uni-trier.de/~ley/db/journals/jss/jss86.html\#KocaguneliM13}{Journal
+  of Systems and Software 86}(7): 1879-1890 (2013)
+\item
+  \href{http://www.informatik.uni-trier.de/~ley/pers/hd/p/Peters:Fayola.html}{Fayola
+  Peters},~Tim
+  Menzies,~\href{http://www.informatik.uni-trier.de/~ley/pers/hd/g/Gong:Liang.html}{Liang
+  Gong},~\href{http://www.informatik.uni-trier.de/~ley/pers/hd/z/Zhang:Hongyu.html}{Hongyu
+  Zhang}:~Balancing Privacy and Utility in Cross-Company Defect
+  Prediction.~\href{http://www.informatik.uni-trier.de/~ley/db/journals/tse/tse39.html\#PetersMGZ13}{IEEE
+  Trans. Software Eng. 39}(8): 1054-1068 (2013)
+\item
+  Learning Project Management Decisions: A Case Study with Case-Based
+  Reasoning Versus Data Farming T Menzies, A Brady, J Keung, J Hihn, S
+  Williams, O El-Rawas, P Green, , Barry Boehm, IEEE Transactions on
+  Software Engineering, 39(12), oo1698-1713, 2013
+\item
+  \href{http://www.informatik.uni-trier.de/~ley/pers/hd/k/Kocaguneli:Ekrem.html}{Ekrem
+  Kocaguneli},~Tim
+  Menzies,~\href{http://www.informatik.uni-trier.de/~ley/pers/hd/k/Keung:Jacky_W=.html}{Jacky
+  W. Keung}:~Kernel methods for software effort estimation - Effects of
+  different kernel functions and bandwidths on estimation
+  accuracy.~\href{http://www.informatik.uni-trier.de/~ley/db/journals/ese/ese18.html\#KocaguneliMK13}{Empirical
+  Software Engineering 18}(1): 1-24 (2013)
+\item
+  ``Local vs. Global Lessons for Defect Prediction and Effort
+  Estimation'' by Tim Menzies, Andrew Butcher, David Cok, Andrian
+  Marcus, Lucas Layman, Forrest Shull, Burak Turhan, Thomas Zimmermann,
+  IEEE Transactions on Software Engineering, 2013
+\item
+  Kocaguneli, E.; Menzies, T.; Keung, J.; Cok, D.; Madachy, R.; ,
+  "Active Learning and Effort Estimation: Finding the Essential Content
+  of Software Effort Estimation Data,"~Software Engineering, IEEE
+  Transactions on~,
+\item
+  Jacky Keung, Kocaguneli, Ekrem, Menzies, Tim , ``Finding conclusion
+  stability for selecting the best effort predictor in software effort
+  estimation'' , Automated Software Engineering, p1-25, May 2012,
+\item
+  \href{http://www.informatik.uni-trier.de/~ley/pers/hd/l/Lumpe:Markus.html}{Markus
+  Lumpe},~\href{http://www.informatik.uni-trier.de/~ley/pers/hd/v/Vasa:Rajesh.html}{Rajesh
+  Vasa},~Tim
+  Menzies,~\href{http://www.informatik.uni-trier.de/~ley/pers/hd/r/Rush:Rebecca.html}{Rebecca
+  Rush},~\href{http://www.informatik.uni-trier.de/~ley/pers/hd/t/Turhan:Burak.html}{Burak
+  Turhan}:Learning Better Inspection Optimization
+  Policies.~\href{http://www.informatik.uni-trier.de/~ley/db/journals/ijseke/ijseke22.html\#LumpeVMRT12}{International
+  Journal of Software Engineering and Knowledge Engineering 22}(5):
+  621-644 (2012)
+\item
+  \href{http://www.informatik.uni-trier.de/~ley/pers/hd/k/Kocaguneli:Ekrem.html}{Ekrem
+  Kocaguneli},~Tim
+  Menzies,~\href{http://www.informatik.uni-trier.de/~ley/pers/hd/b/Bener:Ayse_Basar.html}{Ayse
+  Bener},~\href{http://www.informatik.uni-trier.de/~ley/pers/hd/k/Keung:Jacky_W=.html}{Jacky
+  W. Keung}:~Exploiting the Essential Assumptions of Analogy-Based
+  Effort
+  Estimation.~\href{http://www.informatik.uni-trier.de/~ley/db/journals/tse/tse38.html\#KocaguneliMBK12}{IEEE
+  Trans. Software Eng. 38}(2): 425-438 (2012)
+\item
+  "On the Value of Ensemble Effort Estimation" by E. Kocaguneli and Tim
+  Menzies and J. Keung.~IEEE Transactions on Software Engineering,2011 .
+  \href{http://www.informatik.uni-trier.de/~ley/db/journals/tse/tse38.html\#KocaguneliMK12}{38}(6):
+  1403-1416 (2012)
+\item
+  J. Krall and T.J. Menzies, ``Aspects of Replayability and Software
+  Engineering: Towards a Methodology of Developing Games'' Journal of
+  Software Engineering and Applications 5 (7), 459-466, 2012
+\item
+  H. H. Ammar and \underline{T. Menzies} and O. Shata and A. Erradiand
+  M. Kessentini and W. Abdelmoez and , M. Kholief and M. Shaheen and M.
+  Abdelhamid, and A AbdelHamid and M.A. Omar and Mohamed Salah Hamdi.
+  ``The International Center of Excellence in Software Engineering''
+  Communications of the Arab Computer Society, Vol. 4 No.2, December,
+  2011
+\item
+  Exploring the Effort of General Software Project Activities with Data
+  Mining" by Topi Haapio and Tim Menzies.~International Journal of
+  Software Engineering and Knowledge Engineering~pages 725-753 2011.
+\item
+  "Learning patterns of university student retention" by Ashutosh
+  Nandeshwar and Tim Menzies and Adam Nelson.~Expert Systems with
+  Applications~, volume 38, number 12, pages 14984 -- 14996, 2011 .
+\item
+  "What is Enough Quality for Data Repositories?" by Tim Menzies and
+  Adam Brady and Ekrem Kocaguneli.~Software Quality Professional, volume
+  13, number 3, ~2011 .~
+\item
+  A. Tosun and A. Bener and B. Turhan and T. Menzies, ~"Practical
+  considerations in deploying statistical methods for defect prediction:
+  A case study within the Turkish telecommunications industry" by
+  Information and Software Technology~pages 1242-1257 2010 . Available
+  from~\href{http://menzies.us/pdf/10practical.pdf}{\url{http://menzies.us/pdf/10practical.pdf}}~.
+\item
+  T.J. Menzies and Z. Milton and B. Turhan and B. Cukic and Y. Jiang and
+  A. Bener , "Defect Prediction from Static Code Features: Current
+  Results, Limitations, New Approaches" in ~Automated Software
+  Engineering~December 2010 . Available from
+  \href{http://menzies.us/pdf/10which.pdf}{\url{http://menzies.us/pdf/10which.pdf}}~.
+\item
+  Adam Nelson, Tim Menzies, Gregory Gay, "Sharing Experiments Using Open
+  Source Software" in Software- Practice and Experience September 2010 .
+  Available
+  from~\href{http://menzies.us/pdf/10ourmine.pdf}{\url{http://menzies.us/pdf/10ourmine.pdf}}~.
+\item
+  Tim Menzies and Omid Jalali and Jairus Hihn and Dan Baker and Karen
+  Lum, "Stable Rankings for Different Effort Models" by.~Automated
+  Software Engineering~December 2010 . Available
+  from~\href{http://menzies.us/pdf/10stable.pdf}{\url{http://menzies.us/pdf/10stable.pdf}}~.
+\item
+  Adam Brady and Tim Menzies and Oussama El-Rawas and Ekrem Kocaguneli
+  and Jacky Keung, "Case-Based Reasoning for Reducing Software
+  Development Effort" in Journal of Software Engineering and
+  Applications~2010 . Available from
+  \href{http://menzies.us/pdf/10w0.pdf}{\url{http://menzies.us/pdf/10w0.pdf}}~.
+\item
+  Oussma El-Rawas and Tim Menzies, "A Second Look at Faster, Better,
+  Cheaper" in.Innovations Systems and Software Engineering~pages 319-335
+  2010 .
+\item
+  Gregory Gay and Tim Menzies and Misty Davies and Karen Gundy-Burlet,
+  "Automatically finding the control variables for complex system
+  behaviour" in Automated Software Engineering~December 2010 . Available
+  from~\href{http://menzies.us/pdf/10tar34.pdf}{\url{http://menzies.us/pdf/10tar34.pdf}}.
+  .
+\item
+  James H. Andrews and Tim Menzies and Felix Li , "Genetic Algorithms
+  for Randomized Unit Testing" in ~IEEE Transactions on Software
+  Engineering~March 2010 . Available
+  from~\href{http://menzies.us/pdf/10nighthawk.pdf}{\url{http://menzies.us/pdf/10nighthawk.pdf}}~.
+\item
+  T. Menzies and S. Williams and O. Elrawas and D. Baker and B. Boehm
+  and J. Hihn and K. Lum and R. Madachy, ``Accurate Estimates Without
+  Local Data?" Software Process Improvement and Practice pages 213-225
+  July 2009 . Available from
+  \href{http://menzies.us/pdf/09nodata.pdf}{\url{http://menzies.us/pdf/09nodata.pdf}}
+  .
+\item
+  G. Gay and T. Menzies and O. Jalali and G. Mundy and B. Gilkerson and
+  M. Feather and J. Kiper, "Finding robust solutions in requirements
+  models" , Automated Software Engineering December 2009 . Available
+  from
+  \href{http://menzies.us/pdf/09keys2.pdf}{\url{http://menzies.us/pdf/09keys2.pdf}}
+\item
+  T. Menzies and O. Mizuno and Y. Takagi and Y. Kikuno, "Explanation vs
+  Performance in Data Mining: A Case Study with Predicting Runaway
+  Projects" by Journal of Software Engineering and Applications pages
+  221-236 November 2009.
+\item
+  B. Turhan, T. Menzies, A. Bener, and J. Distefano. On the relative
+  value of cross-company and within-company data for defect prediction.
+  Empirical Software Engineering, 2009. Available from
+  \url{http://menzies.us/pdf/08ccwc.pdf}.
+\item
+  T. Menzies, M. Benson, K. Costello, C. Moats, M. Northey, and J.
+  Richarson. Learning better IV\&V practices. Innovations in Systems and
+  Software Engineering, March 2008. Available from
+  \href{http://menzies.us/pdf/07ivv.pdf}{\url{http://menzies.us/pdf/07ivv.pdf}}.
+\item
+  M. Feather, S. Cornford, K Hicks, J. Kiper, and T. Menzies.
+  Application of a broad-spectrum quantitative requirements model to
+  early-lifecycle decision making. IEEE Software, May 2008. Available
+  from
+  \href{http://menzies.us/pdf/08ddp.pdf}{\url{http://menzies.us/pdf/08ddp.pdf}}.
+\item
+  Tim Menzies, Jeremy Greenwald, and Art Frank. Data mining static code
+  attributes to learn defect predictors. IEEE Transactions on Software
+  Engineering, January 2007. Available from http:
+  //menzies.us/pdf/06learnPredict.pdf.
+\item
+  Tim Menzies, Alex Dekhtyar, Justin Distefano, and Jeremy Greenwald.
+  Problems with precision. IEEE Transactions on Software Engineering,
+  September 2007. \url{http://menzies.us/pdf/} 07precision.pdf.
+\item
+  T. Menzies and Y. Hu. Just enough learning (of association rules): The
+  TAR2 treatment learner. In Artiﬁcial Intelligence Review, 2007.
+  Available from \url{http://menzies.us/pdf/07tar2}. pdf.
+\item
+  T. Menzies, D.Owen, and J. Richardson. The strangest thing about
+  software. IEEE Computer, 2007.
+  \url{http://menzies.us/pdf/07strange.pdf}.
+\item
+  Tim Menzies, Zhihao Chen, Jairus Hihn, and Karen Lum. Selecting best
+  practices for effort estimation. IEEE Transactions on Software
+  Engineering, November 2006. Available from
+  \url{http://menzies.us/pdf/06coseekmo.pdf}.
+\item
+  T. Menzies and J. Richardson. Making sense of requirements, sooner.
+  IEEE Computer, October 2006. Available from
+  \url{http://menzies.us/pdf/06qrre.pdf}.
+\item
+  T. Menzies and J. Hihn. Evidence-based cost estimation for better
+  quality software. IEEE Software, July/August 2006. Available on-line
+  at \url{http://menzies.us/pdf/06costs.pdf}.
+\item
+  T. Menzies and C. Pecheur. Veriﬁcation and Validation and Artiﬁcial
+  Intelligence. In M. Zelkowtiz, editor, Advances in Computing, volume
+  65. Elsevier, 2005. Available from \url{http://menzies}.
+  us/pdf/04aivv.pdf.
+\item
+  T. Menzies, R. Gunnalan, K. Appukutty, Srinivasan A, and Y. Hu.
+  Learning tiny theories. In International Journal on Artiﬁcial
+  Intelligence Tools (IJAIT), 2005. Available from
+  \url{http://menzies.us/pdf/03select.pdf}.
+\item
+  Zhihao Chen, Tim Menzies, Dan Port, and Barry Boehm. Finding the right
+  data for software cost modeling. IEEE Software, Nov 2005.
+\item
+  T.J. Menzies, R.F. Cohen, S. Waugh, and S. Goss. Applications of
+  abduction: Testing very long qualitative simulations. IEEE
+  Transactions of Data and Knowledge Engineering, pages 1362-- 1375,
+  November/December 2003. Available from
+  \url{http://menzies.us/pdf/97iedge}. pdf.
+\item
+  T. Menzies and J.S. Di Stefano. More success and failure factors in
+  software reuse. IEEE Transactions on Software Engineering, May 2003.
+  Available from \url{http://menzies.us/pdf/} 02sereuse.pdf.
+\item
+  T. Menzies and Y. Hu. Data mining for very busy people. In IEEE
+  Computer, November 2003. Available from
+  \url{http://menzies.us/pdf/03tar2.pdf}.
+\item
+  E. Chiang and T. Menzies. Simulations for very early lifecycle quality
+  evaluations. Software Process: Improvement and Practice,
+  7(3-4):141--159, 2003. Available from \url{http://menzies}.
+  us/pdf/03spip.pdf.
+\item
+  T. Menzies and B. Cukic. When to test less. IEEE Software,
+  17(5):107--112, 2000. Available from
+  \url{http://menzies.us/pdf/00iesoft.pdf}.
+\item
+  T. Menzies and B. Cukic. Adequacy of limited testing for knowledge
+  based systems. International Journal on Artiﬁcial Intelligence Tools
+  (IJAIT), June 2000. Available from \url{http://menzies}.
+  us/pdf/00ijait.pdf.
+\item
+  T. Menzies, K.D. Althoff, Y. Kalfoglou, and E. Motta. Issues with
+  meta-knowledge. International Journal of Software Engineering and
+  Knowledge Engineering, 10(4), August 2000. Available from
+  \url{http://menzies.us/pdf/00sekej.pdf}.
+\item
+  Y. Kalfoglou, T. Menzies, K.F. Althoff, and E. Motta. Meta-knowledges
+  in systems design: panacea... or undelivered promise? The Knowledge
+  Engineering Review, 15(4), December 2000. Available from
+  \url{http://menzies.us/pdf/00ker.pdf}.
+\item
+  Tim Menzies. Critical success metrics: Evaluation at the
+  business-level. International Journal of Human-Computer Studies,
+  special issue on evaluation of KE techniques, 51(4):783--799, October
+  1999. Available from \url{http://menzies.us/pdf/99csm.pdf}.
+\item
+  T. Menzies. Knowledge maintenance: The state of the art. The Knowledge
+  Engineering Review, 14(1):1--46, 1999. Available from
+  \url{http://menzies.us/pdf/97kmall.pdf}.
+\item
+  T. Menzies. Cost beneﬁts of ontologies. ACM SIGART Intelligence
+  magazine, Fall 1999. Available from
+  \url{http://menzies.us/pdf/99sigart.pdf}.
+\item
+  T.J. Menzies. Towards situated knowledge acquisition. International
+  Journal of Human-Computer Studies, 49:867--893, 1998. Available from
+  \url{http://menzies.us/pdf/98ijhcs.pdf}.
+\item
+  T.J. Menzies and P. Compton. Applications of abduction: Hypothesis
+  testing of neuroendocrinological qualitative compartmental models.
+  Artiﬁcial Intelligence in Medicine, 10:145--175, 1997. Available from
+  \url{http://menzies.us/pdf/96aim.pdf}.
+\item
+  T.J. Menzies. OO patterns: Lessons from expert systems. Software
+  Practice and Experience, 27(12):1457--1478, December 1997. Available
+  from \url{http://menzies.us/pdf/} 97patern.pdf.
+\item
+  T.J. Menzies. Applications of abduction: Knowledge level modeling.
+  International Journal of Human Computer Studies, 45:305--355, 1996.
+  Available from \url{http://menzies.us/pdf/} 96abkl.pdf.
+\item
+  T.J. Menzies. An investigation of the ai and expert systems literature
+  1980-1984. AI Magazine, Summer 1989.
+\item
+  T.J. Menzies. Domain-speciﬁc knowledge representations. AI Expert,
+  Summer 1989.
+\end{enumerate}
+
+\emph{\underline{Books/Book Chapters\\
+}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Tim Menzies, Justyna Petke: Search Based Software Engineering - 9th
+  International Symposium, SSBSE 2017, Paderborn, Germany, September
+  9-11, 2017, Proceedings. Lecture Notes in Computer Science 10452,
+  Springer 2017, ISBN 978-3-319-66298-5
+\item
+  Perspectives on Data Science for Software Engineering, T. Menzies,
+  L.Williams, T. Zimmermann, Morgan Kaufmann, 2016
+\item
+  The Art and Science of Analyzing Software Data, C. Bird, T. Menzies,
+  T. Zimmermann, Morgan Kaufmann, 2015
+\item
+  Sharing Data and Models in Software Engineering, T. Menzies,
+  \href{http://www.informatik.uni-trier.de/~ley/pers/hd/k/Kocaguneli:Ekrem.html}{Ekrem
+  Kocaguneli},~L. Minku, F. Peters, B. Turhan, Morgan Kaufmann, 2014
+\item
+  \href{https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Qmuz0WAAAAAJ&sortby=pubdate&citation_for_view=Qmuz0WAAAAAJ:hSRAE-fF4OAC}{Occam's
+  Razor and Simple Software Project Management} T Menzies
+  \underline{Software Project Management in a Changing World}, 447-472,
+  2014
+\item
+  Data mining: a tutorial T Menzies, \underline{Recommendation Systems
+  in Software Engineering}. Springer, Berlin, 2014
+\item
+  "The Quest for Convincing Evidence" by Tim Menzies and Forrest
+  Shull.~Making Software: What Really Works and We We Believe it~2010
+\end{enumerate}
+
+\begin{itemize}
+\tightlist
+\item
+  "Condensing uncertainty via Incremental Treatment Learning" by T.
+  Menzies and E. Chiang and M. Feather and Y. Hu and J.D.
+  Kiper.~Software Engineering with Computational Intelligence~2003 .
+  Available
+  from~\href{http://menzies.us/pdf/02itar2.pdf}{\url{http://menzies.us/pdf/02itar2.pdf}}~.
+\item
+  "Many Maybes Mean (Mostly) the Same Thing" by T. Menzies and H.
+  Singh.~Soft Computing in Software Engineering~2003 . Available
+  from\href{http://menzies.us/pdf/03maybe.pdf}{\url{http://menzies.us/pdf/03maybe.pdf}}~.
+\item
+  "How Many Tests are Enough?" by T.J. Menzies and B. Cukic.~Handbook of
+  Software Engineering and Knowledge Engineering, Volume II~2002 .
+  Available
+  from\href{http://menzies.us/pdf/00ntests.pdf}{\url{http://menzies.us/pdf/00ntests.pdf}}~.
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{10}
+\item
+  "SE/KE Reuse Research: Common Themes and Empirical Results" by T.J.
+  Menzies.Handbook of Software Engineering and Knowledge Engineering,
+  Volume II~2002 . Available
+  from~\href{http://menzies.us/pdf/00reuse.pdf}{\url{http://menzies.us/pdf/00reuse.pdf}}~
+\end{enumerate}
+
+\begin{itemize}
+\tightlist
+\item
+  "Knowledge Elicitation: the State of the Art" by T.J.
+  Menzies.~Handbook of Software Engineering and Knowledge Engineering,
+  Volume II~2002 . Available
+  from\href{http://menzies.us/pdf/00getknow.pdf}{\url{http://menzies.us/pdf/00getknow.pdf}}~.
+\item
+  "Evaluation Issues for Visual Programming Languages" by T.
+  Menzies.~Handbook of Software Engineering and Knowledge Engineering,
+  Volume II~2002 . Available
+  from\href{http://menzies.us/pdf/00vp.pdf}{\url{http://menzies.us/pdf/00vp.pdf}}
+\item
+  "Practical Machine Learning for Software Engineering and Knowledge
+  Engineering" by T. Menzies.~Handbook of Software Engineering and
+  Knowledge Engineering~December 2001 . Available
+  from~\href{http://menzies.us/pdf/00ml.pdf}{\url{http://menzies.us/pdf/00ml.pdf}}~.
+\item
+  "Expert Systems Maintenance" by T.J. Menzies and J.
+  Debenham.~Encyclopedia of Computer Science and Technology~pages 35-54
+  2000 . Available
+  from\href{http://menzies.us/pdf/00cst.pdf}{\url{http://menzies.us/pdf/00cst.pdf}}~.
+\item
+  "Software Visualization" by P. Haynes and T. Menzies and R.F.
+  Cohen.~1997 . Available
+  from~\href{http://menzies.us/pdf/oovis95.pdf}{\url{http://menzies.us/pdf/oovis95.pdf}}~.
+\end{itemize}
+
+\emph{\underline{Refereed Conference Publications}}
+
+NCSU Ph.D. students are marked in \textbf{bold}.
+
+My own Ph.D. students are marked in \textbf{\underline{bold underline}}.
+Note: my students are publishing at very senior venues.
+
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Tim Menzies: Model Review: A PROMISEing
+  Opportunity.~\href{https://dblp.org/db/conf/promise/promise2023.html\#Menzies23}{PROMISE~2023}:~64-68
+\item
+  How to Improve Deep Learning for Software Analytics (a case study with
+  code smell detection).\\
+  \textbf{\underline{R Yedida,}} T Menzies. Mining Software Repositories
+  (MSR\textquotesingle22, 26\% acceptance rate)
+\item
+  Methods for Stabilizing Models across Large Samples of Projects(with
+  case studies on Predicting Defect and Project Health).
+  \textbf{\underline{S Majumder, T Xia, R Krishna,}} T Menzies. Mining
+  Software Repositories (MSR\textquotesingle22, 26\% acceptance rate)
+\item
+  Dazzle: Using Optimized Generative Adversarial Networks to Address
+  Security Data Class Imbalance Issue,\\
+  \textbf{\underline{R Shu, TX Xia,}} L Williams, T Menzies, Mining
+  Software Repositories (MSR\textquotesingle22, 26\% acceptance rate)
+\item
+  \textbf{\underline{H Tu,}} T Menzies FRUGAL: Unlocking SSL for
+  Software Analytics Automated Software Engineering Conference 2021
+\item
+  \textbf{\underline{J Chakraborty, S Majumder}}, T Menzies Bias in
+  Machine Learning Software: Why? How? What to do? ESEC/FSE 2021 29th
+  ACM Joint European Software Engineering Conference
+\item
+  \textbf{\underline{H Tu}}, G Papadimitriou, M Kiran, C Wang, A Mandal,
+  E Deelman, Mining workflows for anomalous data transfers 2021 IEEE/ACM
+  18th International Conference on Mining Software Repositories
+\item
+  \textbf{\underline{S Elder,}} N Zahan, V Kozarev, R Shu, T Menzies, L
+  Williams. Structuring a Comprehensive Software Security Course Around
+  the OWASP Application Security Verification Standard
+  ICSE\textquotesingle21 JSEET - Joint Track on SE Education and
+  Training
+\item
+  \textbf{\underline{R Yedida, R Krishna,}} A Kalia, T Menzies, J Xiao,
+  M Vukovic, Lessons learned from hyper-parameter tuning for
+  microservice candidate identification, Foundations of SE (FSE),
+  Industrial Track 2021
+\item
+  \textbf{\underline{NC Shrikanth}}, \textbf{\underline{S Majumder,}} T
+  Menzies,\href{javascript:void(0)}{Early Life Cycle Software Defect
+  Prediction. Why? How?} , ICSE'21
+\item
+  \textbf{\underline{J Chakraborty}}, \textbf{\underline{S Majumder},
+  \underline{Z Yu,}} T Menzies, \href{javascript:void(0)}{Fairway: A Way
+  to Build Fair ML Software}. ESEC/FSE 2020
+\item
+  \textbf{\underline{J Chakraborty}}, \textbf{\underline{K Peng,}} T
+  Menzies, \href{javascript:void(0)}{Making Fair ML Software using
+  Trustworthy Explanation}, International Conference on Automated
+  Software Engineering, 2020
+\item
+  \textbf{\underline{NC Shrikanth}}, T Menzies,
+  \href{javascript:void(0)}{What disconnects practitioner belief and
+  empirical evidence?}, ICSE-SEIP'20.
+\item
+  Tim Menzies: Take control: on the unreasonable effectiveness of
+  software analytics. ICSE (SEIP) 2019: 265-266
+\item
+  Junjie Wang, Ye Yang, \textbf{\underline{Rahul Krishna}}, Tim Menzies,
+  Qing Wang: iSENSE: completion-aware crowdtesting management. ICSE
+  2019: 912-923
+\item
+  \textbf{Di Chen}, Kathryn T. Stolee, Tim Menzies: Replication can
+  improve prior results: a GitHub study of pull request acceptance. ICPC
+  2019: 179-190
+\item
+  \textbf{\underline{Zhe Yu}, Fahmid M. Fahid}, Tim Menzies, Gregg
+  Rothermel, Kyle Patrick, Snehit Cherian: TERMINATOR: better automated
+  UI test case prioritization. ESEC/SIGSOFT FSE 2019: 883-894
+\item
+  \textbf{\underline{Jianfeng Chen}, \underline{Joymallya Chakraborty}},
+  Philip Clark, Kevin Haverlock, Snehit Cherian, Tim Menzies: Predicting
+  breakdowns in cloud services (with SPIKE). ESEC/SIGSOFT FSE 2019:
+  916-924
+\item
+  \textbf{\underline{Amritanshu Agrawal}}, Tim Menzies: Is "better data"
+  better than "better data miners"?: on the benefits of tuning SMOTE for
+  defect prediction. ICSE 2018: 1050-1061
+\item
+  \textbf{Di Chen, \underline{Wei Fu}, \underline{Rahul Krishna}}, Tim
+  Menzies: Applications of psychological science for actionable
+  analytics. ESEC/SIGSOFT FSE 2018: 456-467
+\item
+  \textbf{\underline{Amritanshu Agrawal}}, Akond Rahman,
+  \textbf{\underline{Rahul Krishna}}, Alexander Sobran, Tim Menzies: We
+  don\textquotesingle t need another hero?: the impact of "heroes" on
+  software development. ICSE (SEIP) 2018: 245-253
+\item
+  \textbf{\underline{Rahul Krishna}, \underline{Amritanshu Agrawal}},
+  Akond Rahman, Alexander Sobran, Tim Menzies: What is the connection
+  between issues, bugs, and enhancements?: lessons learned from 800+
+  software projects. ICSE (SEIP) 2018: 306-315
+\item
+  \textbf{\underline{Suvodeep Majumder}}, Nikhila Balaji, Katie Brey,
+  \textbf{\underline{Wei Fu}}, Tim Menzies: 500+ times faster than deep
+  learning: a case study exploring faster methods for text mining
+  stackoverflow. MSR 2018: 554-563
+\item
+  \textbf{\underline{Vivek Nair}, \underline{Amritanshu Agrawal}
+  \underline{Jianfeng Chen}, \underline{Wei Fu}, George Mathew}, Tim
+  Menzies, Leandro L. Minku, Markus Wagner, \textbf{\underline{Zhe Yu:}}
+  Data-driven search-based software engineering. MSR 2018: 341-352
+\item
+  Jianfeng Chen, Tim Menzies: RIOT: A Stochastic-Based Method for
+  Workflow Scheduling in the Cloud. IEEE CLOUD 2018: 318-325
+\item
+  \textbf{Chin-Jung Hsu, \underline{Vivek Nair}}, Tim Menzies, Vincent
+  W. Freeh: Micky: A Cheaper Alternative for Selecting Cloud Instances.
+  IEEE CLOUD 2018: 409-416
+\item
+  Chin-Jung Hsu, Vivek Nair, Vincent W. Freeh, Tim Menzies: Arrow:
+  Low-Level Augmented Bayesian Optimization for Finding the Best Cloud
+  VM. ICDCS 2018: 660-670Wei Fu, Tim Menzies: Easy over hard: a case
+  study on deep learning. \underline{ESEC/SIGSOFT FSE 2017}: 49-60
+\item
+  Wei Fu, Tim Menzies: Revisiting unsupervised learning for defect
+  prediction. \underline{ESEC/SIGSOFT FSE 2017}: 72-83
+\item
+  Vivek Nair, Tim Menzies, Norbert Siegmund, Sven Apel: Using bad
+  learners to find good configurations. \underline{ESEC/SIGSOFT FSE
+  2017}: 257-267
+\item
+  George Mathew, Tim Menzies, Neil A. Ernst, John Klein: "SHORT"er
+  Reasoning About Larger Requirements Models. \underline{RE'17:} 154-163
+\item
+  J Hihn, M Saing, E Huntington, J Johnson, T Menzies, G Mathew, The
+  NASA analogy software cost model: A web-based cost analysis tool,
+  \underline{IEEE Aerospace Conference, 2017}, 1-17
+\item
+  V Nair, T Menzies, J Chen, An (accidental) exploration of alternatives
+  to evolutionary algorithms for SBSE
+\end{enumerate}
+
+International Symposium on Search Based Software Engineering, 96-111,
+2016.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{32}
+\item
+  R Krishna, T Menzies, W Fu, Too much automation? the bellwether effect
+  and its implications for transfer learning, ASE'16.
+\item
+  J Hihn, L Juster, J Johnson, T Menzies, G Michael, Improving and
+  expanding NASA software cost estimation methods Aerospace Conference,
+  2016 IEEE, 1-12
+\item
+  Lucas Layman, Allen Nikora, Joshua Meek, TIm Menzies,, Topic Modeling
+  NASA Space System Problem Reports (research in Practice Track) ,
+  MSR'16 (27\% acceptance rate for full papers)
+\item
+  Jairus Hihn, Tim Menzies, Improving and Expanding NASA Software Cost
+  Estimation Methods 2016 IEEE Aerospace Conference.
+\item
+  Scalable product line configuration: A straw to break the
+  camel\textquotesingle s back, ASE , 2013 , AS Sayyad, J Ingram, T
+  Menzies, H Ammar
+\item
+  Abdel Salam Sayyad, Tim Menzies, Hany Ammar: On the value of user
+  preferences in search-based software engineering: a case study in
+  software product lines. ICSE 2013: 492-501
+\item
+  Class level fault prediction using software clustering, G Scanniello,
+  C Gravino, A Marcus, T Menzies, ASE 2013
+\item
+  Sonia Haiduc, Gabriele Bavota, Andrian Marcus, Rocco Oliveto, Andrea
+  De Lucia, Tim Menzies: Automatic query reformulations for text
+  retrieval in software engineering. ICSE 2013: 842-851
+\item
+  Tim Menzies: Beyond data mining; towards "idea engineering". PROMISE
+  2013: 11Learning from open-source projects: An empirical study on
+  defect prediction, Z He, F Peters, T Menzies, Y Yang, ESEM 2013
+\item
+  Ekrem Kocaguneli, Bojan Cukic, Tim Menzies, Huihua Lu: Building a
+  second opinion: learning cross-company data. PROMISE 2013: 12
+\item
+  Beyond data mining; towards idea engineering T Menzies, PROMISE 2013
+\item
+  Ekrem Kocaguneli, Thomas Zimmermann, Christian Bird, Nachiappan
+  Nagappan, Tim Menzies: Distributed development considered harmful?
+  ICSE 2013: 882-890
+\item
+  Fayola Peters, Tim Menzies: Privacy and utility for defect prediction:
+  Experiments with MORPH. ICSE 2012: 189-199
+\item
+  Yang Sok Kim, Byeong Ho Kang, Seung Hwan Ryu, Paul Compton, Soyeon
+  Caren Han, Tim Menzies: Crowd-Sourced Knowledge Bases. PKAW 2012:
+  258-271
+\item
+  Raymond Borges, Tim Menzies: Learning to change projects. PROMISE
+  2012: 11-18
+\item
+  Ekrem Kocaguneli, Tim Menzies, Jairus Hihn, Byeong Ho Kang: Size
+  doesn\textquotesingle t matter?: on the value of software size
+  features for effort estimation. PROMISE 2012: 89-98
+\item
+  "How to Find Relevant Data for Effort Estimation?" by Kocaguneli, E.
+  and Menzies, T..Proceedings ESEM11, 2011
+\item
+  "Local vs Global Models for Effort Estimation and Defect Prediction"
+  by Menzies, Tim and Butcher, Andrew and Marcus, Andrian and
+  Zimmermann, Thomas and Cok, David. IEEE ASE11 2011 . Available from
+  \url{http://menzies.us/pdf/11ase.pdf} .
+\item
+  "Text mining in supporting software systems risk assurance" by Huang,
+  LiGuo and Port, Daniel and Wang, Liang and Xie, Tao and Menzies, Tim.
+  IEEE ASE10 pages 163-\/-166 2010. Available from
+  \url{http://menzies.us/pdf/10textrisk.pdf} .
+\item
+  "On the Shoulders of Giants" by E. Barr and C. Bird and E. Hyatt and
+  T. Menzies and G. Robles. FoSER 2010 November 2010 . Available from
+  \url{http://menzies.us/pdf/10giants.pdf}.
+\item
+  "Case-Based Reasoning vs Parametric Models for Software Quality
+  optimization" by Adam Brady and Tim Menzies. PROMISE10 2010 .
+  Available from \url{http://menzies.us/pdf/10cbr.pdf} .
+\item
+  "Software is Data Too" by A. Marcus and T. Menzies. FoSER 2010
+  November 2010 . Available from
+  \url{http://menzies.us/pdf/10softwareisdata.pdf} .
+\item
+  "When to Use Data from Other Projects for Effort Estimation" by Ekrem
+  Kocaguneli and Gregory Gay and Tim Menzies and Ye Yang and Jacky W.
+  Keung. IEEE ASE10 2010 . Available from
+  \url{http://menzies.us/pdf/10other.pdf} .
+\item
+  "Regularities in Learning Defect Predictors" by Burak Turhan, Ayse
+  Bener and Tim Menzies. Profes 2010 2010 . .
+\item
+  "On the Value of Learning From Defect Dense Components for Software
+  Defect Prediction Proceedings of PROMISE10" by Hongyu Zhang and Adam
+  Nelson and Tim Menzies. 2010 . Available from
+  \url{http://menzies.us/pdf/10dense.pdf} .
+\item
+  P. Green and T. Menzies and S. Williams and O. El-waras,
+  "Understanding the Value of Software Engineering Technologies" by IEEE
+  ASE09 2009 . Available from \url{http://menzies.us/pdf/09value.pdf}.
+\item
+  T. Menzies and O. El-Rawas and J. Hihn and B. Boehm, "Can We Build
+  Software Faster and Better and Cheaper?" by PROMISE09 2009 . Available
+  fromhttp://menzies.us/pdf/09bfc.pdf .
+\item
+  K. Gundy-Burlet and J. Schumann and T. Menzies and T. Barrett,
+  "Parametric Analysis of a Hover Test Vehicle Using Advanced Test
+  Generation and Data Analysis" by AIAA Aerospace, 2009,
+\item
+  T. Menzies and S. Williams and O. El-rawas and B. Boehm and J. Hihn,
+  "How to Avoid Drastic Software Process Change (using Stochastic
+  Statbility)" by ICSE09 2009 . Available from
+  \url{http://menzies.us/pdf/08drastic.pdf} .
+\item
+  G. Gay and S. Haiduc and A. Marcus and T. Menzies, "On the use of
+  Relevance Feedback in IR-based Concept Location" by . IEEE ICSM09 2009
+  . Available fromhttp://menzies.us/pdf/09irrf.pdf .
+\item
+  B. Lemon and A. Riesbeck and T. Menzies and J. Price and J DAlessandro
+  and R. Carlsson and T. Prifiti and F. Peters and H. Lu and D. Port.
+  "Applications of Simulation and AI Search: Assessing the Relative
+  Merits of Agile vs Traditional Software Development" IEEE ASE09 2009 .
+  Available from \url{http://menzies.us/pdf/09pom2.pdf} .
+\item
+  Jamie Andrews and Tim Menzies, "On the Value of Combining Feature
+  Subset Selection with Genetic Algorithms: Faster Learning of Coverage
+  Models" PROMISE09 2009 . Available from
+  \url{http://menzies.us/pdf/09fssga.pdf} .
+\item
+  G. Gay and T. Menzies and B. Cukic and Burak Turhan, "How to Build
+  Repeatable Experiments" by PROMISE09 2009 . Available from
+  \url{http://menzies.us/pdf/09ourmine.pdf} .
+\item
+  B. Cukic and T. Menzies and Y. Jiang, "Variance analysis in software
+  fault prediction models" IEEE ISSRE09 2009 . Available from
+  \url{http://menzies.us/pdf/09irrf.pdf} .
+\item
+  B. Cukic Y. Jiang and T. Menzies. Cost curve evaluation of fault
+  prediction models. In Proceedings, ISSRE'08, 2008. Available from
+  \url{http://menzies.us/pdf/08costcurves.pdf}.
+\item
+  D. Port, A. Olkov, and T. Menzies. Using simulation to investigate
+  requirements prioritization strategies. In IEEE ASE'08, 2008.
+  Available from \url{http://menzies.us/pdf/} 08simrequire.pdf.
+\item
+  T. Menzies and A. Marcus. Automated severity assessment of software
+  defect reports. In ICSM'08, 2008. Available from
+  \url{http://menzies.us/pdf/08severis.pdf}.
+\item
+  T. Menzies, O. Elrawas, B. Barry, R. Madachy, J. Hihn, D. Baker, and
+  K. Lum. Accurate estimates without calibration. In International
+  Conference on Software Process, 2008. Available from
+  \url{http://menzies.us/pdf/08icsp.pdf}.
+\item
+  J. Hihn, T. Menzies, K. Lum, T. Menzies, D. Baker, and O. Jalali.
+  2CEE, a Twenty First Century Effort Estimation Methodology. In
+  ISPA'08: International Society of Parametric Analysis, 2008. Available
+  from \url{http://menzies.us/pdf/08ispa.pdf}.
+\item
+  K. Gundy-Burlet, J. Schumann, T. Menzies, and T. Barrett. Parametric
+  analysis of antares reentry guidance algorithms using advanced test
+  generation and data analysis. In 9th International Symposium on
+  Artiﬁcal Intelligence, Robotics and Automation in Space, 2008.
+  Available from \url{http://menzies.us/pdf/08antares.pdf}.
+\item
+  T. Menzies, O. Elrawas, J. Hihn, M. Feathear, B. Boehm, and R.
+  Madachy. The business case for automated software engineerng. In ASE
+  '07: Proceedings of the twenty-second IEEE/ACM international
+  conference on Automated software engineering, pages 303--312, New
+  York, NY, USA, 2007. ACM.
+\item
+  Y. Jiang, B. Cukic, and T. Menzies. Fault prediction using early
+  lifecycle data. In ISSRE'07, 2007. Available from
+  \url{http://menzies.us/pdf/07issre.pdf}.
+\item
+  J.H. Andrews, F.C.H. Li, and T. Menzies. Nighthawk: A two-level
+  genetic-random unit test data generator. In IEEE ASE'07, 2007.
+  Available from \url{http://menzies.us/pdf/} 07ase-nighthawk.pdf.
+\item
+  T. Menzies and Y. Hu. Agents in a wild world. In C. Rouff, M. Hinchey,
+  J. Rash, W. Truszkowski, and D. Gordon-Spears, editors, Agent
+  Technology from a Formal Perspective. Springer, 2006. Available from
+  \url{http://menzies.us/pdf/01agents.pdf}.
+\item
+  K. Lum, J. Hihn, and T. Menzies. Sudies in software cost model
+  behavior: Do we really understand cost model performance? In ISPA
+  Conference Proceedings, 2006. Available from \url{http://}
+  menzies.us/pdf/06ispa.pdf.
+\item
+  J. Gao, M. Heimdahl, D. Owen, and T. Menzies. On the distribution of
+  property violations in formal models: An initial study. In COMPSAC
+  '06, 2006. Available from \url{http://menzies}. us/pdf/06compsac.pdf.
+\item
+  M.S. Fisher and T. Menzies. Learning ivv strategies. In HICSS'06,
+  2006. Available from http: //menzies.us/pdf/06hicss.pdf.
+\item
+  T. Menzies and J. Richardson. Xomo: Understanding development options
+  for autonomy. In COCOMO forum, 2005, 2005. Available from
+  \url{http://menzies.us/pdf/05xomo_cocomo_} forum.pdf. For more
+  details, see also the longer technical report \url{http://menzies.us/}
+  pdf/05xomo101.pdf.
+\item
+  T. Menzies, D. Port, Z. Chen, J. Hihn, and S. Stukes. Validation
+  methods for calibrating software effort models. In Proceedings, ICSE,
+  2005. Available from \url{http://menzies.us/pdf/} 04coconut.pdf.
+\item
+  T. Menzies, D. Port, Z. Chen, J. Hihn, and S. Stukes. Specialization
+  and extrapolation of induced domain models: Case studies in software
+  effort estimation. In IEEE ASE, 2005, 2005. Available from
+  \url{http://menzies.us/pdf/05learncost.pdf}.
+\item
+  David Owen, Tim Menzies, Mats Heimdahl, and Jimin Gao. On the
+  advantages of approximate vs. complete veriﬁcation: Bigger models,
+  faster, less memory, usually accurate. In IEEE NASE SEW 2003, 2003.
+  Available from \url{http://menzies.us/pdf/03lurchc.pdf}.
+\item
+  D. Owen and T. Menzies. Lurch: a lightweight alternative to model
+  checking. In SEKE '03, 2003. Available from
+  \url{http://menzies.us/pdf/03lurch.pdf}.
+\item
+  Tim Menzies and Justin S. Di Stefano. How good is your blind spot
+  sampling policy? In 2004 IEEE Conference on High Assurance Software
+  Engineering, 2003. Available from \url{http://}
+  menzies.us/pdf/03blind.pdf.
+\item
+  Tim Menzies, Robyn Lutz, and Carmen Mikulski. Better analysis of
+  defect data at NASA. In SEKE03, 2003. Available from
+  \url{http://menzies.us/pdf/03superodc.pdf}.
+\item
+  T. Menzies, J.S. Di Stefano, and M. Chapman. Learning early lifecycle
+  IVV quality indicators. In IEEE Metrics '03, 2003. Available from
+  \url{http://menzies.us/pdf/03early.pdf}.
+\item
+  Yan Liu, Srikanth Gururajan, Bojan Cukic, Tim Menzies, and Marcello
+  Napolitano. Validating an online adaptive system using svdd. In IEEE
+  Tools with AI, 2003. Available from http: //menzies.us/pdf/03svdd.pdf.
+\item
+  D. Geletko and T. Menzies. Model-based software testing via treatment
+  learning. In IEEE NASE SEW 2003, 2003. Available from
+  \url{http://menzies.us/pdf/03radar.pdf}.
+\item
+  M.S. Feather, T. Menzies, and J.R. Connelly. Relating practitioner
+  needs to research activities, September 2003. Available from
+  \url{http://menzies.us/pdf/03ieeere.pdf}.
+\item
+  M.S. Feather, T. Menzies, and J.R. Connelly. Matching software
+  practitioner needs to researcher activities. In Proceedings of the
+  2003 Asia-Paciﬁc Software Engineering Conference (APSEC 2003);
+  Chiangmai, Thailand. December 2003. Available from
+  \url{http://menzies.us/pdf/} 03iemc.pdf.
+\item
+  M.S. Feather, T. Menzies, and J.R. Connelly. Identifying fruitful
+  connections between and among researchers and practitioners. In
+  Proceedings of the 2003 IEEE International Engineering Management
+  Conference (IEMC-2003) on Managing Technologically Driven
+  Organizations; Albany, NY,, pages 451--455. November 2003. Available
+  from \url{http://menzies.us/pdf/03iemc.pdf}.
+\item
+  S. L. Cornford, M. S. Feather, J.R. Dunphy, J. Salcedo, and T.
+  Menzies. Optimizing spacecraft design optimization engine development:
+  Progress and plans. In Proceedings of the IEEE Aerospace Conference,
+  Big Sky, Montana, 2003. Available from
+  \url{http://menzies.us/pdf/03aero}. pdf.
+\item
+  E. Chiang and T. Menzies. Position paper: Summary of simulations for
+  very early lifecycle quality evaluations. In Prosim '03, 2003.
+  Available from \url{http://menzies.us/pdf/03prosim}. pdf.
+\item
+  J.S. Di Stefano and T. Menzies. Machine learning for software
+  engineering: Case studies in software reuse. In Proceedings, IEEE
+  Tools with AI, 2002, 2002. Available from \url{http://}
+  menzies.us/pdf/02reusetai.pdf.
+\item
+  D. Owen, T. Menzies, and B. Cukic. What makes ﬁnite-state models more
+  (or less) testable? In IEEE Conference on Automated Software
+  Engineering (ASE '02), 2002. Available from http:
+  //menzies.us/pdf/02moretest.pdf.
+\item
+  Tim Menzies, David Raffo, Siri on Setamanit, Ying Hu, and Sina
+  Tootoonian. Model-based tests of truisms. In Proceedings of IEEE ASE
+  2002, 2002. Available from \url{http://menzies.us/} pdf/02truisms.pdf.
+\item
+  T. Menzies, D. Owen, and B. Cukic. Saturation effects in testing of
+  formal models. In ISSRE 2002, 2002. Available from
+  \url{http://menzies.us/pdf/02sat.pdf}.
+\item
+  T. Menzies and L. Mason. Some prolog macros for rule-based
+  programming: Why? how? In Third ACM SIGPLAN Workshop on Rule-Based
+  Programming (RULE02) Pittsburgh, PA, October 5, 2002. Available from
+  \url{http://menzies.us/pdf/03datasniffing.pdf}.
+\item
+  Y. Liu, T. Menzies, and B. Cukic. Data snifﬁng - monitoring of machine
+  learning for online adaptive systems. In IEEE Tools with AI, 2002.
+  Available from \url{http://menzies.us/pdf/} 03datasniffing.pdf.
+\item
+  M.S. Feather and T. Menzies. Converging on the optimal attainment of
+  requirements. In IEEE Joint Conference On Requirements Engineering
+  ICRE'02 and RE'02, 9-13th September, University of Essen, Germany,
+  2002. Available from \url{http://menzies.us/pdf/02re02.pdf}.
+\item
+  T. Menzies, J. Powell, and M. E. Houle. Fast formal analysis of
+  requirements via 'topoi diagrams'. In ICSE 2001, 2001. Available from
+  \url{http://menzies.us/pdf/00fastre.pdf}.
+\item
+  T. Menzies and J.D. Kiper. Better reasoning about software engineering
+  activities. In ASE-2001, 2001. Available from
+  \url{http://menzies.us/pdf/01ase.pdf}.
+\item
+  Tim Menzies, Bojan Cukic, Harhsinder Singh, and John Powell. Testing
+  nondeterminate systems. In ISSRE 2000, 2000. Available from
+  \url{http://menzies.us/pdf/00issre.pdf}.
+\item
+  T. Menzies and E. Sinsel. Practical large scale what-if queries: Case
+  studies with software risk assessment. In Proceedings ASE 2000, 2000.
+  Available from \url{http://menzies.us/pdf/} 00ase.pdf.
+\item
+  T.J. Menzies, S. Easterbrook, Bashar Nuseibeh, and Sam Waugh. An
+  empirical investigation of multiple viewpoint reasoning in
+  requirements engineering. In RE '99, 1999. Available from
+  \url{http://menzies.us/pdf/99re.pdf}.
+\item
+  T. Menzies and C.C. Michael. Fewer slices of pie: Optimising mutation
+  testing via abduction. In SEKE '99, June 17-19, Kaiserslautern,
+  Germany., 1999. Available from \url{http://menzies}.
+  us/pdf/99seke.pdf.
+\item
+  T. Menzies and B. Cukic. On the sufﬁciency of limited testing for
+  knowledge based systems. In The Eleventh IEEE International Conference
+  on Tools with Artiﬁcial Intelligence. November 9-11, 1999. Chicago IL
+  USA., 1999.
+\item
+  T.J. Menzies and S. Waugh. On the practicality of viewpoint-based
+  requirements engineering. In Proceedings, Paciﬁc Rim Conference on
+  Artiﬁcial Intelligence, Singapore. Springer-Verlag, 1998. Available
+  from \url{http://menzies.us/pdf/98pracai.pdf}.
+\item
+  M. Postema, T.J. Menzies, and X. Wu. A decision support tool for
+  tuning parameters in a machine leraning algorithm. In The Joint Paciﬁc
+  Asia Conference on Expert Systems/Singapore International Conference
+  on Intelligent Systems. (PACES/SPICIS '97), 1997. Available from
+  \url{http://menzies.us/pdf/97pakdd.pdf}.
+\item
+  M.Posterma, X. Wu, and T.J. Menzies. A tuning aid for discretization
+  in rule induction. In First Paciﬁc Asia Conference on Knowledge
+  Discovery and Data Mining (PAKDD97), 1997. Available from
+  \url{http://menzies.us/pdf/97paces.pdf}.
+\item
+  S Ramakrishnan, T. Menzies, M. Hasslinger, P. Bok, H. McCarthy, B.
+  Devakadadcham, and D. Moulder. On building an effective measurement
+  system for oo software process, product and resource tracking. In
+  Tools Paciﬁc, 1996, 1996.
+\item
+  S. Ramakrishnan, T. Menzies, M. Hasslinger, P. Bok, H. Mccarthy, B.
+  Devakadadcham, and D. Moulder. On building an effective measurement
+  system for oo software process. In Proceedings of Tools-Paciﬁc,
+  Melbourne. Prentice-Hall, 1996. Available from \url{http://menzies}.
+  us/pdf/96process.pdf.
+\item
+  S Ramakrishnan and T. Menzies. An ongoing experiment in o-o software
+  process and product measurements. In Proceedings SEEP'96, New Zealand,
+  1996.
+\item
+  T.J. Menzies. Visual programming, knowledge engineering, and visual
+  programming. In Proceedings of the Eighth International Conference on
+  Software Engineering and Knowledge Engineering. Knowledge Systems
+  Institute, Skokie, Illinois, USA, 1996. Available from http:
+  //menzies.us/pdf/96seke.pdf.
+\item
+  T.J. Menzies. On the practicality of abductive validation. In ECAI
+  '96, 1996. Available from http:/menzies.us/pdf/96ok.pdf.
+\item
+  T. Menzies and S. Ramakrishnan. Comparing and generalising models for
+  metrics repositories. In Tools Paciﬁc, Melbourne, 1996. Available from
+  \url{http://menzies.us/pdf/96metrics}. pdf.
+\item
+  M. Connell and T.J. Menzies. Quality metrics: Test coverage analysis
+  for smalltalk. In Tools Paciﬁc, 1996, Melbourne, 1996. Available from
+  \url{http://menzies.us/pdf/96conel.pdf}.
+\item
+  R.F. Cohen and T. J. Menzies. Providing Software Engineering Students
+  with an Experience in ''Big-Computing''. In Software Education
+  Conference (SRIG-ET'94), pages 71--76, 1995.
+\item
+  T.J. Menzies and P. Haynes. The Methodologies of Methodologies; or,
+  Evaluating Current Methodologies: Why and How. In Tools Paciﬁc '94,
+  pages 83--92. Prentice-Hall, 1994. Available from
+  \url{http://menzies.us/pdf/tools94.pdf}.
+\item
+  P. Haynes and T.J. Menzies. The Effects of Class Coupling on Class
+  Size in Smalltalk Systems. In Tools '94, pages 121--129. Prentice
+  Hall, 1994.
+\item
+  T.J Menzies and R Spurret. How to Edit ¨t¨ or a Black-box Constraint
+  Based Framework for User ı; Interaction with Arbitrary Structures. In
+  Tools Paciﬁc 12, pages 213--224. Prentice Hall, 1993. Available from
+  \url{http://menzies.us/pdf/tools93.pdf}.
+\item
+  P. Haynes and T.J. Menzies. C++ is Better than Smalltalk? In Tools
+  Paciﬁc 1993, pages 75--82, 1993.
+\item
+  T.J. Menzies, J. Edwards, and K. Ng. The Mysterious Case of the
+  Missing Re-usable Class Libraries. In Tools Paciﬁc 1992, pages
+  421--428. Prentice Hall, 1992. Available from http:
+  //menzies.us/pdf/tools92.pdf.
+\item
+  T.J. Menzies, J. Black, J. Fleming, and M. Dean. An expert system for
+  raising pigs. In The ﬁrst Conference on Practical Applications of
+  Prolog, 1992. Available from \url{http://menzies.us/}
+  pdf/ukapril92.pdf.
+\item
+  T.J. Menzies. ISA Object PARTOF Knowledge Representation (part two)?
+  In B. Meyer, editor, Tools Paciﬁc 4, 1991. Available from
+  \url{http://menzies.us/pdf/tools91.pdf}.
+\item
+  T.J. Menzies. Beyond the mvc triad: Quality assurance via interactive
+  speciﬁcation editors. In Tools 3: Proceedings of the third
+  International Technology of Object-Oriented Languages and; Systems
+  conference. Prentice-Hall, 1991.
+\item
+  Parametric analysis of a hover test vehicle using advanced test
+  generation and data analysis.
+\item
+  T. Menzies and H. Singh. How AI can help SE; or: Randomized search not
+  considered harmful. In AI'2001: the Fourteenth Canadian Conference on
+  Artiﬁcial Intelligence, June 7-9, Ottawa, Canada, 2001. Available from
+  \url{http://menzies.us/pdf/00funnel.pdf}.
+\item
+  S. Waugh, J. Blogs, and T. Menzies. The temporal qualitative
+  compartmental modeling language. In Proceedings of the Australain AI
+  '98 conference, 1998. Available from \url{http://menzies}.
+  us/pdf/97links.pdf.
+\item
+  T.J. Menzies and S. Waugh. Lower limits on the size of test data sets.
+  In Proceedings of the Australian AI '98 conference. World-Scientiﬁc,
+  1998. Available from \url{http://menzies.us/} pdf/98ozai.pdf.
+\item
+  S. Waugh, T.J. Menzies, and S. Goss. Evaluating a qualitative
+  reasoner. In Abdul Sattar, editor, Advanced Topics in Artiﬁcial
+  Intelligence: 10th Australian Joint Conference on AI. Springer-Verlag,
+  1997.
+  \href{http://www.cse.unsw.edu.au/˜timm/pub/docs}{http://www.cse.unsw.edu.au/˜timm/pub/docs}.
+\item
+  T.J. Menzies. Situated Semantics is a Side-Effect of the Computational
+  Complexity of Abduction. In Australian Cognitive Science Society, 3rd
+  Conference, 1995. Available from http: //menzies.us/pdf/cogsci95.pdf.
+\item
+  T.J. Menzies. Limits to Knowledge Level-B Modeling (and KADS). In
+  Proceedings of AI '95, Australia. World-Scientiﬁc, 1995. Available
+  from \url{http://menzies.us/pdf/95akads}. pdf.
+\item
+  T.J. Menzies and P. Compton. A Precise Semantics for Vague Diagrams.
+  In C. Zhang, J. Debenham, and D. Lukose, editors, Proceedings of
+  Australian AI'94, pages 149--156. World Scientiﬁc, 1994. Available
+  from \url{http://menzies.us/pdf/ai94.pdf}.
+\item
+  T.J. Menzies. Maintaining procedural knowledge: Ripple-down-functions.
+  In Proceedings of AI '92, Australia, 1992. Available from
+  \url{http://menzies.us/pdf/ai92.pdf}.
+\item
+  A.J. Mahidadia, P. Compton, T.J. Menzies, C. Sammut, and G.A. Smythe.
+  Inventing causal qualitative models: A tool for experimental research.
+  In AI '92, Horbart, Australia. World-Scientiﬁc, 1992.
+\item
+  T.J. Menzies. Isa object part-of knowledge representation? In
+  Proceedings AI '90, 1990.
+\item
+  T.J. Menzies, M. Dean, J. Black, and J. Fleming. Combining heuristics
+  with simulation models: An expert system for the optimal management of
+  pig. In AI '88, 1988. Adelaide, Australia.
+\item
+  T.J. Menzies and C. Worral. Worlds in prolog. In Proceedings of AI
+  '87, 1987.
+\item
+  T.J. Menzies and B.R. Markey. A micro-computer, rule-based prolog
+  expert-system for process control in a petrochemical plant. In
+  Proceedings of the Third Australian Conference on Expert Systems, May
+  13-15, 1987.
+\end{enumerate}
+
+\emph{\underline{High Impact, Non-Refereed Publications}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{{[}RANK=B{]}}
+  \href{https://dblp.org/pid/116/6719.html}{Brittany Johnson},~Tim
+  Menzies: \textbf{AI in State Courts: Navigating Innovation and Ethics
+  With Andrea
+  Miller.}~\href{https://dblp.org/db/journals/software/software42.html\#JohnsonM25b}{IEEE
+  Softw.~42(4)}:~89-92~(2025)
+\item
+  \textbf{{[}RANK=B{]}}
+  \href{https://dblp.org/pid/116/6719.html}{Brittany Johnson},~Tim
+  Menzies: \textbf{The Ethical Engineer\textquotesingle s Dilemma: An
+  Interview With Jim
+  Herbsleb.}~\href{https://dblp.org/db/journals/software/software42.html\#JohnsonM25}{IEEE
+  Softw.~42(2)}:~103-106~(2025)
+\item
+  \textbf{{[}RANK=B{]}}
+  \href{https://dblp.org/pid/116/6719.html}{Brittany Johnson},~Tim
+  Menzies: \textbf{Ethics: How Far Have We
+  Come?}~\href{https://dblp.org/db/journals/software/software42.html\#JohnsonM25a}{IEEE
+  Softw.~42(3)}:~146-148~(2025)
+\item
+  \href{https://dblp.org/pid/116/6719.html}{Brittany Johnson},~Tim
+  Menzies: \textbf{Ethics: Why Software Engineers Can\textquotesingle t
+  Afford to Look
+  Away.}~\href{https://dblp.org/db/journals/software/software41.html\#JohnsonM24}{IEEE
+  Softw.~41(1)}:~142-144~(2024)
+\item
+  \href{https://dblp.org/pid/116/6719.html}{Brittany Johnson},~Tim
+  Menzies: \textbf{Fighting for What\textquotesingle s Right: An
+  Interview With Marc
+  Canellas.}~\href{https://dblp.org/db/journals/software/software41.html\#JohnsonM24a}{IEEE
+  Softw.~41(2)}:~104-107~(2024)
+\item
+  \href{https://dblp.org/pid/116/6719.html}{Brittany Johnson},~Tim
+  Menzies: \textbf{The Power of Positionality - Why Accessibility? An
+  Interview With Kevin Moran and Arun
+  Krishnavajjala.}~\href{https://dblp.org/db/journals/software/software41.html\#JohnsonM24b}{IEEE
+  Softw.~41(3)}:~91-94~(2024)
+\item
+  \href{https://dblp.org/pid/116/6719.html}{Brittany Johnson},~Tim
+  Menzies: \textbf{Are You Trapped in the Configuration Abyss? An
+  Interview With Prof. Sven
+  Apel.}~\href{https://dblp.org/db/journals/software/software41.html\#JohnsonM24c}{IEEE
+  Softw.~41(4)}:~175-181~(2024)
+\item
+  Tim Menzies,~\href{https://dblp.org/pid/116/6719.html}{Brittany
+  Johnson}: \textbf{Powering Down: An Interview With Federica Sarro on
+  Tackling Energy Consumption in AI-Powered Software
+  Systems.}~\href{https://dblp.org/db/journals/software/software41.html\#MenziesJ24}{IEEE
+  Softw.~41(5)}:~89-92~(2024)
+\item
+  \href{https://dblp.org/pid/116/6719.html}{Brittany Johnson},~Tim
+  Menzies: \textbf{AI Over-Hype: A Dangerous Threat (and How to Fix
+  It).}~\href{https://dblp.org/db/journals/software/software41.html\#JohnsonM24d}{IEEE
+  Softw.~41(6)}:~131-138~(2024)
+\item
+  \textbf{\underline{Lauren Alvarez}}, Tim Menzies:
+  Don\textquotesingle t Lie to Me: Avoiding Malicious Explanations With
+  STEALTH. IEEE Software. 40(3): 43-53 (2023)
+\item
+  Brittany Johnson, Tim Menzies: Ethics: Why Software Engineers
+  Can\textquotesingle t Afford to Look Away. IEEE Software. 41(1):
+  142-144 (2024)
+\item
+  Tim Menzies, Brittany Johnson, David L. Roberts, Lauren Alvarez: The
+  Engineering Mindset Is an Ethical Mindset (We Just
+  Don\textquotesingle t Teach It That Way... Yet). IEEE Software. 40(2):
+  103-110 (2023)
+\item
+  Unfairness Is Everywhere, so What to Do? An Interview with Jeanna
+  Matthews, B Johnson, T Menzies IEEE Software 40 (6), 135-138 (2023)
+\item
+  \href{https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7htTUTgmLtUC&sortby=pubdate&citation_for_view=7htTUTgmLtUC:bCjgOgSFrM0C}{How
+  to ``Sell'' Ethics (Using AI): An Interview with Alexander
+  Serebrenik}, T Menzies, IEEE Software 40 (3), 95-97 2023T Menzies,
+\item
+  \href{https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7htTUTgmLtUC&sortby=pubdate&citation_for_view=7htTUTgmLtUC:N6_Y7JlWxwsC}{(Re)Use
+  of Research Results (is Rampant)} MT Baldassarre, N Ernst, B Hermann,
+  T Menzies, \textbf{\underline{R Yedida,}} Communications ACM, Feb 2023
+  , 66(2), 75-18.
+\item
+  \href{https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7htTUTgmLtUC&sortby=pubdate&authuser=2&citation_for_view=7htTUTgmLtUC:j2GSQqY3pL0C}{``The
+  Best Data Are Fake Data?'': An Interview with Chris Hazard}, T
+  Menzies, C Hazard, IEEE Software 40 (5), 121-124
+\item
+  \href{https://dblp.org/pid/96/1869.html}{Anita D.
+  Carleton},~\href{https://dblp.org/pid/268/7302.html}{Erin
+  Harper},~\href{https://dblp.org/pid/l/MichaelRLyu.html}{Michael R.
+  Lyu},~\href{https://dblp.org/pid/71/5135.html}{Sigrid
+  Eldh},~\href{https://dblp.org/pid/181/2328.html}{Tao Xie},~Tim
+  Menzies, Expert Perspectives on
+  AI.~\href{https://dblp.org/db/journals/software/software37.html\#CarletonHLEXM20}{IEEE
+  Softw.~37(4)}:~87-94~(2020)
+\item
+  Tim Menzies: The Five Laws of SE for
+  AI.~\href{https://dblp.org/db/journals/software/software37.html\#Menzies20}{IEEE
+  Softw.~37(1)}:~81-85~(2020)
+\end{enumerate}
+
+\begin{itemize}
+\tightlist
+\item
+  Tim Menzies, Thomas Zimmermann:, Software Analytics:
+  What\textquotesingle s Next? IEEE Software 35(5): 64-70 (2018)
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{19}
+\item
+  N Bencomo, JLC Guo, R Harrison, HM Heyn, T Menzies The Secret to
+  Better AI and Better Software (Is Requirements Engineering) IEEE
+  Software 39 (1), 105-110
+\end{enumerate}
+
+\begin{itemize}
+\tightlist
+\item
+  Rafael Prikladnicki, Tim Menzies: From Voice of Evidence to
+  Redirections. IEEE Software 35(1): 11-13 (2018)
+\item
+  Olga Baysal, Tim Menzies: Proceedings of the 3rd ACM SIGSOFT
+  International Workshop on Software Analytics, SWAN@ FSE 2017,
+  Paderborn, Germany, September 4, 2017. ACM 2017, ISBN
+  978-1-4503-5157-7
+\item
+  Marouane Kessentini, Tim Menzies'' A guest editorial: special issue on
+  search based software engineering and data mining. Autom. Softw. Eng.
+  24(3): 573-574 (2017)
+\item
+  Ye Yang, Davide Falessi, Tim Menzies, Jairus Hihn: Actionable
+  Analytics for Software Engineering. IEEE Software 35(1): 51-53 (2018)
+\item
+  Tim Menzies, Cross-Project Data for Software Engineering, IEEE
+  Computer December, 2015, p6
+\item
+  Bird, Christian, Timothy Menzies, and Thomas Zimmermann. "Past,
+  Present, and Future of Analyzing Software Data." Elsevier Inc.. 2015
+  in The Art and Science of Analyzing Software Data C. Bird, T. Menzies,
+  T. Zimmermann, Morgan Kaufmann, 2016
+\end{itemize}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{26}
+\item
+  Tim Menzies, Corina Pasareanu, Guest editorial: special multi-issue on
+  selected topics in Automated Software Engineering. Automated Software
+  Engineering journal, 22(3) 289-290, 2015
+\item
+  R. Harrison, T. Menzies, Guest editorial: special issue on realizing
+  AI synergies in software engineering, Automated Software Engineering,
+  22(1), 2015
+\end{enumerate}
+
+\begin{itemize}
+\tightlist
+\item
+  Tim Menzies:~Beyond Data
+  Mining.~\href{http://www.informatik.uni-trier.de/~ley/db/journals/software/software30.html\#Menzies13}{IEEE
+  Software 30}(3): 92 (2013)
+\item
+  Tim
+  Menzies,~\href{http://www.informatik.uni-trier.de/~ley/pers/hd/z/Zimmermann:Thomas.html}{Thomas
+  Zimmermann}:~Software Analytics: So
+  What?~\href{http://www.informatik.uni-trier.de/~ley/db/journals/software/software30.html\#MenziesZ13}{IEEE
+  Software 30}(4): 31-37 (2013)
+\item
+  Tim
+  Menzies,~\href{http://www.informatik.uni-trier.de/~ley/pers/hd/z/Zimmermann:Thomas.html}{Thomas
+  Zimmermann}:~The Many Faces of Software
+  Analytics.~\href{http://www.informatik.uni-trier.de/~ley/db/journals/software/software30.html\#MenziesZ13a}{IEEE
+  Software 30}(5): 28-29 (2013)
+\item
+  Tim Menzies:~Guest editorial for the Special Section on BEST PAPERS
+  from the 2011 conference on Predictive Models in Software Engineering
+  (PROMISE).~\href{http://www.informatik.uni-trier.de/~ley/db/journals/infsof/infsof55.html\#Menzies13}{Information
+  \& Software Technology 55}(8): 1477-1478 (2013)
+\item
+  Tim
+  Menzies,~\href{http://www.informatik.uni-trier.de/~ley/pers/hd/s/Shepperd:Martin.html}{Martin
+  Shepperd}:~Special issue on repeatable results in software engineering
+  prediction.~\href{http://www.informatik.uni-trier.de/~ley/db/journals/ese/ese17.html\#MenziesS12}{Empirical
+  Software Engineering 17}(1-2): 1-17 (2012)
+\item
+  T. Menzies. 21st century AI: proud, not smug. IEEE Intelligent
+  Systems, 2003. Available from
+  \url{http://menzies.us/pdf/03aipride.pdf}.
+\item
+  T. Menzies and F. van Harmelen. Editorial: Evaluating knowledge
+  engineering techniques. International Journal of Human-Computer
+  Studies, special issue on evaluation of Knowledge Engineering
+  Techniques, 51(4):717--727, October 1999. Available from
+  \url{http://menzies.us/pdf/} 99ekeed.pdf.
+\item
+  T. Menzies. Knowledge maintenance heresies: Meta-knowledge complicates
+  km. In 11th Annual International Conference on Software Engineering
+  and Knowledge Engineering, Kaiserslautern, Germany, June 17 - 19,
+  1999, 1999. Available from \url{http://menzies.us/pdf/99sekekm}. pdf.
+\item
+  T. Menzies. Desert island column. Automated Software Engineering,
+  6(3):315--320, 1999. Available from
+  \url{http://menzies.us/desert.html}.
+\end{itemize}
+
+\emph{\underline{Other Publications (workshops, etc)}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  T Menzies, \textbf{\underline{K Peng, A Lustosa,}} Fairer Software
+  Made Easier (using" Keys"), RAISE\textquotesingle21: an
+  ASE\textquotesingle21 workshop
+\item
+  Zhe Yu, Tim Menzies. Data Balancing for Technologically Assisted
+  Reviews: Undersampling or Reweighting. CLEF (Working Notes) 2017
+\item
+  Neil A. Ernst, John Klein, George Mathew, Tim Menzies: Using
+  Stakeholder Preferences to Make Better Architecture Decisions. ICSA
+  Workshops 2017: 133-136
+\item
+  Data Mining Methods and Cost Estimation Models: Why is it So Hard to
+  Infuse New Ideas? Jairus Hihn, Tim Menzies, 2015 30th IEEE/ACM
+  International Conference on Automated Software Engineering Workshop
+  (ASEW)
+\item
+  Learning the task management space of an aircraft approach model,
+  \underline{AAAI 2014 Spring Symposium}, Joseph Krall, Tim Menzies,
+  Misty Davis.
+\item
+  Replication in Empirical Software Engineering Research (RESER). On
+  parameter tuning in search based software engineering: A replicated
+  empirical study, AS Sayyad, K Goseva-Popstojanova, T Menzies, H Ammar,
+  2013
+\item
+  Rachel Harrison, Daniela Carneiro da Cruz, Pedro Rangel Henriques,
+  Maria João Varanda Pereira, Shih-Hsi Liu, Tim Menzies, Marjan Mernik,
+  Daniel Rodríguez:Report from the first international workshop on
+  realizing artificial intelligence synergies in software engineering
+  (RAISE 2012). ACM SIGSOFT Software Engineering Notes 37(5): 34-35
+  (2012)
+\item
+  Menzies, Tim and Bird, Christian and Zimmermann, Thomas and Schulte,
+  Wolfram and Kocaganeli, Ekrem. The inductive software engineering
+  manifesto: principles for industrial data mining by Proceedings of the
+  International Workshop on Machine Learning Technologies in Software
+  Engineering 19-\/-26 2011 .
+\item
+  B. Turhan, A. Bener, and T. Menzies. Nearest neighbor sampling for
+  cross company defect predictors. In Proceedings, DEFECTS 2008, 2008.
+  hW.
+\item
+  T. Menzies, B. Turhan, A. Bener, G. Gay, B. Cukic, and Y. Jiang.
+  Implications of ceiling effects in defect predictors. In Proceedings
+  of PROMISE 2008 Workshop (ICSE), 2008. Available from
+  \url{http://menzies.us/pdf/08ceiling.pdf}.
+\item
+  Y. Jiang, B. Cukic, T. Menzies, and N. Bartlow. Comparing design and
+  code metrics for software quality prediction. In Proceedings of the
+  PROMISE 2008 Workshop (ICSE), 2008. Available from
+  \url{http://menzies.us/pdf/08compare.pdf}.
+\item
+  Y. Jiang, B. Cukic, and T. Menzies. Does transformation help? In
+  Defects 2008, 2008. Available from
+  \url{http://menzies.us/pdf/08transform.pdf}.
+\item
+  T. Menzies, O. Elrawas, D. Baker, J. Hihn, and K. Lum. On the value of
+  stochastic abduction (if you ﬁx everything, you lose ﬁxes for
+  everything else). In International Workshop on Living with Uncertainty
+  (an ASE'07 co-located event), 2007. Available from
+  \url{http://menzies.us/pdf/} 07fix.pdf.
+\item
+  T. Menzies, D. Allen, and A. Orrego. Bayesian anomaly detection (bad
+  v1.0). In Proceedings of the Machine Learning Algorithms for
+  Surveillance and Event Detection Workshop, ICML'06, 2006. Available
+  from \url{http://menzies.us/pdf/06bad.pdf}.
+\item
+  T. Menies, K. Lum, and J. Hihn. The deviance problem in effort
+  estimation. In PROMISE, 2006, 2006. Available from
+  \url{http://menzies.us/06deviations.pdf}.
+\item
+  M. . Feather, S.. Cornford, J. Kiper, and T. Menzies. Experiences
+  using visualization techniques to present requirements, risks to them,
+  and options for risk mitigation. In First International Workshop on
+  Requirements Engineering Visualization, 2006. Available from http:
+  //menzies.us/pdf/06rev.pdf.
+\item
+  Tim Menzies, Zhihao Chen, Dan Port, and Jairus Hihn. Simple software
+  cost estimation: Safe or unsafe? In Proceedings, PROMISE workshop,
+  ICSE 2005, 2005. Available from http: //menzies.us/pdf/05safewhen.pdf.
+\item
+  Zhihoa Chen, Tim Menzies, and Dan Port. Feature subset selection can
+  improve software cost estimation. In PROMISE'05, 2005. Available from
+  \url{http://menzies.us/pdf/05/} fsscocomo.pdf.
+\item
+  T. Menzies, Justin S. Di Stefano, Chris Cunanan, and Robert (Mike)
+  Chapman. Mining repositories to assist in project planning and
+  resource allocation. In International Workshop on Mining Software
+  Repositories, 2004. Available from
+  \url{http://menzies.us/pdf/04msrdefects.pdf}.
+\item
+  T. Menzies, S. Setamanit, and D. Raffo. Data mining from process
+  models. In PROSIM 2004, 2004. Available from
+  \url{http://menzies.us/pdf/04dmpm.pdf}.
+\item
+  T. Menzies, J. DiStefano, A. Orrego, and R. Chapman. Assessing
+  predictors of software defects. In Proceedings, workshop on Predictive
+  Software Models, Chicago, 2004. Available from http:
+  //menzies.us/pdf/04psm.pdf.
+\item
+  A. Dekhtyar, J. Huffman Hayes, and T. Menzies. Text is software too.
+  In International Workshop on Mining Software Repositories (submitted),
+  2004. Available from \url{http://menzies.us/} pdf/04msrtext.pdf.
+\item
+  T. Burkleaux, T. Menzies, and D. Owen. Lean = (lurch+tar3) = reusable
+  modeling tools. In Proceedings of WITSE 2005, 2004. Available from
+  \url{http://menzies.us/pdf/04lean}. pdf.
+\item
+  T. Menzies, J. Kiper, and M. Feather. Improved software engineering
+  decision support through automatic argument reduction tools. In
+  SEDECS'2003: the 2nd International Workshop on Software Engineering
+  Decision Support (part of SEKE2003), June 2003. Available from http:
+  //menzies.us/pdf/03star1.pdf.
+\item
+  Tim Menzies, Justin S. DiStefeno, Mike Chapman, and Kenneth Mcgill.
+  Metrics that matter. In 27th NASA SEL workshop on Software
+  Engineering, 2002. Available from \url{http://menzies}.
+  us/pdf/02metrics.pdf.
+\item
+  T. Menzies, A. Pearce, C. Heinze, and S. Goss. What is an agent and
+  why should i care? In Formal Aspects of Agent-Based Systems, 2002.
+  Available from \url{http://menzies.us/pdf/} 02agentis.pdf.
+\item
+  T. Menzies, D. Owen, and B. Cukic. You seem friendly, but can i trust
+  you? In Formal Aspects of Agent-Based Systems, 2002. Available from
+  \url{http://menzies.us/pdf/02trust.pdf}.
+\item
+  D. Owen and T. Menzies. Random search of and-or graphs representing
+  ﬁnite-state models. In Proceedings of the First International Workshop
+  on Model-based Requirements Engineering, 2001. Available from
+  \url{http://menzies.us/pdf/01randandor.pdf}.
+\item
+  T. Menzies and H. Singh. Many maybes mean (mostly) the same thing. In
+  2nd International Workshop on Soft Computing applied to Software
+  Engineering (Netherlands), February, 2001. Available from
+  \url{http://menzies.us/pdf/00maybe.pdf}.
+\item
+  T. Menzies and Y. Hu. Reusing models for requirements engineering. In
+  First International Workshop on Model-based Requirements Engineering,
+  2001. Available from \url{http://menzies}. us/pdf/01reusere.pdf.
+\item
+  T. Menzies and Y. Hu. Constraining discussions in requirements
+  engineering. In First International Workshop on Model-based
+  Requirements Engineering, 2001. Available from http:
+  //menzies.us/pdf/01lesstalk.pdf.
+\item
+  T. Menzies and B. Cukic. Average case coverage for validation of ai
+  systems. In AAAI Stanford Spring Symposium on Model-based Validation
+  of AI Systems, 2001. Available from \url{http://}
+  menzies.us/pdf/01validint.pdf.
+\item
+  T.J. Menzies. The complexity of trmcs-like spiral speciﬁcation. In
+  Proceedings of 10th International Workshop on Software Speciﬁcation
+  and Design (IWSSD-10), 2000. Available from
+  \url{http://menzies.us/pdf/00iwssd.pdf}.
+\item
+  Tim Menzies, Bojan Cukic, and Harhsinder Singh. Agents talking faster,
+  April 2000. NASA Goddard Workshop on Formal Aspects of Agent-Oriented
+  Systems. Available from \url{http://} menzies.us/pdf/00godd.pdf.
+\item
+  T. Menzies, E. Sinsel, and T. Kurtz. Learning to reduce risks with
+  cocomo-ii. In Workshop on Intelligent Software Engineering, an ICSE
+  workshop, and NASA/WVU Software Research Lab, Fairmont, WV, Tech
+  report \# NASA-IVV-99-027, 2000. Available from
+  \url{http://menzies.us/} pdf/00wise.pdf.
+\item
+  T. Menzies and B. Cukic. Maintaining maintainability = recognizing
+  reachability. In International Workshop on Empirical Studies of
+  Software Maintenance (WESS 2000), October 14, San Jose CA, 2000.
+  Available from \url{http://menzies.us/pdf/00wess.pdf}.
+\item
+  T. Menzies, B. Cukic, and E. Coiera. Smaller, faster dialogues via
+  conversational probing. In AAAI'99 workshop on Conﬂicts and
+  Identifying Opportunities., 1999. Available from http:
+  //menzies.us/pdf/99aaaic.pdf.
+\item
+  T. Menzies and B. Cukic. Intelligent testing can be very lazy. In
+  Proceedings, AAAI '99 workshop on Intelligent Software Engineering,
+  Orlando, Florida, July 1999. Available from \url{http://}
+  menzies.us/pdf/99waaai.pdf.
+\item
+  T. Menzies. hQkb- the high quality knowledge base initiative (sisyphus
+  v: Learning design assessment knowledge). In KAW'99: the 12th Workshop
+  on Knowledge Acquisition, Modeling and Management, Voyager Inn, Banff,
+  Alberta, Canada Oct 16-22, 1999, 1999. Available from
+  \url{http://menzies.us/pdf/99hqkb.pdf}.
+\item
+  D. Richards and T.J. Menzies. Extending the sisyphus iii experiment
+  from a knowledge engineering task to a requirements engineering task.
+  In Banff Workshop on Knowledge Acquisition, 1998. Available from
+  \url{http://menzies.us/pdf/98kawre.pdf}.
+\item
+  T.J. Menzies and S. Waugh. More results on the practical lower limits
+  of test set size. In Proceedings Paciﬁc Knowledge Acquisition
+  Workshop, Singapore, November, 1998, 1998. Available from
+  \url{http://menzies.us/pdf/98pkaw.pdf}.
+\item
+  T.J. Menzies, R.F. Cohen, and S. Waugh. Evaluating conceptual
+  qualitative modeling languages. In Banff KAW '98 workshop., 1998.
+  Available from \url{http://menzies.us/pdf/97modlan}. pdf.
+\item
+  T.J. Menzies. Evaluation issues with critical success metrics. In
+  Banff KA '98 workshop., 1998. Available from
+  \url{http://menzies.us/pdf/97langevl.pdf}.
+\item
+  T.J. Menzies. Evaluation issues for problem visual programming
+  languages, 1998. Banff KA workshop, 1998. Available from
+  \url{http://menzies.us/pdf/97evalvp.pdf}.
+\item
+  T.J. Menzies. Evaluation issues for problem solving methods. In Banff
+  Knowledge Acquisition workshop, 1998, 1998. Available from
+  \url{http://menzies.us/pdf/97eval.pdf}.
+\item
+  T. Menzies. Applications of abduction: A uniﬁed framework for software
+  and knowledge engineering. Asian-Paciﬁc Workshop on Intelligent
+  Software Engineering, 1998. Available from
+  \url{http://menzies.us/pdf/98apwise.pdf}.
+\item
+  D. Richards and T.J. Menzies. Extending knowledge engineering to
+  requirements engineering from multiple perspectives. In T.J. Menzies,
+  D. Richards, and P. Compton, editors, Third Australian Knowledge
+  Acquisition Workshop, Perth, 1997. Available from
+  \url{http://menzies.us/pdf/} 97akawre.pdf.
+\item
+  T.J. Menzies and A. Mahidadia. Ripple-down rationality: A framework
+  for maintaining psms. In Workshop on Problem-Solving Methods for
+  Knowledge-based Systems, IJCAI '97, August 23., 1997. Available from
+  \url{http://menzies.us/pdf/97rdra.pdf}.
+\item
+  T.J. Menzies and R.E. Cohen. A graph-theoretic optimisation of
+  temporal abductive validation. In European Symposium on the Validation
+  and Veriﬁcation of Knowledge Based Systems, Leuven, Belgium, 1997.
+  Available from \url{http://menzies.us/pdf/97eurvav.pdf}.
+\item
+  T.J. Menzies and S. Goss. Vague models and their implications for the
+  kbs design cycle. In Proceedings PKAW '96: Paciﬁc Knowledge
+  Acquisition Workshop and Monash University Department of Software
+  Development Technical Report TR96-15, 1996. Available from http:
+  //menzies.us/pdf/96abmod.pdf.
+\item
+  T.J. Menzies. Assessing responses to situated congition. In
+  Proceedings of the 10th Knowledge Acquisition Workshop for
+  Knowledge-Based Systems, Banff,Canada, 1996. Available from http:
+  //menzies.us/pdf/96sitcog.pdf.
+\item
+  Tim Menzies. Expert systems inference = modeling conﬂicts. In
+  Proceedings of the ECAI '96 workshop on Modelling Conﬂicts in AI,
+  1996. Available from \url{http://menzies.us/pdf/} 96ecaimc.pdf.
+\item
+  T. Menzies. Generalised test = generalised inference. In Proceedings
+  of the ECAI '96 workshop on Validation, Veriﬁcation, and Reﬁnement of
+  KBS, 1996. Available from \url{http://menzies}. us/pdf/96ecaivv.pdf.
+\item
+  T.J. Menzies and S. Goss. Applications of abduction \#3: ``black-box''
+  to ``gray-box'' model. In AI in Defence Workshop, Australian AI'95,
+  also Technical Report TR95-31, Department of Software Development,
+  Monash University, 1995. Available from \url{http://menzies.us/pdf/}
+  95gray.pdf.
+\item
+  T.J. Menzies and P. Compton. The (extensive) implications of
+  evaluation on the development of knowledge-based systems.
+\item
+  In Proceedings of the 9th AAAI-Sponsored Banff Knowledge Acquisition
+  for Knowledge Based Systems,, 1995. Available from
+  \url{http://menzies.us/pdf/} banff95.pdf.
+\item
+  P. Haynes, T. Menzies, and G. Phipps. Using the size of classes and
+  methods as the basis for early effort prediction; empirical
+  observations, initial application; a practitioners experience report.
+  In OOPSLA Workshop on OO Process and Metrics for Effort Estimation,
+  1995.
+\item
+  T.J. Menzies and W. Gambetta. Exhaustive Abduction: A Practical Model
+  Validation Tool. In ECAI '94 Workshop on Validation of Knowledge-Based
+  Systems, 1994. Available from http: //menzies.us/pdf/ecai94.pdf.
+\item
+  T.J. Menzies and P. Compton. Knowledge acquisition for performance
+  systems; or: When can ''tests'' replace ''tasks''? In Proceedings of
+  the 8th AAAI-Sponsored Banff Knowledge Acquisition for Knowledge-Based
+  Systems Workshop, Banff, Canada, 1994. \url{http://menzies.us/pdf/}
+  banff94.pdf.
+\item
+  T.J. Menzies. The complexity of model review. In DX-93: The
+  International Workshop on Principles on Model-Based Diagnosis, 1993.
+\item
+  T.J. Menzies, P. Compton, and A. Mahidadia. Communicating research
+  models of human physiology using qualitative compartmental modeling.
+  In Communicating Scientiﬁc and Technical Knowledge, an AAAI '92
+  workshop, 1992.
+\item
+  T.J. Menzies, P. Compton, B. Feldman, and T. Toft. Qualitative
+  compartmental modeling. In Proceedings of the AAAI Symposium on
+  Diagrammatic Reasoning Stanford University, March 2527, 1992.
+\item
+  T.J. Menzies and P. Compton. Causal explanations as a tool for reﬁning
+  qualitative models. In ECAI '92 Workshop on Improving the Use of
+  Knowledge-Based Systems with Explanations, Vienna, 1992.
+\item
+  T. Menzies, A. Mahidadia, and P. Compton. Using causality as a generic
+  knowledge representation, or why and how centralised knowledge servers
+  can use causality. In Proceedings of the 7th AAAISponsored Banff
+  Knowledge Acquisition for Knowledge-Based Systems Workshop, 1992.
+\item
+  T. Menzies, A. Mahidadia, and P. Compton. Using Causality as a Generic
+  Knowledge Representation, or Why and How Centralised Knowledge Servers
+  Can Use Causality. In Proceedings of the 7th AAAI-Sponsored Banff
+  Knowledge Acquisition for Knowledge-Based Systems Workshop Banff,
+  Canada, October 11-16, 1992.
+\item
+  T.J. Menzies. Concerning the user of procedural construct as a
+  knowledge acquisition technique. In IJCAI '91 Knowledge Acquisition
+  Workshop, 1991.
+\item
+  P. Compton, G. Edwards, B. Kang, L. Lazarus, R. Malor, T. Menzies, P.
+  Preston, A. Srinivasan, and C. Sammut. Ripple down rules:
+  possibilities and limitations. In 6th Banff AAAI Knowledge Acquisition
+  for Knowledge Based Systems, 1991
+\item
+  T. Menzies. Applictions of computational intelligence to quantitative
+  software engineering, 2001. Available from
+  \url{http://menzies.us/pdf/01quase.pdf}.
+\item
+  T.J. Menzies. Qualitative causal diagrams for requirements
+  engineering. In The Second Australian Workshop on Requirements
+  Engineering (AWRE'97), 1997. Available from \url{http://menzies}.
+  us/pdf/97awre.pdf.
+\item
+  T. J. Menzies. Applications of abduction: Intelligent decision support
+  systems. In Proceedings of the Melbourne Workshop on Intelligent
+  Decision Support. Department of Information Systems, Monash
+  University, Melbourne, 1996. Available from
+  \url{http://menzies.us/pdf/95idss.pdf}.
+\item
+  T.J. Menzies. Applications of abduction \#1: Intelligent decision
+  support systems. In Proceedings of the Melbourne Workshop on
+  Intelligent Decision Support Department of Information Systems Monash
+  University, Caulﬁeld Campus, Melbourne Monday, March 20, 1995, 1995.
+  Available from
+  \href{http://menzies.us/pdf/95idss.pdf}{\url{http://menzies.us/pdf/95idss.pdf}}.
+\end{enumerate}
+
+\subsection{Research Funding}
+
+\begin{itemize}
+\item
+  PI: Machine-learning-augmented Fuzzing For Software Defect
+  Identification
+
+  \begin{itemize}
+  \item
+    Funded from, l3Harris
+  \item
+    Total funding \$316,000 (my share : \$218,693)
+  \end{itemize}
+\end{itemize}
+
+\subsubsection{To be submitted}
+
+{\def\LTcaptype{} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.6110}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1241}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1241}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+CER: The LLM COMPASS: Aligning Values and Code through
+
+Rhetorical AI and Continuous Intent Verification\\
+with Sarah Heckman and David Redier (English NCSU)\strut
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Due Feb 5 2026
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\$1,000,000
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\end{longtable}
+}
+
+\subsubsection{Submitted (pending= \$799,871)}
+
+{\def\LTcaptype{} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.6110}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1241}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1241}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Sony Focused Research Award
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Pending
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\$150,000
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Amazon Cloud White paper proposal & Pending & \$50,000 \\
+SaTC 2.0: RES: Human-AI Collaboration for Code Security & Pending &
+\$599,871 \\
+\end{longtable}
+}
+
+Submitted (declined)
+
+{\def\LTcaptype{} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.6110}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1241}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1241}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Bezos Earth Fund: SoMAS: Safety of Multiagent Systems
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Declined
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\$50,000
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Learning Analytical Sciences proposals * 3 & Declined & \$381,000 \\
+SaTC: CORE: Medium: SeedSentry: Deep Active Learning to Secure AI4Code
+Against Backdoor Threats & Declined & \$799,995 \\
+SHF: Medium: SCOUT: Synergizing Cognitive Optimization for Unified Teams
+& Declined & \$1,199,811 \\
+\begin{minipage}[t]{\linewidth}\raggedright
+US Navy: SoMAS: Safety of Multiagent Systems.\\
+PI: \href{https://www.csc2.ncsu.edu/faculty/mpsingh/}{\textbf{Munindar
+P. Singh}}\strut
+\end{minipage} & Declined & \$1,500,000 \\
+NSF CAIG: Can Earth System Models Run (Much) Faster Using "Chains" of
+Software States? & Declined & 374,411 \\
+LAS: Whitepaper submission & Declines & \$128,000 \\
+Frameworks: THRIVE : a Transformative Tool for Successful... & Declines
+& \$874,991 \\
+SHF: Medium: Harmonizing Minds \& Machines (Optimizing Model-Based... &
+Declined & \$1,186,380 \\
+\end{longtable}
+}
+
+\input{funding}
+
+\textsc{Dear Dr Rouskas, I had issues updating this table using red.}
+
+{\def\LTcaptype{} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1086}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.3537}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1814}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1584}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1800}}
+  >{\centering\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.0179}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\centering
+\textbf{Proposal No.}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Title}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Department}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{PI}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{Sponsor}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+\textbf{~}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+& & & & & \textbf{~} \\
+140862 & Software Defect Discovery, 2024 & Computer Science & Menzies,
+Timothy James & L3Harris Technologies, Inc. & \\
+139035 & SaTC: CORE: Medium: SeedSentry: Deep Active Learning to Secure
+AI4Code Against Backdoor Threats & Computer Science & Xu, Bowen &
+National Science Foundation (NSF) & \\
+138793 & SHF: Medium: SCOUT: Synergizing Cognitive Optimization for
+Unified Teams & Computer Science & Kuttal, Sandeep & National Science
+Foundation (NSF) & \\
+138332 & WISE-GRID: Weather Integrated Smart Energy Grids & Electrical
+and Computer Engineering & Chakrabortty, Aranya & Bezos Earth Fund & \\
+137970 & MACHINE-LEARNING-AUGMENTED FUZZING FOR SOFTWARE DEFECT
+IDENTIFICATION & Computer Science & Menzies, Timothy James & L3Harris
+Technologies, Inc. & \\
+137176 & SoMAS: Safety of Multiagent Systems & Computer Science & Singh,
+Munindar P & US Navy-Office Of Naval Research & \\
+135966 & CAIG: Can Earth System Models Run (Much) Faster Using "Chains"
+of Software States? & Computer Science & Menzies, Timothy James &
+National Science Foundation (NSF) & \\
+135410 & LAS DO4 OY- Menzies & Computer Science & Menzies, Timothy James
+& Laboratory for Analytic Sciences & \\
+135019 & Frameworks: THRIVE : a Transformative Tool for Successful
+Computational Science Software & Computer Science & Menzies, Timothy
+James & National Science Foundation (NSF) & \\
+134409 & SHF: Medium: Harmonizing Minds \& Machines (Optimizing
+Model-Based Software Engineering) & Computer Science & Menzies, Timothy
+James & National Science Foundation (NSF) & \\
+\end{longtable}
+}
+
+\section{Extension and Engagement with Constituencies Outside the
+University}
+
+\begin{itemize}
+\item
+  LSHarris : \$316,000 research contract (2025)
+\item
+  HOWSO (local I.T. startup): \$50K gift
+\item
+  Facebook.Meta : \$50K (Dec, 2022)
+\item
+  Facebook : \$50K (2020,2021)
+\item
+  Crown Consulting, STTR phase 1
+\item
+  Lexis Nexis, commercial text mining
+\item
+  Lexis Nexis: test case prioritization , Raleigh campus
+\item
+  Lexis Nexis: cloud configuration, Raleigh campus
+\item
+  Lexis Nexis: test case prioritization, Raleigh campus
+\item
+  IBM, data mining work with research triangle. Faculty award 2017.
+\item
+  IBM, data mining work with research triangle. Faculty award 2016.
+\item
+  Lexis Nexis, text mining work, 2015, 2016, 2017
+\item
+  Jet Propulsion Lab, effort estimation research. 2002 to present.
+  Funded research 2007, 20014 to 2015
+\item
+  Microsoft Research, research projects, February 2011 to 2012 to
+  present
+\item
+  NASA, Software Engineering Research Chair, 2001 to 2003
+\item
+  NASA Effort Estimation research, 2004 to 2015
+\item
+  Consultant, Object-oriented programming, 1988- 1995
+\item
+  Consultant, Expert systems, 1985-1988
+\end{itemize}
+
+\section{Technological and Managerial Innovation}
+
+\subsection{Technology Transfer}
+
+\subsubsection{Workshop Organizer/Facilitator}
+
+\begin{itemize}
+\item
+  RAISE pc-chair 2019
+\item
+  ROSE festival organizer (DSE'18, ICSE'19)
+\item
+  FSE'18 artifacts chair
+\item
+  SSBSE co-PC chair, 2017
+\item
+  FSE SWAN workshop, co-chair, 2017
+\item
+  Artifacts track, FSE'16
+\item
+  Artifacts track, ICMSE, 16
+\item
+  Big Data for SE, ICSE'16 workshop
+\item
+  Actionable Analytics, ASE'15 workshop
+\item
+  Big Data for SE, ICSE'15 workshop
+\item
+  RAISE'14 (Realizing AI Synergies with Software Engineering),, an ICSE
+  2014 workshop/
+\item
+  Dagstuhl Seminar, Software Development Analytics, 2014\\
+  (co-organized with Laurie Williams and Tom Zimmermann).
+\end{itemize}
+
+Tutorial Presenter/Organizer:
+
+\begin{itemize}
+\item
+  ICSE 2016 Technical Briefing: How not to do it, Anti-Patterns in Data
+  Analysis.
+\item
+  ICSE 2015 Technical Briefing: Art and Science of Analyzing Software
+  Data (Quantitative Methods)
+\item
+  ICSE 2014 Tutorial: Art and Science of Analyzing Software data
+\item
+  ICSE 2013 Tutorial: Data Science for Software Engineering
+\item
+  ICSE 2012 Tutorial: Understanding Machine Learning for Empirical
+  Software Engineering
+\item
+  June 2010: Data Mining summer school, Queens University, Kingston,
+  Canada (http://goo.gl/oMcSX);
+\item
+  Sept2010:LASERsummerschoolonempiricalsoftwareengineering,Elba,Italy(http://goo.gl/4lwDu).
+\item
+  Feb 2010: Invited speaker, Microsoft, Empirical SE, version 2.0
+\item
+  Sept 2008: Invited Speaker, Google, Defect Prediction
+
+\end{itemize}
+
+\subsection{Impact: the text of my successful ACM Fellow nomination}
+
+Menzies was (and continues to be) a pioneer and early adopter of using
+innovative AI methods for SE. In recognition of his work, in 2017 the SE
+mining software repositories community awarded him the Foundational
+Contribution Award for ``fundamental contributions in mining software
+repositories which helped others advance the state of the art.''
+
+\subsubsection{Pioneering Work}
+
+Menzies was one of the first researchers to report that data miners can
+find very strong signals within SE project data:
+
+\begin{itemize}
+\item
+  Menzies was one of the first to find defect predictors demonstrably
+  better than humans \textbf{{[}} (that paper is a 20 top-most cited
+  paper in SE in cites/year and 1826 total cites).~
+\item
+  Menzies was one of the first to apply Pareto reasoning for trading-off
+  software requirements \textbf{{[}} ~
+
+  \begin{itemize}
+  \item
+    Using novel mulit-objectve optimizers based on rule-based data
+    mining algorithms, Menzies found he could out-perform the
+    state-of-the-art to find better optimizations, in orders of
+    magnitude less time.~
+  \item
+    When applied at NASA in 2012, these methods \textbf{f}ound critical
+    errors in the Space Shuttle pad abort system.
+  \end{itemize}
+\item
+  In 2019, the ICSME conference gave Menzies' 2008 paper a ``most
+  influential'' award. That text mining work defined a cheap
+  ``occasional second opinion'' policy for finding more bugs in code
+  comments, quicker \textbf{.}
+\item
+  Menzies was the first to demonstrate large scale transfer learning of
+  models between SE projects in different continents \textbf{.}
+\item
+  When issues of fairness testing became prominent~ in SE, Menzies
+  became a leader in that field, applying ~ optimization methods to
+  learn better, fairer, classifiers~ \textbf{.}
+\item
+  Menzies\textquotesingle{} research has been applied commercially
+  around the world.~
+
+  \begin{itemize}
+  \item
+    Turkish researchers found that when commercial teams restricted code
+    inspections to 25 percent of the files identified using Menzies'
+    algorithms, they found 88\% of the existing code defects in
+    software.~
+  \item
+    Those defect prediction methods have been commercialized and
+    deployed at Chevron, Northrop Grumman, LogLogic, Inc., and Compagnie
+    Financière Alcatel.
+  \end{itemize}
+\end{itemize}
+
+\subsubsection{Raised the Bar in Software Analytics to a New Level}
+
+Decades before the ACM (or the mining software repositories community)
+advocated for open science standards, Menzies was an early adopter of
+open science, always publishing his papers' scripts and data.
+Accordingly:
+
+\begin{itemize}
+\item
+  ~His methods have been widely cited. For example, his 2006 paper
+  currently has 1858 citations.
+\item
+  His methods have been widely copied. By 2017, a fifth of the top
+  Google Scholar Metrics papers (in IEEE Transactions on SE) used
+  artifacts popularized and published by Menzies~
+\item
+  As part of that work, Menzies found that many SE data mining papers
+  are not reproducible since their data was unavailable. Hence Menzies
+  developed PROMISE-\/- a ~ repository of software data as well as the
+  PROMISE conference series PROMISE~ has been used for decades, in
+  thousands of papers, by other researchers
+\end{itemize}
+
+\textbf{\underline{AI SHOULD BE CUSTOMIZED FOR SOFTWARE ENGINEERING\\
+}}Menzies' research teaches us that SE is subtly different to many of
+the problems students in the AI community, Hence, as shown in many of
+his papers, it is best to customize AI before applying it to SE. For
+example:
+
+\begin{itemize}
+\item
+  Optimization methods for numerical systems is often ineffective in
+  complex software systems where each "if" statement divides the
+  software into regions with different properties. Fortunately, many of
+  those regions contain repeated structures. Menzies' nonparametric
+  optimizers exploit that repetition (by learning regions of similarity
+  and knowing when to jump to other regions ~
+\item
+  In this way, Menzies' optimizers can quickly learn how to make code
+  run quicker, make web servers handle more traffic, and compile
+  programs faster (even for systems with millions of configuration
+  options).~
+\end{itemize}
+
+\subsubsection{Specific contributions}
+
+\textbf{For SE applications, Menzies showed that \underline{applying AI
+approaches ``out of the box'' is not advisable for SE}}. Rather, AI
+should be customized for SE data and applications. Menzies' methods
+exploit ``repetitions'' in SE artifacts. Maintainable software contains
+repeated copies of structures familiar to many developers. Within
+similar regions, Menzies' methods sample sparingly before quickly cv
+moving on elsewhere. This approach finds better models, orders of
+magnitude faster than the prior state of the art \textbf{.} For example:
+
+\begin{itemize}
+\item
+  In 2012, when applied at NASA, Menzies' repetitions-aware technology
+  found critical errors in the Space Shuttle's pad abort system.
+\item
+  In 2019, the ICSME conference gave his 2008 paper a ``most
+  influential'' award. That text mining work exploited SE repetitions to
+  define a cheap ``occasional second opinion'' policy for finding more
+  bugs in code comments, quicker
+\item
+  In 2020, his repetitions-aware optimizers scaled up to a much larger
+  space of configurations than the then state-of-the-art.
+\end{itemize}
+
+\textbf{By his example, Menzies \underline{raised the bar in software
+analytics to a new level}.} Decades before the ACM (or the mining
+software repositories community) were advocating for open science
+standards, Menzies was an early adopter of open science, always
+publishing his papers' scripts and data. His methods were copied by
+hundreds of other researchers (e.g. his work is a 20 top-most cited
+paper in SE in cites/year). For decades, Menzies created and curated an
+open repository of SE data used in thousands of papers by other
+researchers \textbf{{[}}By 2017, a fifth of the top Google Scholar
+Metrics papers (in IEEE Transactions on SE) used artifacts popularized
+and published by Menzies. In 2017 the SE mining software repositories
+community awarded him the Foundational Contribution Award for
+``fundamental contributions in mining software repositories which helped
+others advance the state of the art.''~
+
+~
+
+\subsubsection{\texorpdfstring{Most significant leadership roles
+}{Most significant leadership roles }}
+
+\begin{itemize}
+\item
+  Editor-in-chief Automated SE Journal (2020-). Since taking on that
+  role in 2020, this journal's impact factor has
+  \textbf{\underline{doubled}}.
+\item
+  Co-general chair, ACM International Conference on Software Maintenance
+  (2016). Organized at a time of state-level legislation on gender
+  access(the infamous ``bathroom'' laws), Menzies did much work with the
+  LGBT community to enhance their safety and comfort.
+\item
+  Co-program chair, ACM Conference on Automated SE (2012). Menzies had a
+  pivotal organization role here in managing reviewers and selecting
+  papers for a record number of submissions to ASE.
+\item
+  Steering committee member: ACM Automated SE conference (2012-). During
+  the covid crisis, this was a busy task.
+\item
+  SE research chair, NASA software IV\&V center (2002-2005). Menzies was
+  the only Ph.D. inside the firewalls of a \$6M software assurance
+  research program. Administered by NASA civil servants, Menzies' role
+  was to comment on academic quality of submissions, and to help monitor
+  projects.
+\item
+  Founder and Curator, PROMISE repository of SE data
+  \textbf{{[}Me12{]}}. In 2018,Google Scholar list his
+  \textbf{{[}Me06{]}} paper as one of the ``most cited'' SE paper in
+  IEEE Transactions on SE (2012-2017). A fifth of those papers based
+  their research on papers from the PROMISE repository. For Menzies'
+  work on this repository, he won the Inaugural Mining Software
+  Repositories Foundational Contribution Award (2017)~
+\item
+  Co-chair for the 2020,2021 IEEE Awards for Lifetime Achievement,
+  Distinguished Service, Distinguished Education, Distinguished Synergy,
+  Distintingused Women Leadership Award. In this role, Menzies doubled
+  the number of applicants for these awards.
+\item
+  Associate Editor, IEEE Transactions SE, (2010-2018, 2020-)~
+\item
+  Associate Editor Information and Software Technology (2017-2020)
+\item
+  Menzies is one of few academics, who have been invited to serve as a
+  reviewer for top conferences in both SE and AI, including IJCAI, AAAI,
+  ICML, the ACM/IEEE Automated SE, and the ACM/IEEE International
+  Conference on SE.
+\end{itemize}
+
+In summary, Menzies has been honored with\\
+\strut \\
+(a)~ An ACM Fellow (2025)
+
+(b) an IEEE Fellow award (2018);\\
+(c) An ASE Fellow award (2023)\\
+(d) a Foundational Contribution Award from the Mining Software
+repositories community (2017);\\
+(e ) an award from NASA headquarters from NASA's Chief of Mission
+Assurance (2005)\\
+(f) distinguished paper awards at the top conferences in his field
+(FSE'21, ICSE'19, ICMSE'19);\\
+(g) awards for his work on conference and journal reviewing (2011-2018)
+
+Details follow:
+
+\begin{itemize}
+\item
+  2023: The steering committee of the Automated Software Engineering
+  conference appoints Menzies an ASE Fellow.
+\item
+  ~2021: distinguished (best) paper award, ACM Joint European Software
+  Engineering Conference and Symposium on the Foundations of Software
+  Engineering.~
+\item
+  2019: distinguished (best) paper award, International Conference on
+  Software Engineering
+\item
+  2019: most influential paper award for his 2009 paper, "Automated
+  severity assessment of software defect reports'', International
+  Conference on Software Maintenance \textbf{~}
+\item
+  2018: appointed IEEE Fellow
+\item
+  2018: best reviewer, \emph{Journal of Software \& Systems}~
+\item
+  2017: MSR (Mining Software Repositories) Foundational Contribution
+  Award in "Recognition of fundamental contributions in the field of
+  data mining software repositories which helped others advance the
+  state of the art.''
+\item
+  2016: outstanding reviewer award, I\emph{nformation and Software
+  Technology}
+\item
+  2011-2018: distinguished reviewer, \emph{ACM TOSEM} (only person to be
+  awarded this for each year 2011 to 2018).
+\item
+  2010 : West Virginia University's College of Engineering, Outstanding
+  Researcher
+\item
+  2005: As science chair at a NASA facility, Menzies received a
+  commendation award from NASA's Chief of Mission Assurance saying:
+  "...A great researcher in his own right, ...Tim has raised the bar on
+  quality and level of work {[}expected{]} from our researchers."
+\end{itemize}
+
+\section{Service to the University and Professional Societies}
+
+\subsection{University Service}
+
+\begin{itemize}
+\item
+  Chair, Carla Savage awards committee.
+\item
+  Chair, Publications committee.
+\item
+  Convener, SE Focus group
+\item
+  Member: Departmental working group on ethics
+\item
+  Member: Departmental awards committee
+\item
+  Chair, SE search committee 2022-2023 (*)
+\item
+  Member, SE search committee 2021-2022
+\item
+  Chair, Search committee, SE faculty, 2019
+\item
+  Member, CSC Graduate Program Oversight Committee. 2016-present
+\item
+  Member, Strategic Planning Committee, 2016-
+\item
+  Member search committees, CSC, 2016
+\item
+  Worked on the graduate recruiting weekend, March 2017.
+\item
+  Member, University faculty scholars review committee (Sept 8, 2017).
+\item
+  Volunteer, Open Day, March 2015
+\item
+  Speaker, Graduate research seminar series (CS), November `14
+\end{itemize}
+
+\subsection{National and International Service}
+
+\begin{itemize}
+\item
+  Professional Bodies
+\end{itemize}
+
+\begin{itemize}
+\item
+  Member, 2024 IEEE Fellow application review committee
+\item
+  Roving member, IEEE Technical Council on SE:
+
+  \begin{itemize}
+  \item
+    Organizing annual awards (distinguished service, women in SE, rising
+    star, synergy, new directions, educator, etc).
+  \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+\item
+  Editor in chief
+
+  \begin{itemize}
+  \item
+    Automated Software Engineering journal 2022-
+  \end{itemize}
+\item
+  Editorial Board
+
+  \begin{itemize}
+  \item
+    IE Software journal
+  \item
+    Journal of Software Systems, 2016-
+  \item
+    Big Data Research, 2016 -present
+  \item
+    Software Quality Journal, 2016- present
+  \item
+    Information Software Technology, 2016-present
+  \item
+    Empirical Software Engineering International Journal, 2009-present
+  \item
+    Automated Software Engineering journal (2010 -- present)
+  \item
+    Transactions Software Methodologies
+  \end{itemize}
+\item
+  Associate Editor
+
+  \begin{itemize}
+  \item
+    IEEE Transactions on Software Engineering ( 2022,2023)
+  \item
+    IEEE Transactions on Software Engineering, 2011-2017
+  \end{itemize}
+\item
+  General Chair
+
+  \begin{itemize}
+  \item
+    IEEE International Conference Software Maintenance and Evolution,
+    2016
+  \end{itemize}
+\item
+  Program Chair/Co-Chair:
+
+  \begin{itemize}
+  \item
+    RAISE 2019 PC-chair
+  \item
+    \textbf{PROMISE 2020 PC-chair}
+  \item
+    ROSE organizer ICSE'19 FSE'18
+  \item
+    Symposium Search-Based Software Engineering, 2017
+  \item
+    International Conference on Software Engineering, New and Emerging
+    Ideas Track (2015) Florence, Italy.
+  \item
+    IEEE Automated Software engineering, 2012, Essen, Germany
+  \item
+    PROMISE conference on repeatable experiments in software engineering
+    (2005-2010)
+  \end{itemize}
+\item
+  Steering Committee Member
+
+  \begin{itemize}
+  \item
+    IEEE Automated Software engineering, 2012,-
+  \item
+    FAIRWARE 22 (*)
+  \item
+    PROMISE conference on repeatable experiments in software engineering
+    (2006-2012)
+  \end{itemize}
+\item
+  Doctoral Symposium
+
+  \begin{itemize}
+  \item
+    Chair, IEEE Automated Software engineering, 2011, Lawrence, Kansas
+  \end{itemize}
+\item
+  Research Proposal Panel
+
+  \begin{itemize}
+  \item
+    National Science Foundation, US (Jan 2024, 2002, 2004, 2005, 2007,
+    2009, 2011, 2012, 2007, 2008, 2009, 2010, 2011, 2012, 2012,
+    2014,2015)
+  \end{itemize}
+\item
+  Guest Editor:
+
+  \begin{itemize}
+  \item
+    (2018) Automated Software Engineering special issue best papers
+    ASE2017
+  \item
+    (2017) IEEE Software, special issue on Actionable Analytics
+  \item
+    (2017) Empirical Software Engineering journal, special issue, Big
+    Data and SE
+  \item
+    (2017) Automated software Engineering journal, Special issue on Next
+    Generation Search-based SE
+  \item
+    (2016) Automated Software Journal, Best papers RAISE'15
+  \item
+    (2015): Automated Software Journal, Best papers, ASE conference,
+    2011-2012
+  \item
+    (2015) Special issue, best papers from RAISE'13, Automated Software
+    Engineering
+  \item
+    (2013) Two special issues, IEEE Software, Software Analytics (with
+    Thomas Zimmermann).
+  \item
+    (2013) Special Issues, Information and Software Technology, Best
+    papers from PROMISE'11, 55(8),.
+  \item
+    (2013): Special Issue, Empirical Software Engineering, Best papers,
+    PROMISE'10, 18(3) 2013
+  \item
+    (2012) Special Issue, Automated Software Engineering, ``Learning to
+    Organize Testing'', 19(2), 2012.
+  \item
+    (2012): Special Issue, Empirical Software Engineering, Jan 2012,
+    ``Conclusion Stability in SE''
+  \item
+    (2012): Special Issue, Best papers RAISE 2012, Software Quality
+    Journal
+  \item
+    (2010): Special issue: Automated Software Engineering, Repeatable
+    Experiments in Effort Estimation'',;
+  \item
+    (2009): Special issue: Journal of Empirical Software Engineering, `
+    ``IR for Program Comprehension'', 2009;
+  \item
+    (2008) :Special issue: Journal of Empirical Software Engineering, `
+    ``Repeatable Experiments in SE'',
+  \item
+    (2003) :Special issue, Requirements Engineering Journal,
+    "Model-based requirements engineering
+  \item
+    (2003): Special issue of IEEE Intelligent Systems, "AI's Second
+    Century", 2003.
+  \item
+    (1999, 1998): Two special issues of International Journal of Human
+    Computer Studies (IJHCS),
+  \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+\item
+  General chair
+\item
+  ICSME'16
+\item
+  BigDSE'16, BigBDSE'15
+\item
+  Senior roles in conference organization:
+
+  \begin{itemize}
+  \item
+    ASE artifacts co-chair 2021
+  \item
+    ICSE Artifacts chair, 2020
+  \item
+    Artifacts chair, FSE'18
+  \item
+    Data challenge, RE'18
+  \item
+    PC-chair: SSBSE 2017,
+  \item
+    Co-PC chair FSE SWAN 2017
+  \item
+    Artifacts chair: FSE 2016
+  \item
+    Artifacts chair: ICSME 2016
+  \end{itemize}
+\item
+  Program Committee:
+\end{itemize}
+
+2026
+
+ICSE 2026, FSE'26, ICSE NEIR'26. ISSTA'26, CAIN'26,
+
+\begin{itemize}
+\item
+  2025
+
+  \begin{itemize}
+  \item
+    ICSE'25, FSE\textquotesingle25, SANER\textquotesingle25,
+    ESEM\textquotesingle25, CAIN\textquotesingle25,
+    AAAI(ethics)\textquotesingle25; 2027 (invited): MSR, SANER, CAIN,
+    AAAI (AI for Social Impact)
+  \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+\item
+  2024
+
+  \begin{itemize}
+  \item
+    AAAI'24, MSR'24, FSE'24, ASE'24
+  \end{itemize}
+\item
+  2023
+
+  \begin{itemize}
+  \item
+    , ESEM'23, IJCAI'23, EASE'23, CAIN'23
+  \end{itemize}
+\item
+  2022 (*):
+
+  \begin{itemize}
+  \item
+    \textsc{ICSE'23}
+  \item
+    \textsc{IJCAI'22}
+  \item
+    \textsc{ICML'22}
+  \item
+    \textsc{Saner'22}
+  \item
+    \textsc{ASE'22 journal first}
+  \item
+    \textsc{ASE '22 doctoral syMPOSIUM}
+  \item
+    \textsc{CAIN'22}
+  \end{itemize}
+\item
+  2021:
+
+  \begin{itemize}
+  \item
+    ICSE'22
+  \item
+    IJCAI'21
+  \item
+    AAAI'21
+  \item
+    ASE'21
+  \item
+    \textsc{MSR'21}
+  \item
+    \textsc{WAIN'21}
+  \item
+    \textsc{ShaDow PC advisor MSR'21}
+  \item
+    \textsc{MSR Hackathon'21}
+  \item
+  \end{itemize}
+\item
+  2019:
+
+  \begin{itemize}
+  \item
+    IEEE Fellow award committee (for 2020).
+  \item
+    ICSE,18, Msr award committees 2019,
+  \end{itemize}
+\item
+  2018:
+
+  \begin{itemize}
+  \item
+    ICSE,18, Msr award committees 2018, SSBSE'18, ESEM 2018
+  \end{itemize}
+\item
+  2017:
+
+  \begin{itemize}
+  \item
+    SoftwareMining'17, ICSE'17 (artifacts), PROMISE'18, MSR'18, ESEM'18,
+    SPLC'17, EASE'17
+  \end{itemize}
+\item
+  2016:
+
+  \begin{itemize}
+  \item
+    ASE'16, BIGDSE'16, EASE 2016, ESEM2016, ICSE-SRC 2016, ISSRE 2016,\\
+    PROMISE 2016, RAISE 2016, SSBSE'16, SCORE 2016
+  \end{itemize}
+\item
+  2015:
+
+  \begin{itemize}
+  \item
+    Ase\textquotesingle15, BigDSE\textquotesingle15,
+    Ease\textquotesingle15, EsPreSSE\textquotesingle15,
+    Esem\textquotesingle15, Fse\textquotesingle15,
+    Gecco\textquotesingle15, Icpc\textquotesingle15,
+    Issre\textquotesingle15, Msr\textquotesingle15,
+    NasBase\textquotesingle15, Promise\textquotesingle15,
+    Raise\textquotesingle15, Ssbse\textquotesingle15
+  \end{itemize}
+\item
+  2014:
+
+  \begin{itemize}
+  \item
+    MSR'14, ICSE14-demos, ICSE14-mainConference, DAPSE'14, EASE'14,
+    GTSE'14, SAM 2014, SEAA 2014,
+  \end{itemize}
+\item
+  Before 2014:
+
+  \begin{itemize}
+  \item
+    Mining Software Engineering 2013, 2012, `2011
+  \item
+    IEEE Automated Software Engineering (2013,2012,2011,2010,2009,
+    2008,2007,2005, 2004, 2003, 2002)
+  \item
+    Empirical Software Engineering and Measurement `2012 '2011, 2013
+  \item
+    SAM2103,
+  \item
+    DAPSE'13
+  \item
+    ICSE'13: demos
+  \item
+    ASE-Tools'13
+  \item
+    ISSRE'13
+  \item
+    GTSE'13
+  \item
+    MALIR'13
+  \item
+    Software Mining -2012, 2013
+  \item
+    RAISE'12, RAISE'13
+  \item
+    FSE New ideas'11,
+  \item
+    Software engineering week, 2011,
+  \item
+    Spark'11
+  \item
+    IEEE International Symposium on Software Reliability Engineering
+    (2010,2009);
+  \item
+    Pacific Knowledge Acquisition Workshop, 2009,2008
+  \item
+    LSO (learning software organizations), 2008
+  \item
+    Traceability in Emerging forms of SE , 2007
+  \item
+    International Workshop on Living with Uncertainty (2007)
+  \item
+    IEEE conference on high assurance software engineering (2007, 2004);
+  \item
+    17th International Conference on Automated Planning \& Scheduling
+    (2007)
+  \item
+    MoChArt '05 (model checking and AI)
+  \item
+    Tim Menzies, vita page 7 of 23
+  \item
+    IEEE NASA Software Engineering Workshop (2003)
+  \item
+    IEEE Metrics 2003;
+  \item
+    Numerous other PCs since 1991 including
+
+    \begin{itemize}
+    \item
+      8 international conferences
+    \item
+      16 international workshops,
+    \item
+      5 Australian national workshops.
+    \item
+      Organizing committee member for 2 international workshops, 4
+      national conferences and workshops. \textsc{\hfill\break
+      }
+    \end{itemize}
+  \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+\item
+  Reviewer for:
+
+  \begin{itemize}
+  \item
+    ACM
+
+    \begin{itemize}
+    \item
+      Communications ACM,
+    \item
+      ACM Transactions on Software Engineering and Methodology
+    \end{itemize}
+  \item
+    IEEE
+
+    \begin{itemize}
+    \item
+      IEEE Computer ,
+    \item
+      IEEE Software
+    \item
+      IEEE Transactions on Software Engineering,
+    \item
+      IEEE Transactions on Reliability
+    \item
+      ,IEEE Transactions on Evolutionary Computation
+    \item
+    \end{itemize}
+  \item
+    \emph{\textsc{Springer}}
+
+    \begin{itemize}
+    \item
+      Empirical Software Engineering,
+    \item
+      Automate Software Engineering,
+    \end{itemize}
+  \item
+    Other
+  \end{itemize}
+\end{itemize}
+
+Information Systems and Technology, Applied Soft Computing, ,
+International Journal of Human Computer Studies. Software Quality
+Journal, Software Process: Improvement and Practice Journal, Software
+Testing, Verification, and Reliability
+
+\end{document}

@@ -1,0 +1,38 @@
+% Layout after the CSC dossier house style: Libertine body, Biolinum headings,
+% red headings (NC State #CC0000), running header, title page.
+\usepackage{libertine}
+\setmonofont[Scale=MatchLowercase]{Inconsolatazi4-Regular.otf}
+\usepackage{xcolor}
+\definecolor{ncsured}{HTML}{CC0000}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=2.4em}
+\setlist[itemize,1]{label={\raisebox{0.35ex}{\rule{0.45ex}{0.45ex}}}}
+\setlist[itemize,2]{label={--}}
+\usepackage{wrapfig}
+\usepackage{titlesec}
+% numbering as in the house style: III. / III.A. / III.A.1.
+\setcounter{secnumdepth}{3}
+\renewcommand{\thesection}{\Roman{section}.}
+\renewcommand{\thesubsection}{\thesection\Alph{subsection}.}
+\renewcommand{\thesubsubsection}{\thesubsection\arabic{subsubsection}.}
+\newcommand{\sectionbreak}{\clearpage}
+\titleformat{\section}{\LARGE\sffamily\bfseries}{\thesection}{0.6em}{}[{\vspace{3pt}\color{ncsured}\titlerule[2pt]}]
+\titleformat{\subsection}{\large\sffamily\bfseries\color{ncsured}}{\thesubsection}{0.8em}{\MakeUppercase}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\scshape\color{ncsured}}{\thesubsubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{6pt}{16pt}
+\titlespacing*{\subsection}{0pt}{14pt}{6pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{3pt}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\itshape Dossier}
+\fancyhead[C]{\footnotesize\itshape Tim Menzies, Professor, Department of Computer Science}
+\fancyhead[R]{\footnotesize\itshape 2025--2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{12pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\LTpre}{3pt}
+\setlength{\LTpost}{3pt}
+\sloppy
